@@ -20,14 +20,13 @@ export const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand Column */}
           <div className="space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-gold to-gold-soft flex items-center justify-center">
-                <span className="text-background font-serif font-bold text-2xl">C</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="text-gold font-serif font-semibold text-2xl tracking-wide">CasaLuma</span>
-                <span className="text-foreground-muted text-xs tracking-[0.2em] uppercase">Group</span>
-              </div>
+            <div className="flex flex-col">
+              <span className="text-gold font-serif font-semibold text-3xl tracking-tight leading-none">
+                Casa<span className="font-normal">Luma</span>
+              </span>
+              <span className="text-gold/70 text-[11px] tracking-[0.35em] uppercase font-sans font-light mt-1">
+                Group
+              </span>
             </div>
             <p className="text-foreground-muted text-sm leading-relaxed">
               Premium home services in Atlanta. Licensed, insured, and committed to excellence in every project.

@@ -21,14 +21,13 @@ export const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-gold to-gold-soft flex items-center justify-center">
-              <span className="text-background font-serif font-bold text-xl">C</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-gold font-serif font-semibold text-xl tracking-wide">CasaLuma</span>
-              <span className="text-foreground-muted text-xs tracking-[0.2em] uppercase">Group</span>
-            </div>
+          <Link to="/" className="flex flex-col">
+            <span className="text-gold font-serif font-semibold text-2xl tracking-tight leading-none">
+              Casa<span className="font-normal">Luma</span>
+            </span>
+            <span className="text-gold/70 text-[10px] tracking-[0.35em] uppercase font-sans font-light mt-0.5">
+              Group
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
