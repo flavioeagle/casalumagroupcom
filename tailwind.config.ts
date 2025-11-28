@@ -31,6 +31,7 @@ export default {
           DEFAULT: "hsl(var(--gold))",
           soft: "hsl(var(--gold-soft))",
           glow: "hsl(var(--gold-glow))",
+          "glow-light": "hsl(var(--gold-glow-light))",
         },
         primary: {
           DEFAULT: "hsl(var(--primary))",
