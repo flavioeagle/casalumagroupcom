@@ -5,45 +5,60 @@ import { ArrowRight, Phone } from "lucide-react";
 
 export const CTASection = () => {
   return (
-    <section className="py-24 bg-background relative overflow-hidden">
-      {/* Decorative Elements */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gold/5 rounded-full blur-3xl" />
-      
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div 
-          className="max-w-4xl mx-auto text-center"
+    <section className="relative bg-background py-24 overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 hero-rays opacity-50" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gold/5 rounded-full blur-3xl" />
+      </div>
+
+      <div className="relative z-10 container mx-auto px-4">
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.8 }}
+          className="max-w-4xl mx-auto text-center"
         >
-          <div className="card-premium rounded-3xl p-12 md:p-16 border-gold/30 animate-gold-pulse">
-            <span className="text-gold text-sm font-medium tracking-[0.2em] uppercase mb-4 block">
-              Ready to Start?
+          {/* Heading */}
+          <h2 className="text-3xl md:text-5xl lg:text-6xl font-serif text-foreground mb-6 leading-tight">
+            Ready to <span className="text-gold italic">Upgrade</span> Your Home?
+          </h2>
+          <p className="text-foreground-muted text-lg md:text-xl mb-10 max-w-2xl mx-auto">
+            Request your free quote today and let our experts transform your vision into reality.
+          </p>
+
+          {/* CTAs */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+            <Button asChild variant="gold" size="xl" className="rounded-full px-10 shadow-lg shadow-gold/30">
+              <Link to="/quote" className="flex items-center gap-2">
+                GET FREE QUOTE
+                <ArrowRight className="w-5 h-5" />
+              </Link>
+            </Button>
+            <a 
+              href="tel:+14045551234"
+              className="inline-flex items-center gap-2 text-foreground hover:text-gold transition-colors font-medium"
+            >
+              <Phone className="w-5 h-5" />
+              (404) 555-1234
+            </a>
+          </div>
+
+          {/* Trust badges */}
+          <div className="flex flex-wrap justify-center gap-8 text-foreground-muted text-sm">
+            <span className="flex items-center gap-2">
+              <span className="w-2 h-2 bg-gold rounded-full" />
+              Licensed & Insured
             </span>
-            <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mb-6">
-              Ready to Upgrade<br />
-              <span className="text-gold-gradient">Your Home?</span>
-            </h2>
-            <p className="text-foreground-muted text-lg max-w-2xl mx-auto mb-10">
-              Request your free quote today and discover how CasaLuma Group can transform 
-              your home with premium craftsmanship and exceptional service.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button asChild variant="gold" size="xl">
-                <Link to="/quote" className="flex items-center gap-2">
-                  Get Free Quote
-                  <ArrowRight className="w-5 h-5" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="xl">
-                <a href="tel:+14045551234" className="flex items-center gap-2">
-                  <Phone className="w-5 h-5" />
-                  (404) 555-1234
-                </a>
-              </Button>
-            </div>
+            <span className="flex items-center gap-2">
+              <span className="w-2 h-2 bg-gold rounded-full" />
+              Free Estimates
+            </span>
+            <span className="flex items-center gap-2">
+              <span className="w-2 h-2 bg-gold rounded-full" />
+              100% Satisfaction
+            </span>
           </div>
         </motion.div>
       </div>
