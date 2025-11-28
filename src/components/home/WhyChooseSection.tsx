@@ -1,53 +1,54 @@
 import { motion } from "framer-motion";
-import { Check, Shield, Clock, Award, Users, ThumbsUp, MapPin } from "lucide-react";
+import { Shield, Clock, Award, Users, MapPin, ThumbsUp } from "lucide-react";
 
 const benefits = [
   { icon: Shield, text: "Licensed & Insured Professionals" },
-  { icon: Clock, text: "Fast Response Times" },
+  { icon: Users, text: "Multi-Division Convenience" },
   { icon: Award, text: "Premium Craftsmanship" },
-  { icon: Users, text: "Multi-Service Convenience" },
-  { icon: ThumbsUp, text: "100% Satisfaction Commitment" },
-  { icon: MapPin, text: "Serving All Atlanta Metro" },
+  { icon: ThumbsUp, text: "Reliable & Trusted Experts" },
+  { icon: MapPin, text: "Local Atlanta Expertise" },
+  { icon: Clock, text: "Fast Response Times" },
 ];
 
 export const WhyChooseSection = () => {
   return (
-    <section className="py-24 bg-background-dark relative">
-      <div className="absolute inset-0 geometric-pattern opacity-20" />
-      
-      <div className="container mx-auto px-4 relative z-10">
+    <section className="relative bg-background-dark py-24 overflow-hidden">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-30">
+        <div className="absolute inset-0 geometric-pattern" />
+      </div>
+
+      <div className="relative z-10 container mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          {/* Left Content */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8 }}
           >
-            <span className="text-gold text-sm font-medium tracking-[0.2em] uppercase mb-4 block">
+            <span className="text-gold text-sm font-medium tracking-widest uppercase mb-4 block">
               Why Choose Us
             </span>
-            <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mb-6">
-              Excellence in Every<br />
-              <span className="text-gold-gradient">Project We Deliver</span>
+            <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-6 leading-tight">
+              Excellence in <span className="text-gold italic">Every Project</span> We Deliver
             </h2>
-            <p className="text-foreground-muted text-lg leading-relaxed mb-8">
-              At CasaLuma Group, we're committed to providing Atlanta homeowners with 
-              exceptional service, superior craftsmanship, and complete peace of mind. 
-              Our multi-division approach means you get expert care for every aspect 
-              of your home.
+            <p className="text-foreground-muted text-lg mb-8 leading-relaxed">
+              At CasaLuma Group, we combine professional expertise with a commitment to quality that transforms houses into dream homes. Our multi-division approach means you get comprehensive service under one trusted brand.
             </p>
-            
+
+            {/* Benefits Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {benefits.map((benefit, index) => (
                 <motion.div
-                  key={index}
-                  className="flex items-center gap-3"
+                  key={benefit.text}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="flex items-center gap-3 p-3 rounded-lg bg-background/50 border border-gold/10"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-gold/10 border border-gold/30 flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0">
                     <benefit.icon className="w-5 h-5 text-gold" />
                   </div>
                   <span className="text-foreground text-sm font-medium">{benefit.text}</span>
@@ -56,32 +57,32 @@ export const WhyChooseSection = () => {
             </div>
           </motion.div>
 
+          {/* Right Stats */}
           <motion.div
-            className="relative"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8 }}
+            className="grid grid-cols-2 gap-6"
           >
-            {/* Stats Cards */}
-            <div className="grid grid-cols-2 gap-6">
-              <div className="card-premium rounded-2xl p-8 text-center">
-                <span className="text-5xl font-serif font-bold text-gold-gradient">8+</span>
-                <p className="text-foreground-muted mt-2">Years of Excellence</p>
-              </div>
-              <div className="card-premium rounded-2xl p-8 text-center">
-                <span className="text-5xl font-serif font-bold text-gold-gradient">5K+</span>
-                <p className="text-foreground-muted mt-2">Projects Completed</p>
-              </div>
-              <div className="card-premium rounded-2xl p-8 text-center">
-                <span className="text-5xl font-serif font-bold text-gold-gradient">4.9</span>
-                <p className="text-foreground-muted mt-2">Customer Rating</p>
-              </div>
-              <div className="card-premium rounded-2xl p-8 text-center">
-                <span className="text-5xl font-serif font-bold text-gold-gradient">100%</span>
-                <p className="text-foreground-muted mt-2">Satisfaction Rate</p>
-              </div>
-            </div>
+            {[
+              { value: "9+", label: "Years of Excellence" },
+              { value: "500+", label: "Projects Completed" },
+              { value: "4.9", label: "Customer Rating" },
+              { value: "100%", label: "Satisfaction Rate" },
+            ].map((stat, index) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
+                className="bg-background-deep border border-gold/20 rounded-xl p-6 text-center hover:border-gold/40 transition-colors"
+              >
+                <span className="text-4xl md:text-5xl font-serif text-gold block mb-2">{stat.value}</span>
+                <span className="text-foreground-muted text-sm uppercase tracking-wider">{stat.label}</span>
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </div>

@@ -3,7 +3,7 @@ import { MapPin } from "lucide-react";
 
 const areas = [
   "Atlanta",
-  "Marietta",
+  "Marietta", 
   "Kennesaw",
   "Smyrna",
   "Roswell",
@@ -13,61 +13,95 @@ const areas = [
 
 export const ServiceAreaSection = () => {
   return (
-    <section className="py-24 bg-background relative">
+    <section className="bg-background py-24" id="areas">
       <div className="container mx-auto px-4">
-        <motion.div 
-          className="max-w-3xl mx-auto text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="text-gold text-sm font-medium tracking-[0.2em] uppercase mb-4 block">
-            Coverage Area
-          </span>
-          <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mb-6">
-            Proudly Serving<br />
-            <span className="text-gold-gradient">Atlanta Metro Area</span>
-          </h2>
-          <p className="text-foreground-muted text-lg">
-            Our team is ready to serve homeowners across the greater Atlanta metropolitan region.
-          </p>
-        </motion.div>
-
-        <div className="flex flex-wrap justify-center gap-4">
-          {areas.map((area, index) => (
-            <motion.div
-              key={area}
-              className="flex items-center gap-2 px-6 py-3 rounded-full border border-gold/30 bg-background-deep hover:border-gold hover:bg-gold/5 transition-all cursor-default"
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.05 }}
-            >
-              <MapPin className="w-4 h-4 text-gold" />
-              <span className="text-foreground font-medium">{area}</span>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Map Visual */}
-        <motion.div 
-          className="mt-16 relative"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <div className="card-premium rounded-2xl p-12 text-center">
-            <div className="w-full h-64 rounded-xl bg-background border border-gold/20 flex items-center justify-center">
-              <div className="text-center">
-                <MapPin className="w-16 h-16 text-gold mx-auto mb-4 animate-float" />
-                <p className="text-foreground text-xl font-serif">Atlanta Metropolitan Area</p>
-                <p className="text-foreground-muted">Georgia, USA</p>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          {/* Left - Map Visual */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="relative"
+          >
+            <div className="aspect-square max-w-lg mx-auto relative">
+              {/* Decorative circles */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-full h-full rounded-full border border-gold/10" />
               </div>
+              <div className="absolute inset-8 flex items-center justify-center">
+                <div className="w-full h-full rounded-full border border-gold/20" />
+              </div>
+              <div className="absolute inset-16 flex items-center justify-center">
+                <div className="w-full h-full rounded-full border border-gold/30" />
+              </div>
+              
+              {/* Center point */}
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-32 h-32 rounded-full bg-gold/20 flex items-center justify-center">
+                  <div className="w-20 h-20 rounded-full bg-gold/30 flex items-center justify-center">
+                    <MapPin className="w-10 h-10 text-gold" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Area dots */}
+              {areas.map((area, index) => {
+                const angle = (index / areas.length) * Math.PI * 2 - Math.PI / 2;
+                const radius = 42;
+                const x = 50 + Math.cos(angle) * radius;
+                const y = 50 + Math.sin(angle) * radius;
+                
+                return (
+                  <motion.div
+                    key={area}
+                    initial={{ opacity: 0, scale: 0 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+                    className="absolute w-3 h-3 bg-gold rounded-full"
+                    style={{ left: `${x}%`, top: `${y}%`, transform: 'translate(-50%, -50%)' }}
+                  />
+                );
+              })}
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+
+          {/* Right - Content */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <span className="text-gold text-sm font-medium tracking-widest uppercase mb-4 block">
+              Where We Serve
+            </span>
+            <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-6 leading-tight">
+              Proudly Serving the <span className="text-gold italic">Atlanta Metro</span>
+            </h2>
+            <p className="text-foreground-muted text-lg mb-8 leading-relaxed">
+              From the heart of Atlanta to the surrounding communities, CasaLuma Group brings premium home services to homeowners across the metropolitan area.
+            </p>
+
+            {/* Areas Grid */}
+            <div className="grid grid-cols-2 gap-3">
+              {areas.map((area, index) => (
+                <motion.div
+                  key={area}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: index * 0.05 }}
+                  className="flex items-center gap-3 p-3 rounded-lg bg-background-deep border border-gold/10 hover:border-gold/30 transition-colors"
+                >
+                  <MapPin className="w-4 h-4 text-gold flex-shrink-0" />
+                  <span className="text-foreground font-medium">{area}</span>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -7,82 +7,90 @@ import heroHouse from "@/assets/hero-house.jpg";
 export const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Fixed Background Image with Blur */}
+      {/* Background Image */}
       <div 
-        className="fixed inset-0 bg-cover bg-center bg-no-repeat"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ 
           backgroundImage: `url(${heroHouse})`,
-          filter: 'blur(2px)',
-          transform: 'scale(1.02)',
+          backgroundAttachment: 'fixed',
         }}
       />
 
-      {/* Gradient Overlay - darker center for text readability, gold at bottom */}
-      <div className="fixed inset-0 bg-gradient-to-b from-background/50 via-background/70 to-gold/30" />
+      {/* Gradient Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/20 to-background/80" />
       
-      {/* Additional bottom gold glow */}
-      <div className="fixed bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-gold-glow/40 via-gold/20 to-transparent" />
+      {/* Bottom fade to content */}
+      <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-background to-transparent" />
 
       {/* Content Container */}
-      <div className="relative z-10 container mx-auto px-4 text-center">
+      <div className="relative z-10 container mx-auto px-4 text-center pt-20">
+        {/* Top Badge */}
         <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="mb-8"
+        >
+          <span className="inline-block bg-gold/20 backdrop-blur-sm border border-gold/40 text-gold px-6 py-2 rounded-full text-sm font-medium tracking-wider uppercase">
+            Serving Atlanta Since 2015
+          </span>
+        </motion.div>
+
+        {/* Main Title - BrownHaven Style */}
+        <motion.h1
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="max-w-4xl mx-auto"
+          transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
+          className="text-5xl md:text-6xl lg:text-8xl font-serif leading-[1.1] mb-6"
         >
-          {/* Main Title - White with shadow for readability */}
-          <h1 className="text-4xl md:text-5xl lg:text-7xl font-serif font-bold leading-tight mb-8 text-foreground [text-shadow:_0_2px_20px_rgb(0_0_0_/_60%)]">
-            Build Your Home.
-            <br />
-            Build Your Future.
-          </h1>
+          <span className="text-foreground block">Your Home.</span>
+          <span className="text-gold italic font-normal">Our Expertise.</span>
+        </motion.h1>
 
-          {/* Optional Subtitle */}
-          <motion.p 
-            className="text-lg md:text-xl text-foreground/90 font-light max-w-2xl mx-auto mb-12 [text-shadow:_0_2px_10px_rgb(0_0_0_/_50%)]"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.3 }}
-          >
-            Premium home services and craftsmanship in Atlanta, Georgia
-          </motion.p>
+        {/* Subtitle */}
+        <motion.p 
+          className="text-lg md:text-xl text-foreground/80 font-light max-w-2xl mx-auto mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.5 }}
+        >
+          Premium craftsmanship, licensed professionals, and multi-division support for every home project in Atlanta.
+        </motion.p>
 
-          {/* CTA Buttons */}
-          <motion.div 
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.5 }}
-          >
-            {/* Primary CTA - Bright Gold */}
-            <Button asChild variant="gold" size="xl" className="shadow-lg shadow-gold/30">
-              <Link to="/quote">
-                Get Your Free Quote
-              </Link>
-            </Button>
-
-            {/* Secondary Link with Arrow */}
-            <Link 
-              to="/services" 
-              className="inline-flex items-center gap-2 text-foreground font-medium hover:text-gold transition-colors group [text-shadow:_0_1px_8px_rgb(0_0_0_/_40%)]"
-            >
-              Explore Our Services
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+        {/* CTA Buttons */}
+        <motion.div 
+          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.7 }}
+        >
+          {/* Primary CTA */}
+          <Button asChild variant="gold" size="xl" className="rounded-full px-8 shadow-lg shadow-gold/30">
+            <Link to="/quote" className="flex items-center gap-2">
+              GET A FREE QUOTE
+              <ArrowRight className="w-4 h-4" />
             </Link>
-          </motion.div>
+          </Button>
+
+          {/* Secondary CTA */}
+          <Button asChild variant="outline" size="xl" className="rounded-full px-8 border-gold/50 text-gold hover:bg-gold/10 hover:border-gold">
+            <Link to="/services">
+              EXPLORE OUR SERVICES
+            </Link>
+          </Button>
         </motion.div>
       </div>
 
       {/* Scroll indicator */}
       <motion.div 
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 1, repeat: Infinity, repeatType: "reverse" }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 1.2 }}
       >
-        <div className="w-6 h-10 rounded-full border-2 border-foreground/50 flex items-start justify-center p-2">
-          <div className="w-1 h-2 bg-foreground/70 rounded-full animate-bounce" />
+        <div className="flex flex-col items-center gap-2">
+          <span className="text-foreground-muted text-xs uppercase tracking-widest">Scroll</span>
+          <div className="w-px h-8 bg-gradient-to-b from-gold to-transparent" />
         </div>
       </motion.div>
     </section>

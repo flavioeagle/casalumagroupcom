@@ -1,26 +1,33 @@
 import { Link } from "react-router-dom";
 import { Facebook, Instagram, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 
+const divisions = [
+  { label: "Home Services", href: "/services" },
+  { label: "Windows & Doors", href: "/windows" },
+  { label: "Remodeling & Flooring", href: "/remodel" },
+  { label: "CasaLuma Clean", href: "https://casalumaclean.com", external: true },
+];
+
 const serviceAreas = [
   "Atlanta", "Marietta", "Kennesaw", "Smyrna", "Roswell", "Alpharetta", "Sandy Springs"
 ];
 
 const quickLinks = [
-  { label: "Home Services", href: "/services" },
-  { label: "Windows & Doors", href: "/windows" },
-  { label: "Remodeling", href: "/remodel" },
+  { label: "Home", href: "/" },
   { label: "Get a Quote", href: "/quote" },
+  { label: "About Us", href: "/#about" },
+  { label: "Contact", href: "/quote" },
 ];
 
 export const Footer = () => {
   return (
     <footer className="bg-background-dark border-t border-gold/10">
       {/* Main Footer */}
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+      <div className="container mx-auto px-4 py-16 lg:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           {/* Brand Column */}
-          <div className="space-y-6">
-            <div className="flex flex-col">
+          <div className="lg:col-span-1">
+            <div className="flex flex-col mb-6">
               <span className="text-gold font-serif font-semibold text-3xl tracking-tight leading-none">
                 Casa<span className="font-normal">Luma</span>
               </span>
@@ -28,31 +35,42 @@ export const Footer = () => {
                 Group
               </span>
             </div>
-            <p className="text-foreground-muted text-sm leading-relaxed">
-              Premium home services in Atlanta. Licensed, insured, and committed to excellence in every project.
+            <p className="text-foreground-muted text-sm leading-relaxed mb-6">
+              Premium home services in Atlanta. Licensed, insured, and committed to excellence in every project we undertake.
             </p>
-            <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center text-foreground-muted hover:text-gold hover:border-gold transition-all">
+            <div className="flex gap-3">
+              <a href="#" className="w-10 h-10 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center text-foreground-muted hover:text-gold hover:border-gold hover:bg-gold/20 transition-all">
                 <Facebook className="w-4 h-4" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center text-foreground-muted hover:text-gold hover:border-gold transition-all">
+              <a href="#" className="w-10 h-10 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center text-foreground-muted hover:text-gold hover:border-gold hover:bg-gold/20 transition-all">
                 <Instagram className="w-4 h-4" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center text-foreground-muted hover:text-gold hover:border-gold transition-all">
+              <a href="#" className="w-10 h-10 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center text-foreground-muted hover:text-gold hover:border-gold hover:bg-gold/20 transition-all">
                 <Linkedin className="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Divisions */}
           <div>
-            <h4 className="text-gold font-serif text-lg mb-6">Quick Links</h4>
+            <h4 className="text-gold font-serif text-lg mb-6">Our Divisions</h4>
             <ul className="space-y-3">
-              {quickLinks.map((link) => (
+              {divisions.map((link) => (
                 <li key={link.href}>
-                  <Link to={link.href} className="text-foreground-muted hover:text-gold transition-colors text-sm">
-                    {link.label}
-                  </Link>
+                  {link.external ? (
+                    <a 
+                      href={link.href} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="text-foreground-muted hover:text-gold transition-colors text-sm"
+                    >
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link to={link.href} className="text-foreground-muted hover:text-gold transition-colors text-sm">
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -77,18 +95,24 @@ export const Footer = () => {
             <ul className="space-y-4">
               <li>
                 <a href="tel:+14045551234" className="flex items-center gap-3 text-foreground-muted hover:text-gold transition-colors text-sm">
-                  <Phone className="w-4 h-4 text-gold" />
+                  <div className="w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center">
+                    <Phone className="w-4 h-4 text-gold" />
+                  </div>
                   (404) 555-1234
                 </a>
               </li>
               <li>
                 <a href="mailto:info@casalumagroup.com" className="flex items-center gap-3 text-foreground-muted hover:text-gold transition-colors text-sm">
-                  <Mail className="w-4 h-4 text-gold" />
+                  <div className="w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center">
+                    <Mail className="w-4 h-4 text-gold" />
+                  </div>
                   info@casalumagroup.com
                 </a>
               </li>
               <li className="flex items-start gap-3 text-foreground-muted text-sm">
-                <MapPin className="w-4 h-4 text-gold mt-0.5" />
+                <div className="w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0">
+                  <MapPin className="w-4 h-4 text-gold" />
+                </div>
                 <span>Atlanta Metropolitan Area<br />Georgia, USA</span>
               </li>
             </ul>
