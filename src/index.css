@@ -1,96 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
+    /* CasaLuma Premium Color Palette */
+    --background: 210 45% 11%; /* #0B1C2C - Dark navy */
+    --background-deep: 210 40% 13%; /* #112233 - Deep blue */
+    --background-dark: 220 35% 7%; /* #0A0F18 - Antracite black */
+    
+    --foreground: 214 20% 96%; /* #F2F4F7 - Soft white */
+    --foreground-muted: 210 8% 66%; /* #A2A9B0 - Silver gray */
+    
+    /* Gold Accents */
+    --gold: 43 65% 52%; /* #D4AF37 - Gold strong */
+    --gold-soft: 43 50% 54%; /* #C4A451 - Gold soft */
+    --gold-glow: 45 80% 80%; /* #F3DFA2 - Gold light glow */
+    
+    /* Semantic tokens */
+    --card: 210 40% 13%;
+    --card-foreground: 214 20% 96%;
+    
+    --popover: 210 40% 13%;
+    --popover-foreground: 214 20% 96%;
+    
+    --primary: 43 65% 52%; /* Gold */
+    --primary-foreground: 210 45% 11%;
+    
+    --secondary: 210 45% 15%;
+    --secondary-foreground: 214 20% 96%;
+    
+    --muted: 210 30% 18%;
+    --muted-foreground: 210 8% 66%;
+    
+    --accent: 43 50% 54%;
+    --accent-foreground: 210 45% 11%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 214 20% 96%;
+    
+    --border: 210 30% 20%;
+    --border-gold: 43 65% 52%;
+    --input: 210 30% 18%;
+    --ring: 43 65% 52%;
+    
     --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    
+    /* Premium Effects */
+    --gold-gradient: linear-gradient(135deg, hsl(43 65% 52%), hsl(45 80% 70%), hsl(43 65% 52%));
+    --gold-border-gradient: linear-gradient(135deg, hsl(43 65% 52% / 0.8), hsl(45 80% 70% / 0.5), hsl(43 65% 52% / 0.8));
+    --dark-gradient: linear-gradient(180deg, hsl(210 45% 11%), hsl(220 35% 7%));
+    --hero-gradient: radial-gradient(ellipse at 50% 0%, hsl(210 40% 18%) 0%, hsl(210 45% 11%) 50%, hsl(220 35% 7%) 100%);
+    
+    /* Shadows */
+    --shadow-gold: 0 0 30px hsl(43 65% 52% / 0.15);
+    --shadow-gold-strong: 0 0 50px hsl(43 65% 52% / 0.25);
+    --shadow-card: 0 10px 40px hsl(220 35% 3% / 0.5);
   }
 }
 
@@ -98,8 +65,100 @@ All colors MUST be HSL.
   * {
     @apply border-border;
   }
-
+  
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  /* Gold text gradient */
+  .text-gold-gradient {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Gold border with glow */
+  .border-gold-glow {
+    border: 1px solid hsl(var(--gold) / 0.5);
+    box-shadow: var(--shadow-gold);
+  }
+  
+  /* Premium card styling */
+  .card-premium {
+    background: linear-gradient(135deg, hsl(210 40% 13%) 0%, hsl(210 45% 11%) 100%);
+    border: 1px solid hsl(var(--gold) / 0.2);
+    box-shadow: var(--shadow-card);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .card-premium:hover {
+    border-color: hsl(var(--gold) / 0.5);
+    box-shadow: var(--shadow-gold), var(--shadow-card);
+    transform: translateY(-4px);
+  }
+  
+  /* Gold line decoration */
+  .gold-line {
+    height: 1px;
+    background: var(--gold-gradient);
+    opacity: 0.6;
+  }
+  
+  .gold-line-vertical {
+    width: 1px;
+    background: var(--gold-gradient);
+    opacity: 0.6;
+  }
+  
+  /* Hero rays background */
+  .hero-rays {
+    background-image: 
+      radial-gradient(ellipse at 50% 0%, hsl(43 65% 52% / 0.08) 0%, transparent 60%),
+      linear-gradient(180deg, transparent 0%, hsl(43 65% 52% / 0.02) 50%, transparent 100%),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 100px,
+        hsl(43 65% 52% / 0.03) 100px,
+        hsl(43 65% 52% / 0.03) 101px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 100px,
+        hsl(43 65% 52% / 0.02) 100px,
+        hsl(43 65% 52% / 0.02) 101px
+      );
+  }
+  
+  /* Geometric pattern overlay */
+  .geometric-pattern {
+    background-image: 
+      linear-gradient(30deg, hsl(43 65% 52% / 0.03) 12%, transparent 12.5%, transparent 87%, hsl(43 65% 52% / 0.03) 87.5%),
+      linear-gradient(150deg, hsl(43 65% 52% / 0.03) 12%, transparent 12.5%, transparent 87%, hsl(43 65% 52% / 0.03) 87.5%),
+      linear-gradient(30deg, hsl(43 65% 52% / 0.03) 12%, transparent 12.5%, transparent 87%, hsl(43 65% 52% / 0.03) 87.5%),
+      linear-gradient(150deg, hsl(43 65% 52% / 0.03) 12%, transparent 12.5%, transparent 87%, hsl(43 65% 52% / 0.03) 87.5%);
+    background-size: 80px 140px;
+    background-position: 0 0, 0 0, 40px 70px, 40px 70px;
+  }
+}
+
+@layer utilities {
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  .animation-delay-600 {
+    animation-delay: 600ms;
   }
 }
