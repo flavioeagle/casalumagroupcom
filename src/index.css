@@ -58,6 +58,8 @@
     --shadow-gold: 0 0 30px hsl(43 65% 52% / 0.15);
     --shadow-gold-strong: 0 0 50px hsl(43 65% 52% / 0.25);
     --shadow-card: 0 10px 40px hsl(220 35% 3% / 0.5);
+    /* Hero specific */
+    --gold-glow-light: 45 80% 88%;
   }
 }
 

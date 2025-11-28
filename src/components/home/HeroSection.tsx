@@ -1,89 +1,90 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Shield, Award, Clock } from "lucide-react";
-import heroBg from "@/assets/hero-bg.jpg";
+import { ArrowRight } from "lucide-react";
+import heroHouse from "@/assets/hero-house.jpg";
 
 export const HeroSection = () => {
   return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden">
-      {/* Background Image */}
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Fixed Background Image with Blur */}
       <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${heroBg})` }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background" />
-      </div>
+        className="fixed inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ 
+          backgroundImage: `url(${heroHouse})`,
+          filter: 'blur(2px)',
+          transform: 'scale(1.02)',
+        }}
+      />
 
-      {/* Geometric Pattern Overlay */}
-      <div className="absolute inset-0 geometric-pattern opacity-30" />
+      {/* Gradient Overlay - darker center for text readability, gold at bottom */}
+      <div className="fixed inset-0 bg-gradient-to-b from-background/50 via-background/70 to-gold/30" />
+      
+      {/* Additional bottom gold glow */}
+      <div className="fixed bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-gold-glow/40 via-gold/20 to-transparent" />
 
-      {/* Content */}
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
+      {/* Content Container */}
+      <div className="relative z-10 container mx-auto px-4 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="max-w-4xl mx-auto"
+        >
+          {/* Main Title - White with shadow for readability */}
+          <h1 className="text-4xl md:text-5xl lg:text-7xl font-serif font-bold leading-tight mb-8 text-foreground [text-shadow:_0_2px_20px_rgb(0_0_0_/_60%)]">
+            Build Your Home.
+            <br />
+            Build Your Future.
+          </h1>
+
+          {/* Optional Subtitle */}
+          <motion.p 
+            className="text-lg md:text-xl text-foreground/90 font-light max-w-2xl mx-auto mb-12 [text-shadow:_0_2px_10px_rgb(0_0_0_/_50%)]"
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 1, delay: 0.3 }}
           >
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gold/30 bg-background/50 backdrop-blur-sm mb-8">
-              <div className="w-2 h-2 rounded-full bg-gold animate-pulse" />
-              <span className="text-gold text-sm font-medium tracking-wide">Serving Atlanta Since 2015</span>
-            </div>
+            Premium home services and craftsmanship in Atlanta, Georgia
+          </motion.p>
 
-            {/* Headline */}
-            <h1 className="text-4xl md:text-5xl lg:text-7xl font-serif font-bold leading-tight mb-6">
-              <span className="text-foreground">Your Home.</span>
-              <br />
-              <span className="text-gold-gradient">Our Expertise.</span>
-            </h1>
-
-            {/* Subheadline */}
-            <p className="text-xl md:text-2xl text-foreground-muted font-light max-w-2xl mx-auto mb-10 leading-relaxed">
-              Premium craftsmanship, licensed professionals, and multi-division support for every home project in Atlanta.
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button asChild variant="gold" size="xl">
-                <Link to="/quote" className="flex items-center gap-2">
-                  Get a Free Quote
-                  <ArrowRight className="w-5 h-5" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="xl">
-                <Link to="/services">Explore Our Services</Link>
-              </Button>
-            </div>
-          </motion.div>
-
-          {/* Trust Badges */}
+          {/* CTA Buttons */}
           <motion.div 
-            className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6"
-            initial={{ opacity: 0, y: 40 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            transition={{ duration: 1, delay: 0.5 }}
           >
-            {[
-              { icon: Shield, label: "Licensed & Insured" },
-              { icon: Award, label: "Premium Craftsmanship" },
-              { icon: Clock, label: "Fast Response Time" },
-            ].map((item, index) => (
-              <div 
-                key={index}
-                className="flex items-center justify-center gap-3 px-6 py-4 rounded-lg border border-gold/20 bg-background/30 backdrop-blur-sm"
-              >
-                <item.icon className="w-5 h-5 text-gold" />
-                <span className="text-foreground text-sm font-medium">{item.label}</span>
-              </div>
-            ))}
+            {/* Primary CTA - Bright Gold */}
+            <Button asChild variant="gold" size="xl" className="shadow-lg shadow-gold/30">
+              <Link to="/quote">
+                Get Your Free Quote
+              </Link>
+            </Button>
+
+            {/* Secondary Link with Arrow */}
+            <Link 
+              to="/services" 
+              className="inline-flex items-center gap-2 text-foreground font-medium hover:text-gold transition-colors group [text-shadow:_0_1px_8px_rgb(0_0_0_/_40%)]"
+            >
+              Explore Our Services
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </motion.div>
-        </div>
+        </motion.div>
       </div>
 
-      {/* Gold Line Decoration */}
-      <div className="absolute bottom-0 left-0 right-0 h-px gold-line" />
+      {/* Scroll indicator */}
+      <motion.div 
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, delay: 1, repeat: Infinity, repeatType: "reverse" }}
+      >
+        <div className="w-6 h-10 rounded-full border-2 border-foreground/50 flex items-start justify-center p-2">
+          <div className="w-1 h-2 bg-foreground/70 rounded-full animate-bounce" />
+        </div>
+      </motion.div>
     </section>
   );
 };
