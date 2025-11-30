@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { Send, Phone, Mail, MapPin, Upload } from "lucide-react";
+import { Send, Phone, Mail, MapPin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 const serviceTypes = [
@@ -311,18 +311,6 @@ const Quote = () => {
                     </Select>
                   </div>
                   
-                  <div className="space-y-2 md:col-span-2">
-                    <label className="text-foreground text-sm font-medium">Upload Photos (Optional)</label>
-                    <div className="border-2 border-dashed border-gold/20 rounded-lg p-8 text-center hover:border-gold/40 transition-colors cursor-pointer">
-                      <Upload className="w-8 h-8 text-gold mx-auto mb-2" />
-                      <p className="text-foreground-muted text-sm">
-                        Drag and drop files here, or click to browse
-                      </p>
-                      <p className="text-foreground-muted/50 text-xs mt-1">
-                        JPG, PNG, or PDF up to 10MB each
-                      </p>
-                    </div>
-                  </div>
                 </div>
                 
                 <Button 
