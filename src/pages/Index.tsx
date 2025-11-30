@@ -19,6 +19,15 @@ const Index = () => {
       <ServiceAreaSection />
       <TestimonialsSection />
       <CTASection />
+      
+      {/* SEO Text Block */}
+      <section className="py-12 bg-background-deep border-t border-gold/10">
+        <div className="container mx-auto px-4">
+          <p className="text-foreground-muted/60 text-sm text-center max-w-3xl mx-auto leading-relaxed">
+            We serve residents across Georgia, North Carolina, South Carolina, and Tennessee with premium home services including cleaning, remodeling, windows &amp; doors, and home repair.
+          </p>
+        </div>
+      </section>
     </Layout>
   );
 };
