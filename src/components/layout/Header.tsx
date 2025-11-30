@@ -6,11 +6,11 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const menuLinks = [
   { label: "Home", href: "/" },
-  { label: "Nossos Serviços", href: "/services" },
-  { label: "Janelas e Portas", href: "/windows" },
-  { label: "Remodelagem", href: "/remodel" },
-  { label: "Solicitar Orçamento", href: "/quote" },
-  { label: "Reserve Seu Serviço", href: "/quote", highlight: true },
+  { label: "Our Services", href: "/services" },
+  { label: "Windows & Doors", href: "/windows" },
+  { label: "Remodeling", href: "/remodel" },
+  { label: "Request a Quote", href: "/quote" },
+  { label: "Book Your Service", href: "/quote", highlight: true },
 ];
 
 const divisions = [
@@ -151,8 +151,8 @@ export const Header = () => {
                     onClick={() => setMobileMenuOpen(false)}
                     className="bg-gold text-background p-5 rounded-sm text-center hover:bg-gold-soft transition-colors group"
                   >
-                    <span className="font-serif text-lg block leading-tight">Reserve Seu</span>
-                    <span className="font-serif text-lg font-semibold">Serviço</span>
+                    <span className="font-serif text-lg block leading-tight">Book Your</span>
+                    <span className="font-serif text-lg font-semibold">Service</span>
                     <ArrowRight className="w-4 h-4 mx-auto mt-2 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </Link>
                   <Link
@@ -160,8 +160,8 @@ export const Header = () => {
                     onClick={() => setMobileMenuOpen(false)}
                     className="bg-transparent border border-gold/40 text-gold p-5 rounded-sm text-center hover:border-gold hover:bg-gold/5 transition-all group"
                   >
-                    <span className="font-serif text-lg block leading-tight">Encontre Sua</span>
-                    <span className="font-serif text-lg font-semibold">Divisão</span>
+                    <span className="font-serif text-lg block leading-tight">Find Your</span>
+                    <span className="font-serif text-lg font-semibold">Division</span>
                     <ArrowRight className="w-4 h-4 mx-auto mt-2 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </Link>
                 </div>
@@ -169,7 +169,7 @@ export const Header = () => {
                 {/* Navigation Links */}
                 <div className="mb-10">
                   <h3 className="text-gold/60 text-xs tracking-[0.3em] uppercase mb-4 font-sans">
-                    Navegação
+                    Navigation
                   </h3>
                   <nav className="space-y-1">
                     {menuLinks.map((link) => (
@@ -195,7 +195,7 @@ export const Header = () => {
                 {/* Divisions */}
                 <div className="mb-10">
                   <h3 className="text-gold/60 text-xs tracking-[0.3em] uppercase mb-4 font-sans">
-                    Nossas Divisões
+                    Our Divisions
                   </h3>
                   <div className="space-y-1">
                     {divisions.map((division) => (
@@ -229,7 +229,7 @@ export const Header = () => {
                 {/* Contact Info */}
                 <div className="pt-6 border-t border-gold/10">
                   <h3 className="text-gold/60 text-xs tracking-[0.3em] uppercase mb-4 font-sans">
-                    Contato
+                    Contact
                   </h3>
                   <div className="space-y-3">
                     <a 
