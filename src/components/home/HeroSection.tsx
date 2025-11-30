@@ -2,54 +2,27 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import heroHouse from "@/assets/hero-house.jpg";
 
 export const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#0A0A0A]">
-      {/* Ambient Gold Rays */}
-      <div className="absolute inset-0 overflow-hidden">
-        {/* Central gold glow */}
-        <div 
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] opacity-20"
-          style={{
-            background: 'radial-gradient(ellipse at center, hsl(var(--gold)) 0%, transparent 70%)',
-          }}
-        />
-        
-        {/* Subtle ray lines */}
-        <svg className="absolute inset-0 w-full h-full opacity-10" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="goldRay" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="transparent" />
-              <stop offset="50%" stopColor="hsl(43, 74%, 49%)" />
-              <stop offset="100%" stopColor="transparent" />
-            </linearGradient>
-          </defs>
-          {/* Diagonal rays emanating from center */}
-          <line x1="960" y1="540" x2="1920" y2="0" stroke="url(#goldRay)" strokeWidth="1" />
-          <line x1="960" y1="540" x2="1920" y2="270" stroke="url(#goldRay)" strokeWidth="0.5" />
-          <line x1="960" y1="540" x2="1920" y2="540" stroke="url(#goldRay)" strokeWidth="1" />
-          <line x1="960" y1="540" x2="1920" y2="810" stroke="url(#goldRay)" strokeWidth="0.5" />
-          <line x1="960" y1="540" x2="1920" y2="1080" stroke="url(#goldRay)" strokeWidth="1" />
-          <line x1="960" y1="540" x2="0" y2="0" stroke="url(#goldRay)" strokeWidth="1" />
-          <line x1="960" y1="540" x2="0" y2="270" stroke="url(#goldRay)" strokeWidth="0.5" />
-          <line x1="960" y1="540" x2="0" y2="540" stroke="url(#goldRay)" strokeWidth="1" />
-          <line x1="960" y1="540" x2="0" y2="810" stroke="url(#goldRay)" strokeWidth="0.5" />
-          <line x1="960" y1="540" x2="0" y2="1080" stroke="url(#goldRay)" strokeWidth="1" />
-        </svg>
-
-        {/* Geometric accent lines */}
-        <div className="absolute top-20 left-10 w-32 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
-        <div className="absolute top-32 right-20 w-48 h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
-        <div className="absolute bottom-32 left-20 w-24 h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent" />
-        <div className="absolute bottom-20 right-10 w-40 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
-      </div>
-
-      {/* Subtle noise texture overlay */}
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Background Image */}
       <div 
-        className="absolute inset-0 opacity-[0.03]"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ 
+          backgroundImage: `url(${heroHouse})`,
+        }}
+      />
+
+      {/* Dark Overlay for text readability */}
+      <div className="absolute inset-0 bg-black/50" />
+
+      {/* Subtle gold vignette accent */}
+      <div 
+        className="absolute inset-0 opacity-30"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+          background: 'radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.4) 100%)',
         }}
       />
 
