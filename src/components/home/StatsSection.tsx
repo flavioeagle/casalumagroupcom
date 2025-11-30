@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
 
 const stats = [
-  { value: "500", suffix: "+", label: "Projects Completed", description: "Delivered with excellence and attention to detail." },
-  { value: "9", suffix: "+", label: "Years of Experience", description: "Serving Atlanta homeowners since 2015." },
-  { value: "150", suffix: "+", label: "5-Star Reviews", description: "Trusted by families across the metro area." },
+  { value: "500", suffix: "+", label: "Projects Completed", description: "Delivered with precision and meticulous attention to detail." },
+  { value: "9", suffix: "+", label: "Years of Excellence", description: "Proudly serving Atlanta homeowners since 2015." },
+  { value: "150", suffix: "+", label: "5-Star Reviews", description: "Trusted by families throughout the metro area." },
 ];
 
 export const StatsSection = () => {

@@ -64,8 +64,8 @@ const Quote = () => {
       if (error) throw error;
 
       toast({
-        title: "Request Submitted!",
-        description: "We'll contact you within 24 hours to discuss your project.",
+        title: "Request Received!",
+        description: "Thank you for reaching out. Our team will contact you within 24 hours.",
       });
       
       // Reset form
@@ -82,8 +82,8 @@ const Quote = () => {
     } catch (error: any) {
       console.error("Form submission error:", error);
       toast({
-        title: "Submission Failed",
-        description: "There was an error submitting your request. Please try again or call us directly.",
+        title: "Unable to Submit",
+        description: "We encountered an issue processing your request. Please try again or call us directly at (470) 833-8890.",
         variant: "destructive",
       });
     } finally {
@@ -104,15 +104,15 @@ const Quote = () => {
             transition={{ duration: 0.6 }}
           >
             <span className="text-gold text-sm font-medium tracking-[0.2em] uppercase mb-4 block">
-              Request a Quote
+              Request Your Estimate
             </span>
             <h1 className="text-4xl md:text-6xl font-serif font-bold text-foreground mb-6">
-              Get Your Free<br />
-              <span className="text-gold-gradient">Project Estimate</span>
+              Let's Discuss<br />
+              <span className="text-gold-gradient">Your Project</span>
             </h1>
             <p className="text-foreground-muted text-lg leading-relaxed">
-              Fill out the form below and our team will provide you with a detailed 
-              quote within 24 hours.
+              Share your vision with us. Complete the form below and our team will 
+              provide a detailed, no-obligation estimate within 24 hours.
             </p>
           </motion.div>
         </div>
@@ -130,7 +130,7 @@ const Quote = () => {
               transition={{ duration: 0.6 }}
             >
               <h2 className="text-2xl font-serif font-bold text-foreground mb-6">
-                Contact Information
+                Get in Touch
               </h2>
               
               <div className="space-y-6">
@@ -174,24 +174,24 @@ const Quote = () => {
               
               <div className="mt-10 card-premium rounded-xl p-6">
                 <h3 className="text-lg font-serif font-semibold text-foreground mb-3">
-                  What to Expect
+                  What Happens Next
                 </h3>
                 <ul className="space-y-2 text-foreground-muted text-sm">
                   <li className="flex items-start gap-2">
                     <span className="text-gold">•</span>
-                    Response within 24 hours
+                    We respond within 24 hours
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-gold">•</span>
-                    Free on-site consultation
+                    Complimentary on-site consultation
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-gold">•</span>
-                    Detailed written estimate
+                    Detailed written estimate provided
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-gold">•</span>
-                    No obligation to proceed
+                    Zero obligation to proceed
                   </li>
                 </ul>
               </div>
@@ -218,7 +218,7 @@ const Quote = () => {
                   </div>
                   
                   <div className="space-y-2">
-                    <label className="text-foreground text-sm font-medium">Email *</label>
+                    <label className="text-foreground text-sm font-medium">Email Address *</label>
                     <Input 
                       required 
                       type="email"
@@ -230,7 +230,7 @@ const Quote = () => {
                   </div>
                   
                   <div className="space-y-2">
-                    <label className="text-foreground text-sm font-medium">Phone *</label>
+                    <label className="text-foreground text-sm font-medium">Phone Number *</label>
                     <Input 
                       required 
                       type="tel"
@@ -242,14 +242,14 @@ const Quote = () => {
                   </div>
                   
                   <div className="space-y-2">
-                    <label className="text-foreground text-sm font-medium">Service Type *</label>
+                    <label className="text-foreground text-sm font-medium">Service Needed *</label>
                     <Select 
                       required 
                       value={formData.serviceType}
                       onValueChange={(value) => handleInputChange("serviceType", value)}
                     >
                       <SelectTrigger className="bg-background border-gold/20 focus:border-gold text-foreground">
-                        <SelectValue placeholder="Select service" />
+                        <SelectValue placeholder="Select a service" />
                       </SelectTrigger>
                       <SelectContent className="bg-background-deep border-gold/20">
                         {serviceTypes.map((type) => (
@@ -265,7 +265,7 @@ const Quote = () => {
                     <label className="text-foreground text-sm font-medium">Property Address *</label>
                     <Input 
                       required 
-                      placeholder="123 Main St, Atlanta, GA 30301"
+                      placeholder="123 Main Street, Atlanta, GA 30301"
                       value={formData.address}
                       onChange={(e) => handleInputChange("address", e.target.value)}
                       className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
@@ -273,11 +273,11 @@ const Quote = () => {
                   </div>
                   
                   <div className="space-y-2 md:col-span-2">
-                    <label className="text-foreground text-sm font-medium">Project Description *</label>
+                    <label className="text-foreground text-sm font-medium">Project Details *</label>
                     <Textarea 
                       required 
                       rows={4}
-                      placeholder="Please describe your project in detail..."
+                      placeholder="Please describe your project, including any specific requirements or preferences..."
                       value={formData.message}
                       onChange={(e) => handleInputChange("message", e.target.value)}
                       className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50 resize-none"
@@ -301,7 +301,7 @@ const Quote = () => {
                       onValueChange={(value) => handleInputChange("preferredTime", value)}
                     >
                       <SelectTrigger className="bg-background border-gold/20 focus:border-gold text-foreground">
-                        <SelectValue placeholder="Select time" />
+                        <SelectValue placeholder="Select a time" />
                       </SelectTrigger>
                       <SelectContent className="bg-background-deep border-gold/20">
                         <SelectItem value="Morning (8am - 12pm)" className="text-foreground hover:bg-gold/10">Morning (8am - 12pm)</SelectItem>
@@ -325,7 +325,7 @@ const Quote = () => {
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? (
-                    "Submitting..."
+                    "Sending Request..."
                   ) : (
                     <>
                       Submit Request

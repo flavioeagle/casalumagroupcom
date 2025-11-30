@@ -22,17 +22,18 @@ export const CTASection = () => {
         >
           {/* Heading */}
           <h2 className="text-3xl md:text-5xl lg:text-6xl font-serif text-foreground mb-6 leading-tight">
-            Ready to <span className="text-gold italic">Upgrade</span> Your Home?
+            Ready to <span className="text-gold italic">Transform</span> Your Home?
           </h2>
           <p className="text-foreground-muted text-lg md:text-xl mb-10 max-w-2xl mx-auto">
-            Request your free quote today and let our experts transform your vision into reality.
+            Schedule your complimentary consultation today and discover how our expert team 
+            can bring your vision to life—beautifully and on budget.
           </p>
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
             <Button asChild variant="gold" size="xl" className="rounded-full px-10 shadow-lg shadow-gold/30">
               <Link to="/quote" className="flex items-center gap-2">
-                GET FREE QUOTE
+                REQUEST FREE ESTIMATE
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </Button>
@@ -53,11 +54,11 @@ export const CTASection = () => {
             </span>
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 bg-gold rounded-full" />
-              Free Estimates
+              Free Consultations
             </span>
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 bg-gold rounded-full" />
-              100% Satisfaction
+              100% Satisfaction Guarantee
             </span>
           </div>
         </motion.div>

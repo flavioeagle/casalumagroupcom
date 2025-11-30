@@ -5,22 +5,22 @@ const badges = [
   {
     icon: Shield,
     title: "Licensed & Insured",
-    description: "Full protection on every project we undertake."
+    description: "Complete protection and peace of mind on every project."
   },
   {
     icon: Award,
     title: "Premium Craftsmanship",
-    description: "Quality materials and expert installation."
+    description: "Quality materials and expert installation, guaranteed."
   },
   {
     icon: Clock,
-    title: "Fast Response",
-    description: "Quick turnaround for all your home needs."
+    title: "Responsive Service",
+    description: "Prompt communication and efficient project timelines."
   },
   {
     icon: Users,
-    title: "Multi-Division Support",
-    description: "One company for all your home services."
+    title: "One-Stop Solution",
+    description: "All your home services under one trusted brand."
   }
 ];
 

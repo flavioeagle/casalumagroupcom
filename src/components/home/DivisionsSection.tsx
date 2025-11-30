@@ -6,7 +6,7 @@ const divisions = [
   {
     icon: Sparkles,
     title: "CasaLuma Clean",
-    description: "Professional residential and commercial cleaning services. Deep cleaning, move-in/out, recurring maintenance, and more.",
+    description: "Meticulous residential and commercial cleaning services. Deep cleaning, move-in/out preparation, and recurring maintenance tailored to your lifestyle.",
     href: "https://casalumaclean.com",
     external: true,
     cta: "Visit Website",
@@ -14,7 +14,7 @@ const divisions = [
   {
     icon: Wrench,
     title: "Home Services",
-    description: "Complete home maintenance including drywall repair, painting, carpentry, TV mounting, furniture assembly, and general repairs.",
+    description: "Comprehensive home maintenance including precision drywall repair, expert painting, custom carpentry, TV mounting, furniture assembly, and skilled repairs.",
     href: "/services",
     external: false,
     cta: "View Services",
@@ -22,7 +22,7 @@ const divisions = [
   {
     icon: DoorOpen,
     title: "Windows & Doors",
-    description: "Expert installation and replacement of windows, exterior doors, interior doors, sliding doors, and French doors.",
+    description: "Premium installation and replacement of energy-efficient windows, elegant entry doors, interior doors, sliding glass doors, and sophisticated French doors.",
     href: "/windows",
     external: false,
     cta: "Learn More",
@@ -30,7 +30,7 @@ const divisions = [
   {
     icon: PaintBucket,
     title: "Remodeling & Flooring",
-    description: "Transform your space with LVP flooring, interior painting, kitchen upgrades, bathroom renovations, and accent walls.",
+    description: "Transform your space with luxury vinyl plank flooring, designer interior painting, kitchen refinements, bathroom renovations, and stunning accent walls.",
     href: "/remodel",
     external: false,
     cta: "Explore Options",
@@ -50,13 +50,14 @@ export const DivisionsSection = () => {
           className="text-center max-w-3xl mx-auto mb-16"
         >
           <span className="text-gold text-sm font-medium tracking-widest uppercase mb-4 block">
-            Our Divisions
+            Our Specialized Divisions
           </span>
           <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-6">
             Complete Home Care <span className="text-gold italic">Under One Roof</span>
           </h2>
           <p className="text-foreground-muted text-lg">
-            From cleaning to remodeling, CasaLuma Group provides comprehensive home services through our specialized divisions.
+            From pristine cleaning to stunning renovations, CasaLuma Group provides end-to-end home services 
+            through our specialized divisions—each dedicated to excellence in their craft.
           </p>
         </motion.div>
 
