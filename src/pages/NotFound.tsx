@@ -21,12 +21,12 @@ const NotFound = () => {
             Page Not Found
           </h1>
           <p className="text-foreground-muted text-lg mb-8 max-w-md mx-auto">
-            The page you're looking for doesn't exist or has been moved.
+            We couldn't find the page you're looking for. It may have been moved or no longer exists.
           </p>
           <Button asChild variant="gold" size="lg">
             <Link to="/" className="flex items-center gap-2">
               <Home className="w-5 h-5" />
-              Return Home
+              Return to Home
             </Link>
           </Button>
         </motion.div>

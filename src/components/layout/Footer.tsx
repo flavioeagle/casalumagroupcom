@@ -14,7 +14,7 @@ const serviceAreas = [
 
 const quickLinks = [
   { label: "Home", href: "/" },
-  { label: "Get a Quote", href: "/quote" },
+  { label: "Request Estimate", href: "/quote" },
   { label: "About Us", href: "/#about" },
   { label: "Contact", href: "/quote" },
 ];
@@ -36,16 +36,17 @@ export const Footer = () => {
               </span>
             </div>
             <p className="text-foreground-muted text-sm leading-relaxed mb-6">
-              Premium home services in Atlanta. Licensed, insured, and committed to excellence in every project we undertake.
+              Atlanta's premier home services provider. Licensed, insured, and dedicated 
+              to delivering exceptional results on every project.
             </p>
             <div className="flex gap-3">
-              <a href="#" className="w-10 h-10 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center text-foreground-muted hover:text-gold hover:border-gold hover:bg-gold/20 transition-all">
+              <a href="#" aria-label="Follow us on Facebook" className="w-10 h-10 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center text-foreground-muted hover:text-gold hover:border-gold hover:bg-gold/20 transition-all">
                 <Facebook className="w-4 h-4" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center text-foreground-muted hover:text-gold hover:border-gold hover:bg-gold/20 transition-all">
+              <a href="#" aria-label="Follow us on Instagram" className="w-10 h-10 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center text-foreground-muted hover:text-gold hover:border-gold hover:bg-gold/20 transition-all">
                 <Instagram className="w-4 h-4" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center text-foreground-muted hover:text-gold hover:border-gold hover:bg-gold/20 transition-all">
+              <a href="#" aria-label="Connect on LinkedIn" className="w-10 h-10 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center text-foreground-muted hover:text-gold hover:border-gold hover:bg-gold/20 transition-all">
                 <Linkedin className="w-4 h-4" />
               </a>
             </div>

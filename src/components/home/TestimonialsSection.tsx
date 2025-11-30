@@ -6,21 +6,21 @@ const testimonials = [
     name: "Sarah M.",
     location: "Atlanta, GA",
     rating: 5,
-    text: "CasaLuma Group transformed our entire home. From new windows to flooring, they handled everything professionally. Couldn't be happier with the results!",
+    text: "CasaLuma Group exceeded every expectation. From new windows to complete flooring, they handled everything with professionalism and care. Our home has never looked better.",
     service: "Windows & Remodeling"
   },
   {
     name: "Michael R.",
     location: "Marietta, GA", 
     rating: 5,
-    text: "Fast, reliable, and excellent craftsmanship. The team was professional from start to finish. Our kitchen renovation exceeded all expectations.",
-    service: "Kitchen Remodel"
+    text: "Impeccable work, clear communication, and exceptional attention to detail. Our kitchen renovation was completed on time and the results are stunning. Highly recommend.",
+    service: "Kitchen Renovation"
   },
   {
     name: "Jennifer K.",
     location: "Alpharetta, GA",
     rating: 5,
-    text: "Finally found a company that does it all! No more juggling multiple contractors. CasaLuma is now our go-to for all home services.",
+    text: "Finally, one company that does it all—and does it right. No more juggling multiple contractors. CasaLuma has become our go-to for every home improvement need.",
     service: "Home Services"
   },
 ];
@@ -38,13 +38,14 @@ export const TestimonialsSection = () => {
           className="text-center max-w-3xl mx-auto mb-16"
         >
           <span className="text-gold text-sm font-medium tracking-widest uppercase mb-4 block">
-            Testimonials
+            Client Testimonials
           </span>
           <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-6">
             What Our <span className="text-gold italic">Clients Say</span>
           </h2>
           <p className="text-foreground-muted text-lg">
-            Don't just take our word for it. Here's what homeowners across Atlanta have to say about working with CasaLuma Group.
+            Don't just take our word for it. Hear from homeowners across Atlanta who've 
+            experienced the CasaLuma difference firsthand.
           </p>
         </motion.div>
 

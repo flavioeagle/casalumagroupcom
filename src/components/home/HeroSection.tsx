@@ -32,19 +32,19 @@ export const HeroSection = () => {
           className="mb-8"
         >
           <span className="inline-block bg-gold/20 backdrop-blur-sm border border-gold/40 text-gold px-6 py-2 rounded-full text-sm font-medium tracking-wider uppercase">
-            Serving Atlanta Since 2015
+            Atlanta's Premier Home Services Since 2015
           </span>
         </motion.div>
 
-        {/* Main Title - BrownHaven Style */}
+        {/* Main Title - Premium Luxury Style */}
         <motion.h1
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
           className="text-5xl md:text-6xl lg:text-8xl font-serif leading-[1.1] mb-6"
         >
-          <span className="text-foreground block">Your Home.</span>
-          <span className="text-gold italic font-normal">Our Expertise.</span>
+          <span className="text-foreground block">Elevate Your Home.</span>
+          <span className="text-gold italic font-normal">Experience the Difference.</span>
         </motion.h1>
 
         {/* Subtitle */}
@@ -54,7 +54,8 @@ export const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5 }}
         >
-          Premium craftsmanship, licensed professionals, and multi-division support for every home project in Atlanta.
+          Exceptional craftsmanship meets personalized service. From windows to complete renovations, 
+          we deliver results that exceed expectations—on time, every time.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -67,7 +68,7 @@ export const HeroSection = () => {
           {/* Primary CTA */}
           <Button asChild variant="gold" size="xl" className="rounded-full px-8 shadow-lg shadow-gold/30">
             <Link to="/quote" className="flex items-center gap-2">
-              GET A FREE QUOTE
+              REQUEST YOUR FREE ESTIMATE
               <ArrowRight className="w-4 h-4" />
             </Link>
           </Button>
@@ -89,7 +90,7 @@ export const HeroSection = () => {
         transition={{ duration: 1, delay: 1.2 }}
       >
         <div className="flex flex-col items-center gap-2">
-          <span className="text-foreground-muted text-xs uppercase tracking-widest">Scroll</span>
+          <span className="text-foreground-muted text-xs uppercase tracking-widest">Discover More</span>
           <div className="w-px h-8 bg-gradient-to-b from-gold to-transparent" />
         </div>
       </motion.div>

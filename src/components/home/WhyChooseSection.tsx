@@ -2,12 +2,12 @@ import { motion } from "framer-motion";
 import { Shield, Clock, Award, Users, MapPin, ThumbsUp } from "lucide-react";
 
 const benefits = [
-  { icon: Shield, text: "Licensed & Insured Professionals" },
-  { icon: Users, text: "Multi-Division Convenience" },
-  { icon: Award, text: "Premium Craftsmanship" },
-  { icon: ThumbsUp, text: "Reliable & Trusted Experts" },
+  { icon: Shield, text: "Fully Licensed & Insured" },
+  { icon: Users, text: "One Call for All Services" },
+  { icon: Award, text: "Uncompromising Quality" },
+  { icon: ThumbsUp, text: "Trusted by 500+ Families" },
   { icon: MapPin, text: "Local Atlanta Expertise" },
-  { icon: Clock, text: "Fast Response Times" },
+  { icon: Clock, text: "Prompt, Reliable Service" },
 ];
 
 export const WhyChooseSection = () => {
@@ -28,13 +28,15 @@ export const WhyChooseSection = () => {
             transition={{ duration: 0.8 }}
           >
             <span className="text-gold text-sm font-medium tracking-widest uppercase mb-4 block">
-              Why Choose Us
+              Why Homeowners Choose Us
             </span>
             <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-6 leading-tight">
-              Excellence in <span className="text-gold italic">Every Project</span> We Deliver
+              Excellence Isn't Optional— <span className="text-gold italic">It's Our Standard</span>
             </h2>
             <p className="text-foreground-muted text-lg mb-8 leading-relaxed">
-              At CasaLuma Group, we combine professional expertise with a commitment to quality that transforms houses into dream homes. Our multi-division approach means you get comprehensive service under one trusted brand.
+              At CasaLuma Group, we believe every home deserves the finest care. Our multi-division 
+              approach means you get comprehensive, white-glove service from a team that treats your 
+              home as if it were our own.
             </p>
 
             {/* Benefits Grid */}
@@ -67,8 +69,8 @@ export const WhyChooseSection = () => {
           >
             {[
               { value: "9+", label: "Years of Excellence" },
-              { value: "500+", label: "Projects Completed" },
-              { value: "4.9", label: "Customer Rating" },
+              { value: "500+", label: "Happy Homeowners" },
+              { value: "4.9", label: "Average Rating" },
               { value: "100%", label: "Satisfaction Rate" },
             ].map((stat, index) => (
               <motion.div

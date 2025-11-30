@@ -16,17 +16,17 @@ const services = [
   {
     icon: Square,
     title: "Window Installation",
-    description: "Professional installation of new windows with perfect fit and finish.",
+    description: "Professional installation of new windows with precision fit and superior finish.",
   },
   {
     icon: Square,
     title: "Window Replacement",
-    description: "Upgrade your old windows with energy-efficient modern options.",
+    description: "Upgrade outdated windows with energy-efficient, modern solutions.",
   },
   {
     icon: DoorOpen,
     title: "Exterior Doors",
-    description: "Front doors, back doors, and storm doors installed with precision.",
+    description: "Front doors, back doors, and storm doors installed with expert precision.",
   },
   {
     icon: DoorOpen,
@@ -35,21 +35,21 @@ const services = [
   },
   {
     icon: Square,
-    title: "Sliding Doors",
-    description: "Beautiful sliding glass doors that bring the outdoors in.",
+    title: "Sliding Glass Doors",
+    description: "Elegant sliding doors that seamlessly connect indoor and outdoor living.",
   },
   {
     icon: DoorOpen,
     title: "French Doors",
-    description: "Elegant French doors that add style and functionality.",
+    description: "Sophisticated French doors that add timeless elegance to any space.",
   },
 ];
 
 const benefits = [
-  { icon: Ruler, title: "Free Measurement Visits", description: "Complimentary in-home consultations" },
-  { icon: Shield, title: "Warranty Protection", description: "Comprehensive coverage on all installations" },
-  { icon: Sun, title: "Energy Efficient", description: "Reduce energy bills with modern solutions" },
-  { icon: Wind, title: "Weather Resistant", description: "Built to withstand Georgia's climate" },
+  { icon: Ruler, title: "Complimentary Measurements", description: "Free in-home consultations and precise measurements" },
+  { icon: Shield, title: "Comprehensive Warranty", description: "Full coverage protection on all installations" },
+  { icon: Sun, title: "Energy Efficient", description: "Reduce utility costs with modern, efficient solutions" },
+  { icon: Wind, title: "Weather Resistant", description: "Engineered to withstand Georgia's diverse climate" },
 ];
 
 const Windows = () => {
@@ -73,8 +73,8 @@ const Windows = () => {
               <span className="text-gold-gradient">Doors in Atlanta</span>
             </h1>
             <p className="text-foreground-muted text-lg leading-relaxed">
-              Transform your home with our expert window and door installation services. 
-              Energy-efficient, beautiful, and built to last.
+              Elevate your home with our expert window and door installation services. 
+              Energy-efficient, beautifully crafted, and built to last a lifetime.
             </p>
           </motion.div>
         </div>
@@ -129,7 +129,7 @@ const Windows = () => {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground">
-              Why Choose <span className="text-gold-gradient">CasaLuma</span>
+              The CasaLuma <span className="text-gold-gradient">Advantage</span>
             </h2>
           </motion.div>
           
@@ -169,14 +169,14 @@ const Windows = () => {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-6">
-              Schedule a Free Measurement
+              Schedule Your Free Consultation
             </h2>
             <p className="text-foreground-muted text-lg mb-8">
-              Our experts will visit your home, take precise measurements, and provide a detailed quote.
+              Our experts will visit your home, take precise measurements, and provide a comprehensive estimate—all at no cost.
             </p>
             <Button asChild variant="gold" size="xl">
               <Link to="/quote" className="flex items-center gap-2">
-                Schedule Visit
+                Book Consultation
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </Button>

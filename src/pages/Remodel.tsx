@@ -16,37 +16,37 @@ const services = [
   {
     icon: Square,
     title: "LVP Flooring",
-    description: "Luxury vinyl plank flooring that combines beauty with durability.",
+    description: "Luxury vinyl plank flooring that combines stunning aesthetics with exceptional durability.",
   },
   {
     icon: Paintbrush,
     title: "Professional Painting",
-    description: "Interior painting with premium finishes and meticulous prep work.",
+    description: "Interior painting with premium finishes and meticulous surface preparation.",
   },
   {
     icon: UtensilsCrossed,
     title: "Kitchen Upgrades",
-    description: "Cabinet refinishing, countertop updates, and hardware replacement.",
+    description: "Cabinet refinishing, countertop updates, and hardware replacement for a fresh look.",
   },
   {
     icon: Bath,
     title: "Bathroom Upgrades",
-    description: "Vanity updates, fixture replacements, and tile work.",
+    description: "Vanity updates, fixture replacements, and tile work to modernize your space.",
   },
   {
     icon: Hammer,
     title: "Custom Carpentry",
-    description: "Built-in shelving, custom trim, and woodwork installations.",
+    description: "Built-in shelving, custom trim work, and bespoke woodwork installations.",
   },
   {
     icon: Grid3X3,
     title: "Accent Walls",
-    description: "Statement walls with shiplap, board and batten, or textured finishes.",
+    description: "Statement walls featuring shiplap, board and batten, or textured finishes.",
   },
   {
     icon: Square,
     title: "Backsplash Installation",
-    description: "Tile backsplash installation for kitchens and bathrooms.",
+    description: "Elegant tile backsplash installation for kitchens and bathrooms.",
   },
 ];
 
@@ -71,8 +71,8 @@ const Remodel = () => {
               <span className="text-gold-gradient">Living Space</span>
             </h1>
             <p className="text-foreground-muted text-lg leading-relaxed">
-              Elevate your home with our expert remodeling services. From flooring to 
-              kitchen upgrades, we bring your vision to life.
+              Reimagine your home with our expert remodeling services. From elegant flooring 
+              to complete kitchen upgrades, we bring your vision to life with precision and care.
             </p>
           </motion.div>
         </div>
@@ -133,10 +133,10 @@ const Remodel = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {[
-              { step: "01", title: "Consultation", desc: "Discuss your vision and requirements" },
-              { step: "02", title: "Design", desc: "Create a detailed project plan" },
-              { step: "03", title: "Execution", desc: "Expert craftsmanship at work" },
-              { step: "04", title: "Completion", desc: "Final walkthrough and handover" },
+              { step: "01", title: "Consultation", desc: "We discuss your vision and requirements" },
+              { step: "02", title: "Design", desc: "We create a detailed project plan" },
+              { step: "03", title: "Execution", desc: "Expert craftsmanship brings it to life" },
+              { step: "04", title: "Completion", desc: "Final walkthrough and your approval" },
             ].map((item, index) => (
               <motion.div
                 key={index}
@@ -168,14 +168,14 @@ const Remodel = () => {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-6">
-              Get Your Remodeling Quote
+              Start Your Transformation Today
             </h2>
             <p className="text-foreground-muted text-lg mb-8">
-              Tell us about your project and receive a comprehensive estimate.
+              Share your project details with us and receive a comprehensive, no-obligation estimate.
             </p>
             <Button asChild variant="gold" size="xl">
               <Link to="/quote" className="flex items-center gap-2">
-                Get a Quote
+                Request Free Estimate
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </Button>

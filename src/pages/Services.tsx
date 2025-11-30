@@ -18,47 +18,47 @@ const services = [
   {
     icon: Square,
     title: "Drywall Repair",
-    description: "Expert drywall patching, hole repair, and texture matching for seamless walls.",
+    description: "Expert patching, seamless texturing, and flawless finishes for walls of any size.",
   },
   {
     icon: Paintbrush,
     title: "Interior Painting",
-    description: "Professional painting with premium paints for beautiful, lasting finishes.",
+    description: "Premium paints applied with precision for beautiful, long-lasting results.",
   },
   {
     icon: Ruler,
     title: "LVP Flooring Installation",
-    description: "Luxury vinyl plank flooring installed with precision and care.",
+    description: "Luxury vinyl plank flooring installed with meticulous care and attention.",
   },
   {
     icon: Hammer,
     title: "Carpentry Repairs",
-    description: "Custom woodwork, trim repair, and structural carpentry solutions.",
+    description: "Custom woodwork, trim restoration, and structural solutions by skilled craftsmen.",
   },
   {
     icon: DoorOpen,
     title: "Door Adjustments",
-    description: "Door fitting, hinge adjustments, and hardware installation.",
+    description: "Precise fitting, hardware installation, and hinge adjustments for smooth operation.",
   },
   {
     icon: Tv,
     title: "TV Mounting",
-    description: "Secure TV installation with cable management for clean aesthetics.",
+    description: "Secure installation with professional cable management for a clean aesthetic.",
   },
   {
     icon: Armchair,
     title: "Furniture Assembly",
-    description: "Professional assembly of furniture from any brand or retailer.",
+    description: "Expert assembly of furniture from any retailer, done right the first time.",
   },
   {
     icon: Ruler,
     title: "Baseboards & Trim",
-    description: "Installation and repair of baseboards, crown molding, and trim work.",
+    description: "Installation and repair of baseboards, crown molding, and decorative trim.",
   },
   {
     icon: Wrench,
     title: "General Handyman",
-    description: "Comprehensive handyman services for all your home maintenance needs.",
+    description: "Comprehensive maintenance and repair services for all your home needs.",
   },
 ];
 
@@ -79,12 +79,12 @@ const Services = () => {
               Home Services Division
             </span>
             <h1 className="text-4xl md:text-6xl font-serif font-bold text-foreground mb-6">
-              Complete Handyman<br />
+              Expert Handyman<br />
               <span className="text-gold-gradient">Services in Atlanta</span>
             </h1>
             <p className="text-foreground-muted text-lg leading-relaxed">
-              From minor repairs to major improvements, our skilled professionals deliver 
-              quality craftsmanship for every home project.
+              From minor repairs to significant improvements, our skilled professionals 
+              deliver exceptional craftsmanship on every project—large or small.
             </p>
           </motion.div>
         </div>
@@ -132,11 +132,11 @@ const Services = () => {
               Ready to Get Started?
             </h2>
             <p className="text-foreground-muted text-lg mb-8">
-              Book a home service appointment and let our experts handle your project.
+              Schedule a consultation with our team and let us handle your home improvement project.
             </p>
             <Button asChild variant="gold" size="xl">
               <Link to="/quote" className="flex items-center gap-2">
-                Book Appointment
+                Request Free Estimate
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </Button>

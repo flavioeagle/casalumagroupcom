@@ -75,13 +75,14 @@ export const ServiceAreaSection = () => {
             transition={{ duration: 0.8 }}
           >
             <span className="text-gold text-sm font-medium tracking-widest uppercase mb-4 block">
-              Where We Serve
+              Service Coverage
             </span>
             <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-6 leading-tight">
               Proudly Serving the <span className="text-gold italic">Atlanta Metro</span>
             </h2>
             <p className="text-foreground-muted text-lg mb-8 leading-relaxed">
-              From the heart of Atlanta to the surrounding communities, CasaLuma Group brings premium home services to homeowners across the metropolitan area.
+              From the heart of Atlanta to surrounding communities, CasaLuma Group delivers 
+              premium home services to discerning homeowners throughout the metropolitan area.
             </p>
 
             {/* Areas Grid */}

@@ -9,7 +9,7 @@ const menuLinks = [
   { label: "Our Services", href: "/services" },
   { label: "Windows & Doors", href: "/windows" },
   { label: "Remodeling", href: "/remodel" },
-  { label: "Request a Quote", href: "/quote" },
+  { label: "Request Estimate", href: "/quote" },
   { label: "Book Your Service", href: "/quote", highlight: true },
 ];
 
@@ -160,8 +160,8 @@ export const Header = () => {
                     onClick={() => setMobileMenuOpen(false)}
                     className="bg-transparent border border-gold/40 text-gold p-5 rounded-sm text-center hover:border-gold hover:bg-gold/5 transition-all group"
                   >
-                    <span className="font-serif text-lg block leading-tight">Find Your</span>
-                    <span className="font-serif text-lg font-semibold">Division</span>
+                    <span className="font-serif text-lg block leading-tight">Explore Our</span>
+                    <span className="font-serif text-lg font-semibold">Services</span>
                     <ArrowRight className="w-4 h-4 mx-auto mt-2 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </Link>
                 </div>
@@ -229,7 +229,7 @@ export const Header = () => {
                 {/* Contact Info */}
                 <div className="pt-6 border-t border-gold/10">
                   <h3 className="text-gold/60 text-xs tracking-[0.3em] uppercase mb-4 font-sans">
-                    Contact
+                    Contact Us
                   </h3>
                   <div className="space-y-3">
                     <a 
