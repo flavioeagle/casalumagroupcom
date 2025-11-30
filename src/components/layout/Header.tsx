@@ -65,12 +65,12 @@ export const Header = () => {
       >
         <div className="container mx-auto px-6 lg:px-12">
           <div className="flex items-center justify-between h-20 lg:h-24">
-            {/* Logo - BrownHaven Style */}
-            <Link to="/" className="flex flex-col items-start relative z-10 group">
-              <span className="text-gold font-serif text-2xl lg:text-3xl tracking-[0.15em] font-light">
-                Casa<span className="font-normal">Luma</span>
+            {/* Logo - Typographic Composition */}
+            <Link to="/" className="flex flex-col items-center relative z-10 group">
+              <span className="text-gold font-serif text-2xl lg:text-3xl tracking-[0.2em] font-light">
+                CasaLuma
               </span>
-              <span className="text-gold/80 text-[10px] lg:text-xs tracking-[0.5em] uppercase font-sans font-light mt-0.5">
+              <span className="text-gold/70 text-[9px] lg:text-[10px] tracking-[0.4em] uppercase font-sans font-extralight">
                 G R O U P
               </span>
             </Link>
@@ -123,12 +123,12 @@ export const Header = () => {
                 <Link 
                   to="/" 
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex flex-col items-start"
+                  className="flex flex-col items-center"
                 >
-                  <span className="text-gold font-serif text-xl tracking-[0.15em] font-light">
-                    Casa<span className="font-normal">Luma</span>
+                  <span className="text-gold font-serif text-xl tracking-[0.2em] font-light">
+                    CasaLuma
                   </span>
-                  <span className="text-gold/80 text-[9px] tracking-[0.5em] uppercase font-sans font-light mt-0.5">
+                  <span className="text-gold/70 text-[8px] tracking-[0.4em] uppercase font-sans font-extralight">
                     G R O U P
                   </span>
                 </Link>
