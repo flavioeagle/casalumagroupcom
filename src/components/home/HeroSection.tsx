@@ -37,7 +37,7 @@ export const HeroSection = () => {
         >
           <span className="inline-flex items-center gap-2 text-gold/80 text-xs md:text-sm font-medium tracking-[0.3em] uppercase">
             <span className="w-8 h-px bg-gold/50" />
-            Atlanta's Premier Home Services Group
+            Premium Home Services Across GA • NC • SC • TN
             <span className="w-8 h-px bg-gold/50" />
           </span>
         </motion.div>

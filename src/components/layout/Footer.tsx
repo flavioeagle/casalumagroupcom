@@ -9,7 +9,7 @@ const divisions = [
 ];
 
 const serviceAreas = [
-  "Atlanta", "Marietta", "Kennesaw", "Smyrna", "Roswell", "Alpharetta", "Sandy Springs"
+  "Georgia", "North Carolina", "South Carolina", "Tennessee"
 ];
 
 const quickLinks = [
@@ -114,7 +114,7 @@ export const Footer = () => {
                 <div className="w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0">
                   <MapPin className="w-4 h-4 text-gold" />
                 </div>
-                <span>Atlanta Metropolitan Area<br />Georgia, USA</span>
+                <span>GA • NC • SC • TN</span>
               </li>
             </ul>
           </div>

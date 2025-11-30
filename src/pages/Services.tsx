@@ -118,6 +118,26 @@ const Services = () => {
         </div>
       </section>
 
+      {/* Service Coverage Section */}
+      <section className="py-16 bg-background-deep border-t border-gold/10">
+        <div className="container mx-auto px-4">
+          <motion.div 
+            className="max-w-3xl mx-auto text-center"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="text-gold text-sm font-medium tracking-[0.2em] uppercase mb-4 block">
+              Service Coverage
+            </span>
+            <p className="text-foreground-muted text-lg leading-relaxed">
+              CasaLuma Group proudly serves homeowners across Georgia, North Carolina, South Carolina, and Tennessee.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
