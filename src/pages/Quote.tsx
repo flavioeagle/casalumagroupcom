@@ -313,7 +313,11 @@ const Quote = () => {
                   
                 </div>
                 
-                <Button 
+                <p className="text-foreground-muted/60 text-sm italic text-center mt-6">
+                  You can send photos later by email if needed.
+                </p>
+                
+                <Button
                   type="submit" 
                   variant="gold" 
                   size="xl" 
