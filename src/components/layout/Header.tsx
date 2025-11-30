@@ -240,11 +240,11 @@ export const Header = () => {
                       <span className="font-sans text-sm">+1 (470) 833-8890</span>
                     </a>
                     <a 
-                      href="mailto:info@casalumagroup.com" 
+                      href="mailto:contact@casalumagroup.com" 
                       className="flex items-center gap-3 text-foreground-muted hover:text-gold transition-colors group"
                     >
                       <Mail className="w-4 h-4 text-gold/60 group-hover:text-gold" />
-                      <span className="font-sans text-sm">info@casalumagroup.com</span>
+                      <span className="font-sans text-sm">contact@casalumagroup.com</span>
                     </a>
                   </div>
                 </div>

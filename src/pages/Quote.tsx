@@ -104,8 +104,8 @@ const Quote = () => {
                   </div>
                   <div>
                     <p className="text-foreground font-medium">Email</p>
-                    <a href="mailto:info@casalumagroup.com" className="text-foreground-muted hover:text-gold transition-colors">
-                      info@casalumagroup.com
+                    <a href="mailto:contact@casalumagroup.com" className="text-foreground-muted hover:text-gold transition-colors">
+                      contact@casalumagroup.com
                     </a>
                   </div>
                 </div>

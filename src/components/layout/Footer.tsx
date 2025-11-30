@@ -102,11 +102,11 @@ export const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="mailto:info@casalumagroup.com" className="flex items-center gap-3 text-foreground-muted hover:text-gold transition-colors text-sm">
+                <a href="mailto:contact@casalumagroup.com" className="flex items-center gap-3 text-foreground-muted hover:text-gold transition-colors text-sm">
                   <div className="w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center">
                     <Mail className="w-4 h-4 text-gold" />
                   </div>
-                  info@casalumagroup.com
+                  contact@casalumagroup.com
                 </a>
               </li>
               <li className="flex items-start gap-3 text-foreground-muted text-sm">
