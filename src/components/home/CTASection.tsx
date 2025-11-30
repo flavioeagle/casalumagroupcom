@@ -37,11 +37,11 @@ export const CTASection = () => {
               </Link>
             </Button>
             <a 
-              href="tel:+14045551234"
+              href="tel:+14708338890"
               className="inline-flex items-center gap-2 text-foreground hover:text-gold transition-colors font-medium"
             >
               <Phone className="w-5 h-5" />
-              (404) 555-1234
+              +1 (470) 833-8890
             </a>
           </div>
 
