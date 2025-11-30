@@ -125,7 +125,7 @@ const handler = async (req: Request): Promise<Response> => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "CasaLuma Group <onboarding@resend.dev>",
+        from: "CasaLuma Group <noreply@casalumagroup.com>",
         to: ["contact@casalumagroup.com"],
         subject: `New ${formData.formSource} from ${formData.name}`,
         html: emailHtml,
