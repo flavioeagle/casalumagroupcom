@@ -92,8 +92,8 @@ const Quote = () => {
                   </div>
                   <div>
                     <p className="text-foreground font-medium">Phone</p>
-                    <a href="tel:+14045551234" className="text-foreground-muted hover:text-gold transition-colors">
-                      (404) 555-1234
+                    <a href="tel:+14708338890" className="text-foreground-muted hover:text-gold transition-colors">
+                      +1 (470) 833-8890
                     </a>
                   </div>
                 </div>
@@ -182,7 +182,7 @@ const Quote = () => {
                     <Input 
                       required 
                       type="tel"
-                      placeholder="(404) 555-1234"
+                      placeholder="+1 (470) 833-8890"
                       className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
                     />
                   </div>
