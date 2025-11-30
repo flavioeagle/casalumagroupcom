@@ -1,234 +1,252 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown, Phone, Mail, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { X, ArrowRight, Phone, Mail, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
-const navLinks = [
+const menuLinks = [
   { label: "Home", href: "/" },
-  { 
-    label: "Our Services", 
-    href: "/services",
-    submenu: [
-      { label: "Home Services", href: "/services", description: "Drywall, painting, carpentry & more" },
-      { label: "Windows & Doors", href: "/windows", description: "Installation & replacement" },
-      { label: "Remodeling", href: "/remodel", description: "Flooring, kitchens & bathrooms" },
-    ]
-  },
-  { label: "Windows & Doors", href: "/windows" },
-  { label: "Remodeling", href: "/remodel" },
-  { label: "Get a Quote", href: "/quote" },
+  { label: "Nossos Serviços", href: "/services" },
+  { label: "Janelas e Portas", href: "/windows" },
+  { label: "Remodelagem", href: "/remodel" },
+  { label: "Solicitar Orçamento", href: "/quote" },
+  { label: "Reserve Seu Serviço", href: "/quote", highlight: true },
 ];
 
-const menuSections = [
-  {
-    title: "Our Divisions",
-    links: [
-      { label: "Home Services", href: "/services", description: "Drywall, painting, carpentry, TV mounting & more" },
-      { label: "Windows & Doors", href: "/windows", description: "Professional installation & replacement" },
-      { label: "Remodeling & Flooring", href: "/remodel", description: "Complete home transformations" },
-      { label: "CasaLuma Clean", href: "https://casalumaclean.com", external: true, description: "Professional cleaning services" },
-    ]
-  },
-  {
-    title: "Quick Links",
-    links: [
-      { label: "About Us", href: "/#about" },
-      { label: "Service Areas", href: "/#areas" },
-      { label: "Testimonials", href: "/#testimonials" },
-      { label: "Contact", href: "/quote" },
-    ]
-  }
+const divisions = [
+  { label: "CasaLuma Clean", href: "https://casalumaclean.com", external: true },
+  { label: "Home Services", href: "/services" },
+  { label: "Windows & Doors", href: "/windows" },
+  { label: "Remodeling & Flooring", href: "/remodel" },
 ];
 
 export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [scrollDirection, setScrollDirection] = useState<"up" | "down">("up");
+  const [lastScrollY, setLastScrollY] = useState(0);
+  const [isAtTop, setIsAtTop] = useState(true);
   const location = useLocation();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      setIsAtTop(currentScrollY < 50);
+      
+      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        setScrollDirection("down");
+      } else if (currentScrollY < lastScrollY) {
+        setScrollDirection("up");
+      }
+      
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
+
+  // Close menu on route change
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-gold/10">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="flex items-center justify-between h-20">
-            {/* Logo */}
-            <Link to="/" className="flex flex-col relative z-10">
-              <span className="text-gold font-serif font-semibold text-2xl tracking-tight leading-none">
+      <header 
+        className={cn(
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out",
+          isAtTop 
+            ? "bg-[#0D1A2D]/50 backdrop-blur-md" 
+            : scrollDirection === "down"
+              ? "bg-[#0D1A2D]/20 backdrop-blur-sm -translate-y-2 opacity-60"
+              : "bg-[#0D1A2D]/60 backdrop-blur-md opacity-100 translate-y-0"
+        )}
+      >
+        <div className="container mx-auto px-6 lg:px-12">
+          <div className="flex items-center justify-between h-20 lg:h-24">
+            {/* Logo - BrownHaven Style */}
+            <Link to="/" className="flex flex-col items-start relative z-10 group">
+              <span className="text-gold font-serif text-2xl lg:text-3xl tracking-[0.15em] font-light">
                 Casa<span className="font-normal">Luma</span>
               </span>
-              <span className="text-gold/70 text-[10px] tracking-[0.35em] uppercase font-sans font-light mt-0.5">
-                Group
+              <span className="text-gold/80 text-[10px] lg:text-xs tracking-[0.5em] uppercase font-sans font-light mt-0.5">
+                G R O U P
               </span>
             </Link>
 
-            {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-1">
-              {navLinks.map((link) => (
-                <div 
-                  key={link.href}
-                  className="relative"
-                  onMouseEnter={() => link.submenu && setActiveDropdown(link.label)}
-                  onMouseLeave={() => setActiveDropdown(null)}
-                >
-                  <Link
-                    to={link.href}
-                    className={cn(
-                      "px-4 py-2 text-sm font-medium tracking-wide transition-colors duration-300 hover:text-gold flex items-center gap-1",
-                      location.pathname === link.href ? "text-gold" : "text-foreground/80"
-                    )}
-                  >
-                    {link.label}
-                    {link.submenu && <ChevronDown className="w-3 h-3" />}
-                  </Link>
-                  
-                  {/* Dropdown */}
-                  {link.submenu && activeDropdown === link.label && (
-                    <div className="absolute top-full left-0 pt-2">
-                      <div className="bg-background-deep border border-gold/20 rounded-lg shadow-xl p-2 min-w-[280px]">
-                        {link.submenu.map((item) => (
-                          <Link
-                            key={item.href}
-                            to={item.href}
-                            className="block px-4 py-3 rounded-md hover:bg-gold/10 transition-colors"
-                          >
-                            <span className="text-foreground font-medium text-sm">{item.label}</span>
-                            <span className="text-foreground-muted text-xs block mt-0.5">{item.description}</span>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </nav>
-
-            {/* Desktop CTA */}
-            <div className="hidden lg:flex items-center gap-6">
-              <a href="tel:+14045551234" className="flex items-center gap-2 text-foreground-muted hover:text-gold transition-colors text-sm">
-                <Phone className="w-4 h-4" />
-                <span className="font-medium">(404) 555-1234</span>
-              </a>
-              <Button asChild variant="gold" size="lg" className="rounded-full px-6">
-                <Link to="/quote" className="flex items-center gap-2">
-                  BOOK YOUR SERVICE
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </Button>
-            </div>
-
-            {/* Mobile Menu Button */}
+            {/* Hamburger Menu Button */}
             <button
-              className="lg:hidden bg-gold text-background p-3 rounded-md shadow-lg hover:bg-gold-soft transition-colors"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle menu"
+              onClick={() => setMobileMenuOpen(true)}
+              className="relative z-10 p-2 group"
+              aria-label="Open menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              <div className="flex flex-col gap-1.5 w-7">
+                <span className="block h-[2px] w-full bg-gold transition-all duration-300 group-hover:w-5" />
+                <span className="block h-[2px] w-full bg-gold transition-all duration-300" />
+                <span className="block h-[2px] w-full bg-gold transition-all duration-300 group-hover:w-5 ml-auto" />
+              </div>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Menu Overlay */}
+      {/* Full Screen Menu Overlay */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 lg:hidden"
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-[100]"
           >
-            {/* Backdrop */}
-            <div 
-              className="absolute inset-0 bg-background/95 backdrop-blur-lg"
+            {/* Dark Backdrop */}
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-background/90 backdrop-blur-lg"
               onClick={() => setMobileMenuOpen(false)}
             />
             
-            {/* Menu Content */}
+            {/* Menu Panel - Slide from Right */}
             <motion.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="absolute right-0 top-0 bottom-0 w-full max-w-md bg-background-deep border-l border-gold/20 overflow-y-auto"
+              transition={{ type: "spring", damping: 30, stiffness: 300 }}
+              className="absolute right-0 top-0 bottom-0 w-full max-w-lg bg-background-deep border-l border-gold/20 overflow-y-auto"
             >
-              <div className="p-6 pt-24">
+              {/* Menu Header */}
+              <div className="flex items-center justify-between p-6 lg:p-8 border-b border-gold/10">
+                <Link 
+                  to="/" 
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex flex-col items-start"
+                >
+                  <span className="text-gold font-serif text-xl tracking-[0.15em] font-light">
+                    Casa<span className="font-normal">Luma</span>
+                  </span>
+                  <span className="text-gold/80 text-[9px] tracking-[0.5em] uppercase font-sans font-light mt-0.5">
+                    G R O U P
+                  </span>
+                </Link>
+                
+                <button
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-2 text-gold hover:text-gold-soft transition-colors"
+                  aria-label="Close menu"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+
+              {/* Menu Content */}
+              <div className="p-6 lg:p-8">
                 {/* CTA Blocks */}
-                <div className="grid grid-cols-2 gap-4 mb-8">
+                <div className="grid grid-cols-2 gap-4 mb-10">
                   <Link
                     to="/quote"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="bg-gold text-background p-4 rounded-lg text-center hover:bg-gold-soft transition-colors"
+                    className="bg-gold text-background p-5 rounded-sm text-center hover:bg-gold-soft transition-colors group"
                   >
-                    <span className="font-serif font-semibold text-lg block">Book Your</span>
-                    <span className="font-serif text-lg">Service</span>
+                    <span className="font-serif text-lg block leading-tight">Reserve Seu</span>
+                    <span className="font-serif text-lg font-semibold">Serviço</span>
+                    <ArrowRight className="w-4 h-4 mx-auto mt-2 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </Link>
                   <Link
                     to="/services"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="bg-background border border-gold/30 text-gold p-4 rounded-lg text-center hover:border-gold transition-colors"
+                    className="bg-transparent border border-gold/40 text-gold p-5 rounded-sm text-center hover:border-gold hover:bg-gold/5 transition-all group"
                   >
-                    <span className="font-serif font-semibold text-lg block">Find Your</span>
-                    <span className="font-serif text-lg">Division</span>
+                    <span className="font-serif text-lg block leading-tight">Encontre Sua</span>
+                    <span className="font-serif text-lg font-semibold">Divisão</span>
+                    <ArrowRight className="w-4 h-4 mx-auto mt-2 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </Link>
                 </div>
 
-                {/* Menu Sections */}
-                {menuSections.map((section) => (
-                  <div key={section.title} className="mb-8">
-                    <h3 className="text-gold font-serif text-lg mb-4 pb-2 border-b border-gold/20">
-                      {section.title}
-                    </h3>
-                    <div className="space-y-1">
-                      {section.links.map((link) => (
-                        link.external ? (
-                          <a
-                            key={link.label}
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => setMobileMenuOpen(false)}
-                            className="flex items-center justify-between py-3 px-2 rounded-md hover:bg-gold/10 transition-colors group"
-                          >
-                            <div>
-                              <span className="text-foreground font-medium block">{link.label}</span>
-                              {link.description && (
-                                <span className="text-foreground-muted text-sm">{link.description}</span>
-                              )}
-                            </div>
-                            <ArrowRight className="w-4 h-4 text-gold opacity-0 group-hover:opacity-100 transition-opacity" />
-                          </a>
-                        ) : (
-                          <Link
-                            key={link.label}
-                            to={link.href}
-                            onClick={() => setMobileMenuOpen(false)}
-                            className="flex items-center justify-between py-3 px-2 rounded-md hover:bg-gold/10 transition-colors group"
-                          >
-                            <div>
-                              <span className="text-foreground font-medium block">{link.label}</span>
-                              {link.description && (
-                                <span className="text-foreground-muted text-sm">{link.description}</span>
-                              )}
-                            </div>
-                            <ArrowRight className="w-4 h-4 text-gold opacity-0 group-hover:opacity-100 transition-opacity" />
-                          </Link>
-                        )
-                      ))}
-                    </div>
+                {/* Navigation Links */}
+                <div className="mb-10">
+                  <h3 className="text-gold/60 text-xs tracking-[0.3em] uppercase mb-4 font-sans">
+                    Navegação
+                  </h3>
+                  <nav className="space-y-1">
+                    {menuLinks.map((link) => (
+                      <Link
+                        key={link.href + link.label}
+                        to={link.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={cn(
+                          "flex items-center justify-between py-3 px-3 rounded-sm transition-all group",
+                          link.highlight 
+                            ? "bg-gold/10 text-gold hover:bg-gold/20" 
+                            : "text-foreground hover:bg-gold/5 hover:text-gold",
+                          location.pathname === link.href && "text-gold bg-gold/10"
+                        )}
+                      >
+                        <span className="font-serif text-lg tracking-wide">{link.label}</span>
+                        <ArrowRight className="w-4 h-4 text-gold opacity-0 group-hover:opacity-100 transition-opacity" />
+                      </Link>
+                    ))}
+                  </nav>
+                </div>
+
+                {/* Divisions */}
+                <div className="mb-10">
+                  <h3 className="text-gold/60 text-xs tracking-[0.3em] uppercase mb-4 font-sans">
+                    Nossas Divisões
+                  </h3>
+                  <div className="space-y-1">
+                    {divisions.map((division) => (
+                      division.external ? (
+                        <a
+                          key={division.label}
+                          href={division.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex items-center justify-between py-3 px-3 rounded-sm text-foreground-muted hover:bg-gold/5 hover:text-gold transition-all group"
+                        >
+                          <span className="font-sans text-sm tracking-wide">{division.label}</span>
+                          <ExternalLink className="w-3 h-3 text-gold/50 group-hover:text-gold transition-colors" />
+                        </a>
+                      ) : (
+                        <Link
+                          key={division.label}
+                          to={division.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex items-center justify-between py-3 px-3 rounded-sm text-foreground-muted hover:bg-gold/5 hover:text-gold transition-all group"
+                        >
+                          <span className="font-sans text-sm tracking-wide">{division.label}</span>
+                          <ArrowRight className="w-3 h-3 text-gold/50 opacity-0 group-hover:opacity-100 transition-opacity" />
+                        </Link>
+                      )
+                    ))}
                   </div>
-                ))}
+                </div>
 
                 {/* Contact Info */}
-                <div className="pt-6 border-t border-gold/20 space-y-4">
-                  <a href="tel:+14045551234" className="flex items-center gap-3 text-foreground-muted hover:text-gold transition-colors">
-                    <Phone className="w-5 h-5 text-gold" />
-                    <span>(404) 555-1234</span>
-                  </a>
-                  <a href="mailto:info@casalumagroup.com" className="flex items-center gap-3 text-foreground-muted hover:text-gold transition-colors">
-                    <Mail className="w-5 h-5 text-gold" />
-                    <span>info@casalumagroup.com</span>
-                  </a>
+                <div className="pt-6 border-t border-gold/10">
+                  <h3 className="text-gold/60 text-xs tracking-[0.3em] uppercase mb-4 font-sans">
+                    Contato
+                  </h3>
+                  <div className="space-y-3">
+                    <a 
+                      href="tel:+14045551234" 
+                      className="flex items-center gap-3 text-foreground-muted hover:text-gold transition-colors group"
+                    >
+                      <Phone className="w-4 h-4 text-gold/60 group-hover:text-gold" />
+                      <span className="font-sans text-sm">(404) 555-1234</span>
+                    </a>
+                    <a 
+                      href="mailto:info@casalumagroup.com" 
+                      className="flex items-center gap-3 text-foreground-muted hover:text-gold transition-colors group"
+                    >
+                      <Mail className="w-4 h-4 text-gold/60 group-hover:text-gold" />
+                      <span className="font-sans text-sm">info@casalumagroup.com</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </motion.div>
