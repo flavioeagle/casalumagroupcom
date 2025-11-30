@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { Send, Phone, Mail, MapPin, Upload } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
 
 const serviceTypes = [
   "Home Services (Handyman)",
@@ -26,21 +27,68 @@ const serviceTypes = [
 const Quote = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    serviceType: "",
+    address: "",
+    message: "",
+    preferredDate: "",
+    preferredTime: "",
+  });
+
+  const handleInputChange = (field: string, value: string) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    toast({
-      title: "Request Submitted!",
-      description: "We'll contact you within 24 hours to discuss your project.",
-    });
-    
-    setIsSubmitting(false);
-    (e.target as HTMLFormElement).reset();
+    try {
+      const { data, error } = await supabase.functions.invoke('send-contact-form', {
+        body: {
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          address: formData.address,
+          serviceType: formData.serviceType,
+          preferredDate: formData.preferredDate,
+          preferredTime: formData.preferredTime,
+          message: formData.message,
+          formSource: "Quote Request",
+        },
+      });
+
+      if (error) throw error;
+
+      toast({
+        title: "Request Submitted!",
+        description: "We'll contact you within 24 hours to discuss your project.",
+      });
+      
+      // Reset form
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        serviceType: "",
+        address: "",
+        message: "",
+        preferredDate: "",
+        preferredTime: "",
+      });
+    } catch (error: any) {
+      console.error("Form submission error:", error);
+      toast({
+        title: "Submission Failed",
+        description: "There was an error submitting your request. Please try again or call us directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -163,6 +211,8 @@ const Quote = () => {
                     <Input 
                       required 
                       placeholder="John Smith"
+                      value={formData.name}
+                      onChange={(e) => handleInputChange("name", e.target.value)}
                       className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
                     />
                   </div>
@@ -173,6 +223,8 @@ const Quote = () => {
                       required 
                       type="email"
                       placeholder="john@example.com"
+                      value={formData.email}
+                      onChange={(e) => handleInputChange("email", e.target.value)}
                       className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
                     />
                   </div>
@@ -183,13 +235,19 @@ const Quote = () => {
                       required 
                       type="tel"
                       placeholder="+1 (470) 833-8890"
+                      value={formData.phone}
+                      onChange={(e) => handleInputChange("phone", e.target.value)}
                       className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
                     />
                   </div>
                   
                   <div className="space-y-2">
                     <label className="text-foreground text-sm font-medium">Service Type *</label>
-                    <Select required>
+                    <Select 
+                      required 
+                      value={formData.serviceType}
+                      onValueChange={(value) => handleInputChange("serviceType", value)}
+                    >
                       <SelectTrigger className="bg-background border-gold/20 focus:border-gold text-foreground">
                         <SelectValue placeholder="Select service" />
                       </SelectTrigger>
@@ -208,6 +266,8 @@ const Quote = () => {
                     <Input 
                       required 
                       placeholder="123 Main St, Atlanta, GA 30301"
+                      value={formData.address}
+                      onChange={(e) => handleInputChange("address", e.target.value)}
                       className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
                     />
                   </div>
@@ -218,6 +278,8 @@ const Quote = () => {
                       required 
                       rows={4}
                       placeholder="Please describe your project in detail..."
+                      value={formData.message}
+                      onChange={(e) => handleInputChange("message", e.target.value)}
                       className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50 resize-none"
                     />
                   </div>
@@ -226,20 +288,25 @@ const Quote = () => {
                     <label className="text-foreground text-sm font-medium">Preferred Date</label>
                     <Input 
                       type="date"
+                      value={formData.preferredDate}
+                      onChange={(e) => handleInputChange("preferredDate", e.target.value)}
                       className="bg-background border-gold/20 focus:border-gold text-foreground"
                     />
                   </div>
                   
                   <div className="space-y-2">
                     <label className="text-foreground text-sm font-medium">Preferred Time</label>
-                    <Select>
+                    <Select
+                      value={formData.preferredTime}
+                      onValueChange={(value) => handleInputChange("preferredTime", value)}
+                    >
                       <SelectTrigger className="bg-background border-gold/20 focus:border-gold text-foreground">
                         <SelectValue placeholder="Select time" />
                       </SelectTrigger>
                       <SelectContent className="bg-background-deep border-gold/20">
-                        <SelectItem value="morning" className="text-foreground hover:bg-gold/10">Morning (8am - 12pm)</SelectItem>
-                        <SelectItem value="afternoon" className="text-foreground hover:bg-gold/10">Afternoon (12pm - 5pm)</SelectItem>
-                        <SelectItem value="flexible" className="text-foreground hover:bg-gold/10">Flexible</SelectItem>
+                        <SelectItem value="Morning (8am - 12pm)" className="text-foreground hover:bg-gold/10">Morning (8am - 12pm)</SelectItem>
+                        <SelectItem value="Afternoon (12pm - 5pm)" className="text-foreground hover:bg-gold/10">Afternoon (12pm - 5pm)</SelectItem>
+                        <SelectItem value="Flexible" className="text-foreground hover:bg-gold/10">Flexible</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
