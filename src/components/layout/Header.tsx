@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const menuLinks = [
   { label: "Home", href: "/" },
-  { label: "Our Services", href: "/services" },
+  { label: "Our Services", href: "/our-services" },
   { label: "Windows & Doors", href: "/windows" },
   { label: "Remodeling", href: "/remodel" },
   { label: "Request Estimate", href: "/quote" },
@@ -15,7 +15,7 @@ const menuLinks = [
 
 const divisions = [
   { label: "CasaLuma Clean", href: "https://casalumaclean.com", external: true },
-  { label: "Home Services", href: "/services" },
+  { label: "Home Services", href: "/our-services" },
   { label: "Windows & Doors", href: "/windows" },
   { label: "Remodeling & Flooring", href: "/remodel" },
 ];
@@ -156,7 +156,7 @@ export const Header = () => {
                     <ArrowRight className="w-4 h-4 mx-auto mt-2 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </Link>
                   <Link
-                    to="/services"
+                    to="/our-services"
                     onClick={() => setMobileMenuOpen(false)}
                     className="bg-transparent border border-gold/40 text-gold p-5 rounded-sm text-center hover:border-gold hover:bg-gold/5 transition-all group"
                   >
