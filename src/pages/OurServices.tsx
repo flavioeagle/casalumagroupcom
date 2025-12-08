@@ -168,7 +168,7 @@ const OurServices = () => {
           <div className="relative h-[400px] md:h-[500px] w-full overflow-hidden">
             <img 
               src={handymanImage}
-              alt="Handyman repairing and installing in a modern home living room"
+              alt="Professional handyman mounting a TV on the wall in a modern living room"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background-deep via-background-deep/60 to-transparent" />
