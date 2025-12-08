@@ -44,17 +44,30 @@ export const PromoSection = () => {
               </p>
             </div>
 
-            {/* CTA Button */}
-            <motion.a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-8 py-3 bg-gold text-[#0A0F1B] font-semibold text-sm md:text-base tracking-wide rounded-md shadow-lg shadow-gold/25 hover:bg-gold-light hover:shadow-gold/40 transition-all duration-300 mt-2"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              Get My Quote
-            </motion.a>
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-2">
+              {/* Primary Button */}
+              <motion.a
+                href="/quote"
+                className="inline-flex items-center justify-center px-7 py-3.5 bg-gold text-[#0A0F1B] font-semibold text-sm md:text-base tracking-wide rounded-md shadow-lg shadow-gold/25 hover:bg-gold-light hover:shadow-gold/40 transition-all duration-300 min-w-[180px]"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                Get My Quote
+              </motion.a>
+
+              {/* Secondary Button */}
+              <motion.a
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-7 py-3.5 bg-transparent border-2 border-gold text-gold font-semibold text-sm md:text-base tracking-wide rounded-md hover:bg-gold/10 transition-all duration-300 min-w-[180px]"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                Chat on WhatsApp
+              </motion.a>
+            </div>
           </motion.div>
         </div>
       </div>
