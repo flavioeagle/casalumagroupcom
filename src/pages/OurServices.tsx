@@ -168,7 +168,7 @@ const OurServices = () => {
           <div className="relative h-[400px] md:h-[500px] w-full overflow-hidden">
             <img 
               src={handymanImage}
-              alt="Professional handyman installing a wall-mounted TV in a modern living room"
+              alt="Handyman repairing and installing in a modern home living room"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background-deep via-background-deep/60 to-transparent" />
@@ -232,7 +232,7 @@ const OurServices = () => {
           <div className="relative h-[350px] md:h-[450px] w-full overflow-hidden">
             <img 
               src={cleaningImage}
-              alt="Bright, modern, freshly cleaned kitchen with premium finishes"
+              alt="Bright, freshly cleaned modern kitchen with a spotless countertop"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#F9F9F9] via-[#F9F9F9]/50 to-transparent" />
@@ -528,21 +528,21 @@ const OurServices = () => {
                 </label>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {serviceOptions.map((service) => (
-                    <div 
+                    <label 
                       key={service}
                       className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-all ${
                         selectedServices.includes(service)
                           ? "bg-gold/10 border-gold"
                           : "bg-background border-gold/20 hover:border-gold/40"
                       }`}
-                      onClick={() => handleServiceToggle(service)}
                     >
                       <Checkbox 
                         checked={selectedServices.includes(service)}
-                        className="border-gold/50 data-[state=checked]:bg-gold data-[state=checked]:border-gold"
+                        onCheckedChange={() => handleServiceToggle(service)}
+                        className="border-gold/50 data-[state=checked]:bg-gold data-[state=checked]:border-gold pointer-events-none"
                       />
                       <span className="text-foreground text-sm">{service}</span>
-                    </div>
+                    </label>
                   ))}
                 </div>
               </div>
