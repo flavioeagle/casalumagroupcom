@@ -54,6 +54,7 @@ const serviceOptions = [
 const OurServices = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [formData, setFormData] = useState({
     name: "",
@@ -76,6 +77,19 @@ const OurServices = () => {
     );
   };
 
+  const resetForm = () => {
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      zipCode: "",
+      preferredDate: "",
+      notes: "",
+    });
+    setSelectedServices([]);
+    setIsSuccess(false);
+  };
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     
@@ -91,7 +105,7 @@ const OurServices = () => {
     setIsSubmitting(true);
     
     try {
-      const { error } = await supabase.functions.invoke('send-contact-form', {
+      const { data, error } = await supabase.functions.invoke('send-contact-form', {
         body: {
           name: formData.name,
           email: formData.email,
@@ -99,18 +113,24 @@ const OurServices = () => {
           address: `ZIP: ${formData.zipCode}`,
           serviceType: selectedServices.join(", "),
           preferredDate: formData.preferredDate,
-          message: formData.notes,
+          message: formData.notes || "No additional notes provided.",
           formSource: "Our Services Page Quote",
         },
       });
 
       if (error) throw error;
 
+      // Show inline success state
+      setIsSuccess(true);
+      
+      // Also show a toast
       toast({
-        title: "Request Received!",
-        description: "Thank you for reaching out. Our team will contact you within 24 hours.",
+        title: "✓ Request Received!",
+        description: "Thank you! A CasaLuma specialist will contact you shortly.",
+        className: "bg-background-deep border-gold text-foreground",
       });
       
+      // Reset form fields
       setFormData({
         name: "",
         email: "",
@@ -520,119 +540,147 @@ const OurServices = () => {
           </motion.div>
 
           <motion.div {...fadeInUp} className="max-w-3xl mx-auto">
-            <form onSubmit={handleSubmit} className="card-premium rounded-2xl p-8">
-              {/* Service Selection */}
-              <div className="mb-8">
-                <label className="text-foreground text-sm font-medium block mb-4">
-                  Select Services *
-                </label>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {serviceOptions.map((service) => (
-                    <label 
-                      key={service}
-                      className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-all ${
-                        selectedServices.includes(service)
-                          ? "bg-gold/10 border-gold"
-                          : "bg-background border-gold/20 hover:border-gold/40"
-                      }`}
-                    >
-                      <Checkbox 
-                        checked={selectedServices.includes(service)}
-                        onCheckedChange={() => handleServiceToggle(service)}
-                        className="border-gold/50 data-[state=checked]:bg-gold data-[state=checked]:border-gold pointer-events-none"
-                      />
-                      <span className="text-foreground text-sm">{service}</span>
-                    </label>
-                  ))}
+            {isSuccess ? (
+              /* Success State */
+              <div className="card-premium rounded-2xl p-8 text-center">
+                <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gold/10 flex items-center justify-center">
+                  <CheckCircle2 className="w-10 h-10 text-gold" />
+                </div>
+                <h3 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-4">
+                  Thank You!
+                </h3>
+                <p className="text-foreground-muted text-lg mb-6 max-w-md mx-auto">
+                  Your request has been received. A <span className="text-gold font-medium">CasaLuma specialist</span> will contact you shortly.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <Button 
+                    variant="outline" 
+                    onClick={resetForm}
+                    className="border-gold/40 text-gold hover:bg-gold/10"
+                  >
+                    Submit Another Request
+                  </Button>
+                  <Button variant="gold" asChild>
+                    <Link to="/">Return Home</Link>
+                  </Button>
                 </div>
               </div>
+            ) : (
+              /* Form */
+              <form onSubmit={handleSubmit} className="card-premium rounded-2xl p-8">
+                {/* Service Selection */}
+                <div className="mb-8">
+                  <label className="text-foreground text-sm font-medium block mb-4">
+                    Select Services *
+                  </label>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {serviceOptions.map((service) => (
+                      <label 
+                        key={service}
+                        className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-all ${
+                          selectedServices.includes(service)
+                            ? "bg-gold/10 border-gold"
+                            : "bg-background border-gold/20 hover:border-gold/40"
+                        }`}
+                      >
+                        <Checkbox 
+                          checked={selectedServices.includes(service)}
+                          onCheckedChange={() => handleServiceToggle(service)}
+                          className="border-gold/50 data-[state=checked]:bg-gold data-[state=checked]:border-gold pointer-events-none"
+                        />
+                        <span className="text-foreground text-sm">{service}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label className="text-foreground text-sm font-medium">Full Name *</label>
-                  <Input 
-                    required 
-                    placeholder="John Smith"
-                    value={formData.name}
-                    onChange={(e) => handleInputChange("name", e.target.value)}
-                    className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
-                  />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <label className="text-foreground text-sm font-medium">Full Name *</label>
+                    <Input 
+                      required 
+                      placeholder="John Smith"
+                      value={formData.name}
+                      onChange={(e) => handleInputChange("name", e.target.value)}
+                      className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
+                    />
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <label className="text-foreground text-sm font-medium">Email *</label>
+                    <Input 
+                      required 
+                      type="email"
+                      placeholder="john@example.com"
+                      value={formData.email}
+                      onChange={(e) => handleInputChange("email", e.target.value)}
+                      className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
+                    />
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <label className="text-foreground text-sm font-medium">Phone Number *</label>
+                    <Input 
+                      required 
+                      type="tel"
+                      placeholder="+1 (470) 833-8890"
+                      value={formData.phone}
+                      onChange={(e) => handleInputChange("phone", e.target.value)}
+                      className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
+                    />
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <label className="text-foreground text-sm font-medium">ZIP Code *</label>
+                    <Input 
+                      required 
+                      placeholder="30301"
+                      value={formData.zipCode}
+                      onChange={(e) => handleInputChange("zipCode", e.target.value)}
+                      className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
+                    />
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <label className="text-foreground text-sm font-medium">Preferred Date (Optional)</label>
+                    <Input 
+                      type="date"
+                      value={formData.preferredDate}
+                      onChange={(e) => handleInputChange("preferredDate", e.target.value)}
+                      className="bg-background border-gold/20 focus:border-gold text-foreground"
+                    />
+                  </div>
+                  
+                  <div className="space-y-2 md:col-span-2">
+                    <label className="text-foreground text-sm font-medium">Notes / Special Requests (Optional)</label>
+                    <Textarea 
+                      rows={3}
+                      placeholder="Any specific requirements or questions..."
+                      value={formData.notes}
+                      onChange={(e) => handleInputChange("notes", e.target.value)}
+                      className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50 resize-none"
+                    />
+                  </div>
                 </div>
                 
-                <div className="space-y-2">
-                  <label className="text-foreground text-sm font-medium">Email *</label>
-                  <Input 
-                    required 
-                    type="email"
-                    placeholder="john@example.com"
-                    value={formData.email}
-                    onChange={(e) => handleInputChange("email", e.target.value)}
-                    className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
-                  />
-                </div>
-                
-                <div className="space-y-2">
-                  <label className="text-foreground text-sm font-medium">Phone Number *</label>
-                  <Input 
-                    required 
-                    type="tel"
-                    placeholder="+1 (470) 833-8890"
-                    value={formData.phone}
-                    onChange={(e) => handleInputChange("phone", e.target.value)}
-                    className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
-                  />
-                </div>
-                
-                <div className="space-y-2">
-                  <label className="text-foreground text-sm font-medium">ZIP Code *</label>
-                  <Input 
-                    required 
-                    placeholder="30301"
-                    value={formData.zipCode}
-                    onChange={(e) => handleInputChange("zipCode", e.target.value)}
-                    className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
-                  />
-                </div>
-                
-                <div className="space-y-2">
-                  <label className="text-foreground text-sm font-medium">Preferred Date (Optional)</label>
-                  <Input 
-                    type="date"
-                    value={formData.preferredDate}
-                    onChange={(e) => handleInputChange("preferredDate", e.target.value)}
-                    className="bg-background border-gold/20 focus:border-gold text-foreground"
-                  />
-                </div>
-                
-                <div className="space-y-2 md:col-span-2">
-                  <label className="text-foreground text-sm font-medium">Notes / Special Requests (Optional)</label>
-                  <Textarea 
-                    rows={3}
-                    placeholder="Any specific requirements or questions..."
-                    value={formData.notes}
-                    onChange={(e) => handleInputChange("notes", e.target.value)}
-                    className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50 resize-none"
-                  />
-                </div>
-              </div>
-              
-              <Button
-                type="submit" 
-                variant="gold" 
-                size="xl" 
-                className="w-full mt-8"
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? (
-                  "Sending Request..."
-                ) : (
-                  <>
-                    Get My Quote
-                    <Send className="w-5 h-5 ml-2" />
-                  </>
-                )}
-              </Button>
-            </form>
+                <Button
+                  type="submit" 
+                  variant="gold" 
+                  size="xl" 
+                  className="w-full mt-8"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? (
+                    "Sending Request..."
+                  ) : (
+                    <>
+                      Get My Quote
+                      <Send className="w-5 h-5 ml-2" />
+                    </>
+                  )}
+                </Button>
+              </form>
+            )}
           </motion.div>
         </div>
       </section>
