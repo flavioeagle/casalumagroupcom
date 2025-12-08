@@ -19,9 +19,20 @@ const serviceTypes = [
   "Home Services (Handyman)",
   "Windows & Doors",
   "Remodeling & Flooring",
-  "Cleaning Services",
   "Multiple Services",
   "Other",
+];
+
+const cleaningServiceTypes = [
+  "Deep Clean (Promo)",
+  "Standard Cleaning (One-Time)",
+  "Weekly Recurring Cleaning",
+  "Bi-Weekly Recurring Cleaning",
+  "Monthly Cleaning",
+  "Move-In / Move-Out Cleaning",
+  "Post-Construction Cleaning",
+  "Airbnb / Rental Turnover",
+  "Not sure — help me choose",
 ];
 
 const Quote = () => {
@@ -31,6 +42,7 @@ const Quote = () => {
     name: "",
     email: "",
     phone: "",
+    cleaningServiceType: "",
     serviceType: "",
     address: "",
     message: "",
@@ -53,6 +65,7 @@ const Quote = () => {
           email: formData.email,
           phone: formData.phone,
           address: formData.address,
+          cleaningServiceType: formData.cleaningServiceType,
           serviceType: formData.serviceType,
           preferredDate: formData.preferredDate,
           preferredTime: formData.preferredTime,
@@ -73,6 +86,7 @@ const Quote = () => {
         name: "",
         email: "",
         phone: "",
+        cleaningServiceType: "",
         serviceType: "",
         address: "",
         message: "",
@@ -206,6 +220,27 @@ const Quote = () => {
             >
               <form onSubmit={handleSubmit} className="card-premium rounded-2xl p-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {/* Cleaning Service Selection - First Field */}
+                  <div className="space-y-2 md:col-span-2">
+                    <label className="text-foreground text-sm font-medium">Service Needed *</label>
+                    <Select 
+                      required 
+                      value={formData.cleaningServiceType}
+                      onValueChange={(value) => handleInputChange("cleaningServiceType", value)}
+                    >
+                      <SelectTrigger className="bg-background border-gold/20 focus:border-gold text-foreground">
+                        <SelectValue placeholder="Select a cleaning service" />
+                      </SelectTrigger>
+                      <SelectContent className="bg-background-deep border-gold/20">
+                        {cleaningServiceTypes.map((type) => (
+                          <SelectItem key={type} value={type} className="text-foreground hover:bg-gold/10">
+                            {type}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
                   <div className="space-y-2">
                     <label className="text-foreground text-sm font-medium">Full Name *</label>
                     <Input 
@@ -242,14 +277,13 @@ const Quote = () => {
                   </div>
                   
                   <div className="space-y-2">
-                    <label className="text-foreground text-sm font-medium">Service Needed *</label>
+                    <label className="text-foreground text-sm font-medium">Additional Services (Optional)</label>
                     <Select 
-                      required 
                       value={formData.serviceType}
                       onValueChange={(value) => handleInputChange("serviceType", value)}
                     >
                       <SelectTrigger className="bg-background border-gold/20 focus:border-gold text-foreground">
-                        <SelectValue placeholder="Select a service" />
+                        <SelectValue placeholder="Select additional service" />
                       </SelectTrigger>
                       <SelectContent className="bg-background-deep border-gold/20">
                         {serviceTypes.map((type) => (
