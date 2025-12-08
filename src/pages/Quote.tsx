@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -37,6 +38,7 @@ const cleaningServiceTypes = [
 
 const Quote = () => {
   const { toast } = useToast();
+  const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -93,6 +95,11 @@ const Quote = () => {
         preferredDate: "",
         preferredTime: "",
       });
+
+      // Redirect to Our Services page after 2.5 seconds
+      setTimeout(() => {
+        navigate("/our-services");
+      }, 2500);
     } catch (error: any) {
       console.error("Form submission error:", error);
       toast({
