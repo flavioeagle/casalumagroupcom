@@ -16,7 +16,7 @@ interface ContactFormRequest {
   serviceType?: string;
   preferredDate?: string;
   preferredTime?: string;
-  message: string;
+  message?: string;
   formSource: string;
 }
 
@@ -35,8 +35,8 @@ const handler = async (req: Request): Promise<Response> => {
       formSource: formData.formSource,
     });
 
-    // Validate required fields
-    if (!formData.name || !formData.email || !formData.phone || !formData.message) {
+    // Validate required fields (message is now optional for service quote forms)
+    if (!formData.name || !formData.email || !formData.phone) {
       console.error("Missing required fields");
       return new Response(
         JSON.stringify({ error: "Missing required fields" }),
@@ -46,6 +46,9 @@ const handler = async (req: Request): Promise<Response> => {
         }
       );
     }
+    
+    // Default message if none provided
+    const messageContent = formData.message || "No additional message provided.";
 
     // Build email HTML content
     const emailHtml = `
@@ -106,7 +109,7 @@ const handler = async (req: Request): Promise<Response> => {
           <h2 style="color: #0B1C2C; border-bottom: 2px solid #D4AF37; padding-bottom: 10px; margin-top: 30px;">
             Message
           </h2>
-          <p style="color: #333; line-height: 1.6; white-space: pre-wrap;">${formData.message}</p>
+          <p style="color: #333; line-height: 1.6; white-space: pre-wrap;">${messageContent}</p>
         </div>
         
         <div style="background: #0B1C2C; padding: 15px; text-align: center;">
