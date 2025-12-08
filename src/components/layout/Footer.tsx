@@ -43,7 +43,7 @@ export const Footer = () => {
               <a href="#" aria-label="Follow us on Facebook" className="w-10 h-10 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center text-foreground-muted hover:text-gold hover:border-gold hover:bg-gold/20 transition-all">
                 <Facebook className="w-4 h-4" />
               </a>
-              <a href="#" aria-label="Follow us on Instagram" className="w-10 h-10 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center text-foreground-muted hover:text-gold hover:border-gold hover:bg-gold/20 transition-all">
+              <a href="https://instagram.com/casalumagroup" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram" className="w-10 h-10 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center text-foreground-muted hover:text-gold hover:border-gold hover:bg-gold/20 transition-all">
                 <Instagram className="w-4 h-4" />
               </a>
               <a href="#" aria-label="Connect on LinkedIn" className="w-10 h-10 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center text-foreground-muted hover:text-gold hover:border-gold hover:bg-gold/20 transition-all">
