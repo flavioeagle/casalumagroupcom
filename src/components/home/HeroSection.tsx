@@ -37,7 +37,7 @@ export const HeroSection = () => {
         >
           <span className="inline-flex items-center gap-2 text-gold/80 text-xs md:text-sm font-medium tracking-[0.3em] uppercase">
             <span className="w-8 h-px bg-gold/50" />
-            Premium Home Services Across GA • NC • SC • TN
+            Your Trusted Partner Across GA • NC • SC • TN
             <span className="w-8 h-px bg-gold/50" />
           </span>
         </motion.div>
@@ -49,9 +49,9 @@ export const HeroSection = () => {
           transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
           className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-serif font-medium leading-[1.1] mb-6 tracking-tight"
         >
-          <span className="text-foreground block">Premium Home Services</span>
-          <span className="text-foreground block">&amp; Remodeling for</span>
-          <span className="text-gold block italic font-normal mt-2">Georgia's Finest Homes</span>
+          <span className="text-foreground block">Turnkey Services for</span>
+          <span className="text-foreground block">Builders & Contractors</span>
+          <span className="text-gold block italic font-normal mt-2">Built to Scale</span>
         </motion.h1>
 
         {/* Decorative gold line */}
@@ -64,14 +64,39 @@ export const HeroSection = () => {
 
         {/* Subheadline */}
         <motion.p 
-          className="text-base sm:text-lg md:text-xl text-foreground/70 font-light max-w-2xl mx-auto mb-12 leading-relaxed"
+          className="text-base sm:text-lg md:text-xl text-foreground/70 font-light max-w-2xl mx-auto mb-10 leading-relaxed"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5 }}
         >
-          One trusted group. Multiple specialized divisions.
-          <span className="text-gold font-normal"> Excellence every time.</span>
+          Dedicated crews. Multi-state operations. One reliable partner for 
+          <span className="text-gold font-normal"> post-construction, renovations & turnovers.</span>
         </motion.p>
+
+        {/* B2B Value Bullets */}
+        <motion.div
+          className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-4 sm:gap-8 mb-12 max-w-3xl mx-auto"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.6 }}
+        >
+          <span className="flex items-center gap-2 text-foreground/60 text-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+            Windows & Doors Installation
+          </span>
+          <span className="flex items-center gap-2 text-foreground/60 text-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+            Interior & Exterior Painting
+          </span>
+          <span className="flex items-center gap-2 text-foreground/60 text-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+            Kitchen & Bath Remodeling
+          </span>
+          <span className="flex items-center gap-2 text-foreground/60 text-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+            Post-Construction Clean & Prep
+          </span>
+        </motion.div>
 
         {/* CTA Buttons */}
         <motion.div 
@@ -85,10 +110,10 @@ export const HeroSection = () => {
             asChild 
             variant="gold" 
             size="xl" 
-            className="rounded-none px-10 py-6 text-sm tracking-widest uppercase font-medium shadow-lg shadow-gold/20 hover:shadow-gold/40 transition-all duration-300 min-w-[240px]"
+            className="rounded-none px-10 py-6 text-sm tracking-widest uppercase font-medium shadow-lg shadow-gold/20 hover:shadow-gold/40 transition-all duration-300 min-w-[280px]"
           >
             <Link to="/quote" className="flex items-center justify-center gap-3">
-              Request a Quote
+              Become a Partner
               <ArrowRight className="w-4 h-4" />
             </Link>
           </Button>
@@ -98,10 +123,10 @@ export const HeroSection = () => {
             asChild 
             variant="outline" 
             size="xl" 
-            className="rounded-none px-10 py-6 text-sm tracking-widest uppercase font-medium border-gold/40 text-gold hover:bg-gold/10 hover:border-gold transition-all duration-300 min-w-[240px]"
+            className="rounded-none px-10 py-6 text-sm tracking-widest uppercase font-medium border-gold/40 text-gold hover:bg-gold/10 hover:border-gold transition-all duration-300 min-w-[280px]"
           >
-            <Link to="/services">
-              Find Your Division
+            <Link to="/our-services">
+              Explore Our Divisions
             </Link>
           </Button>
         </motion.div>
@@ -119,11 +144,11 @@ export const HeroSection = () => {
           </span>
           <span className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-gold/60" />
-            10+ Years Experience
+            Scalable Crews On Demand
           </span>
           <span className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-gold/60" />
-            500+ Projects Completed
+            4-State Coverage
           </span>
         </motion.div>
       </div>
