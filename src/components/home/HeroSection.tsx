@@ -58,7 +58,7 @@ export const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5 }}
         >
-          Reliable crews, structured workflows, and multi-state support for renovation, turnover, and ongoing projects.
+          Reliable crews, structured workflows, and multi-state support for renovations, turnovers, and ongoing projects.
         </motion.p>
 
         {/* B2B Value Bullets */}
