@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Facebook, Instagram, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 
 const divisions = [
-  { label: "Home Services", href: "/services" },
+  { label: "Home Services", href: "/our-services" },
   { label: "Windows & Doors", href: "/windows" },
   { label: "Remodeling & Flooring", href: "/remodel" },
   { label: "CasaLuma Clean", href: "https://casalumaclean.com", external: true },
@@ -27,17 +27,24 @@ export const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-1">
-            <div className="flex flex-col mb-6">
-              <span className="text-gold font-serif font-semibold text-3xl tracking-tight leading-none">
-                Casa<span className="font-normal">Luma</span>
-              </span>
-              <span className="text-gold/70 text-[11px] tracking-[0.35em] uppercase font-sans font-light mt-1">
-                Group
-              </span>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-11 h-11 border border-gold/30 flex items-center justify-center">
+                <span className="font-brand text-gold font-semibold text-sm tracking-tight">
+                  CLG
+                </span>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-foreground font-brand text-xl font-semibold tracking-wide uppercase">
+                  CasaLuma
+                </span>
+                <span className="text-gold/70 text-[9px] tracking-[0.2em] uppercase font-brand font-medium">
+                  GROUP
+                </span>
+              </div>
             </div>
             <p className="text-foreground-muted text-sm leading-relaxed mb-6">
-              Atlanta's premier home services provider. Licensed, insured, and dedicated 
-              to delivering exceptional results on every project.
+              Your trusted partner for renovation, turnover, and ongoing construction projects 
+              across the Southeast. Licensed, insured, and built to scale.
             </p>
             <div className="flex gap-3">
               <a href="#" aria-label="Follow us on Facebook" className="w-10 h-10 rounded-full bg-gold/10 border border-gold/20 flex items-center justify-center text-foreground-muted hover:text-gold hover:border-gold hover:bg-gold/20 transition-all">
@@ -54,7 +61,7 @@ export const Footer = () => {
 
           {/* Divisions */}
           <div>
-            <h4 className="text-gold font-serif text-lg mb-6">Our Divisions</h4>
+            <h4 className="text-gold font-brand font-semibold text-sm uppercase tracking-wider mb-6">Our Divisions</h4>
             <ul className="space-y-3">
               {divisions.map((link) => (
                 <li key={link.href}>
@@ -79,7 +86,7 @@ export const Footer = () => {
 
           {/* Service Areas */}
           <div>
-            <h4 className="text-gold font-serif text-lg mb-6">Service Areas</h4>
+            <h4 className="text-gold font-brand font-semibold text-sm uppercase tracking-wider mb-6">Service Areas</h4>
             <ul className="space-y-2">
               {serviceAreas.map((area) => (
                 <li key={area} className="text-foreground-muted text-sm flex items-center gap-2">
@@ -92,7 +99,7 @@ export const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h4 className="text-gold font-serif text-lg mb-6">Contact Us</h4>
+            <h4 className="text-gold font-brand font-semibold text-sm uppercase tracking-wider mb-6">Contact Us</h4>
             <ul className="space-y-4">
               <li>
                 <a href="tel:+14708338890" className="flex items-center gap-3 text-foreground-muted hover:text-gold transition-colors text-sm">

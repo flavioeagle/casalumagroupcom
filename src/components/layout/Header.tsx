@@ -65,14 +65,23 @@ export const Header = () => {
       >
         <div className="container mx-auto px-6 lg:px-12">
           <div className="flex items-center justify-between h-20 lg:h-24">
-            {/* Logo - Typographic Composition */}
-            <Link to="/" className="flex flex-col items-center relative z-10 group">
-              <span className="text-gold font-serif text-2xl lg:text-3xl tracking-[0.2em] font-light">
-                CasaLuma
-              </span>
-              <span className="text-gold/70 text-[9px] lg:text-[10px] tracking-[0.4em] uppercase font-sans font-extralight">
-                G R O U P
-              </span>
+            {/* Logo - B2B Professional Mark */}
+            <Link to="/" className="flex items-center gap-3 relative z-10 group">
+              {/* Monogram */}
+              <div className="w-10 h-10 lg:w-11 lg:h-11 border border-gold/40 flex items-center justify-center group-hover:border-gold transition-colors">
+                <span className="font-brand text-gold font-semibold text-sm lg:text-base tracking-tight">
+                  CLG
+                </span>
+              </div>
+              {/* Brand Name */}
+              <div className="flex flex-col">
+                <span className="text-foreground font-brand text-lg lg:text-xl font-semibold tracking-wide uppercase">
+                  CasaLuma
+                </span>
+                <span className="text-gold/70 text-[9px] lg:text-[10px] tracking-[0.25em] uppercase font-brand font-medium">
+                  GROUP
+                </span>
+              </div>
             </Link>
 
             {/* Hamburger Menu Button */}
@@ -123,14 +132,21 @@ export const Header = () => {
                 <Link 
                   to="/" 
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex flex-col items-center"
+                  className="flex items-center gap-3"
                 >
-                  <span className="text-gold font-serif text-xl tracking-[0.2em] font-light">
-                    CasaLuma
-                  </span>
-                  <span className="text-gold/70 text-[8px] tracking-[0.4em] uppercase font-sans font-extralight">
-                    G R O U P
-                  </span>
+                  <div className="w-9 h-9 border border-gold/40 flex items-center justify-center">
+                    <span className="font-brand text-gold font-semibold text-xs tracking-tight">
+                      CLG
+                    </span>
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-foreground font-brand text-base font-semibold tracking-wide uppercase">
+                      CasaLuma
+                    </span>
+                    <span className="text-gold/70 text-[8px] tracking-[0.2em] uppercase font-brand font-medium">
+                      GROUP
+                    </span>
+                  </div>
                 </Link>
                 
                 <button

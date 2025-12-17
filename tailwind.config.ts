@@ -65,6 +65,7 @@ export default {
       fontFamily: {
         serif: ["'Playfair Display'", "serif"],
         sans: ["'Inter'", "sans-serif"],
+        brand: ["'Archivo'", "sans-serif"],
       },
       borderRadius: {
         lg: "var(--radius)",
