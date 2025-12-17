@@ -28,19 +28,8 @@ export const HeroSection = () => {
 
       {/* Content Container */}
       <div className="relative z-10 container mx-auto px-4 text-center">
-        {/* Premium Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="mb-8"
-        >
-          <span className="inline-flex items-center gap-2 text-gold/80 text-xs md:text-sm font-medium tracking-[0.3em] uppercase">
-            <span className="w-8 h-px bg-gold/50" />
-            Your Trusted Partner Across GA • NC • SC • TN
-            <span className="w-8 h-px bg-gold/50" />
-          </span>
-        </motion.div>
+        {/* Spacer for visual balance */}
+        <div className="mb-4" />
 
         {/* Main Headline */}
         <motion.h1
@@ -69,8 +58,7 @@ export const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5 }}
         >
-          Dedicated crews. Multi-state operations. One reliable partner for 
-          <span className="text-gold font-normal"> post-construction, renovations & turnovers.</span>
+          Reliable crews, structured workflows, and multi-state support for renovation, turnover, and ongoing projects.
         </motion.p>
 
         {/* B2B Value Bullets */}
@@ -82,6 +70,10 @@ export const HeroSection = () => {
         >
           <span className="flex items-center gap-2 text-foreground/60 text-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+            Kitchens & Bathrooms Remodeling
+          </span>
+          <span className="flex items-center gap-2 text-foreground/60 text-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-gold" />
             Windows & Doors Installation
           </span>
           <span className="flex items-center gap-2 text-foreground/60 text-sm">
@@ -90,11 +82,7 @@ export const HeroSection = () => {
           </span>
           <span className="flex items-center gap-2 text-foreground/60 text-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-            Kitchen & Bath Remodeling
-          </span>
-          <span className="flex items-center gap-2 text-foreground/60 text-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-            Post-Construction Clean & Prep
+            Post-Construction & Turnover Cleaning
           </span>
         </motion.div>
 
@@ -110,10 +98,10 @@ export const HeroSection = () => {
             asChild 
             variant="gold" 
             size="xl" 
-            className="rounded-none px-10 py-6 text-sm tracking-widest uppercase font-medium shadow-lg shadow-gold/20 hover:shadow-gold/40 transition-all duration-300 min-w-[280px]"
+            className="rounded-none px-10 py-6 text-sm tracking-widest uppercase font-medium shadow-lg shadow-gold/20 hover:shadow-gold/40 transition-all duration-300 min-w-[320px]"
           >
             <Link to="/quote" className="flex items-center justify-center gap-3">
-              Become a Partner
+              Request a Builder Walkthrough
               <ArrowRight className="w-4 h-4" />
             </Link>
           </Button>
@@ -123,32 +111,23 @@ export const HeroSection = () => {
             asChild 
             variant="outline" 
             size="xl" 
-            className="rounded-none px-10 py-6 text-sm tracking-widest uppercase font-medium border-gold/40 text-gold hover:bg-gold/10 hover:border-gold transition-all duration-300 min-w-[280px]"
+            className="rounded-none px-10 py-6 text-sm tracking-widest uppercase font-medium border-gold/40 text-gold hover:bg-gold/10 hover:border-gold transition-all duration-300 min-w-[320px]"
           >
-            <Link to="/our-services">
-              Explore Our Divisions
-            </Link>
+            <a href="tel:+14708338890">
+              Talk to a Project Manager
+            </a>
           </Button>
         </motion.div>
 
-        {/* Trust indicators */}
+        {/* Footer line */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1 }}
-          className="mt-16 flex flex-wrap justify-center items-center gap-8 text-foreground/40 text-xs tracking-wider uppercase"
+          className="mt-16"
         >
-          <span className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-gold/60" />
-            Licensed & Insured
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-gold/60" />
-            Scalable Crews On Demand
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-gold/60" />
-            4-State Coverage
+          <span className="text-gold/70 text-xs md:text-sm font-medium tracking-[0.2em] uppercase">
+            Serving Builders Across GA • NC • SC • TN
           </span>
         </motion.div>
       </div>
