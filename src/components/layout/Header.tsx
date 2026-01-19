@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const menuLinks = [
   { label: "Home", href: "/" },
+  { label: "Home Maintenance", href: "/home-maintenance" },
   { label: "Our Services", href: "/our-services" },
   { label: "Windows & Doors", href: "/windows" },
   { label: "Remodeling", href: "/remodel" },
@@ -14,6 +15,7 @@ const menuLinks = [
 ];
 
 const divisions = [
+  { label: "Home Maintenance", href: "/home-maintenance" },
   { label: "CasaLuma Clean", href: "https://casalumaclean.com", external: true },
   { label: "Home Services", href: "/our-services" },
   { label: "Windows & Doors", href: "/windows" },

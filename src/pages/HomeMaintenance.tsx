@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { HomeMaintenanceLeadForm } from "@/components/forms/HomeMaintenanceLeadForm";
 import { 
   Shield, 
   ClipboardCheck, 
@@ -11,8 +12,8 @@ import {
   AlertTriangle,
   Building2,
   Home,
-  Users,
-  MapPin
+  MapPin,
+  Phone
 } from "lucide-react";
 
 const HomeMaintenance = () => {
@@ -30,20 +31,36 @@ const HomeMaintenance = () => {
               Preventive home maintenance focused on protecting your home, reducing unexpected repairs, 
               and giving you peace of mind year-round.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
               <Button variant="gold" size="xl" asChild>
-                <Link to="/quote">Request a Home Maintenance Assessment</Link>
+                <a href="#lead-form">Request a Home Maintenance Assessment</a>
               </Button>
               <Button variant="outline" size="xl" className="border-slate-300 text-slate-700 hover:bg-slate-50" asChild>
                 <a href="#plans">View Maintenance Plans</a>
               </Button>
             </div>
+            <a 
+              href="tel:+14708338890"
+              className="inline-flex items-center gap-2 text-slate-600 hover:text-gold text-sm transition-colors"
+            >
+              <Phone className="w-4 h-4" />
+              Or call us: (470) 833-8890
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Lead Form Section (Under Hero) */}
+      <section id="lead-form" className="py-16 bg-slate-50 scroll-mt-20">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto">
+            <HomeMaintenanceLeadForm variant="light" />
           </div>
         </div>
       </section>
 
       {/* Problem Section */}
-      <section className="py-20 bg-slate-50">
+      <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center gap-3 mb-6">
@@ -72,7 +89,7 @@ const HomeMaintenance = () => {
       </section>
 
       {/* CasaLuma Difference Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-slate-50">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center gap-3 mb-6">
@@ -100,7 +117,7 @@ const HomeMaintenance = () => {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-20 bg-slate-50">
+      <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 text-center mb-16">
@@ -109,7 +126,7 @@ const HomeMaintenance = () => {
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {/* Step 1 */}
-              <div className="bg-white p-8 rounded-lg border border-slate-200">
+              <div className="bg-slate-50 p-8 rounded-lg border border-slate-200">
                 <div className="flex items-center gap-4 mb-4">
                   <div className="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center">
                     <ClipboardCheck className="w-6 h-6 text-gold" />
@@ -129,7 +146,7 @@ const HomeMaintenance = () => {
               </div>
 
               {/* Step 2 */}
-              <div className="bg-white p-8 rounded-lg border border-slate-200">
+              <div className="bg-slate-50 p-8 rounded-lg border border-slate-200">
                 <div className="flex items-center gap-4 mb-4">
                   <div className="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center">
                     <FileText className="w-6 h-6 text-gold" />
@@ -151,7 +168,7 @@ const HomeMaintenance = () => {
               </div>
 
               {/* Step 3 */}
-              <div className="bg-white p-8 rounded-lg border border-slate-200">
+              <div className="bg-slate-50 p-8 rounded-lg border border-slate-200">
                 <div className="flex items-center gap-4 mb-4">
                   <div className="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center">
                     <Calendar className="w-6 h-6 text-gold" />
@@ -171,7 +188,7 @@ const HomeMaintenance = () => {
               </div>
 
               {/* Step 4 */}
-              <div className="bg-white p-8 rounded-lg border border-slate-200">
+              <div className="bg-slate-50 p-8 rounded-lg border border-slate-200">
                 <div className="flex items-center gap-4 mb-4">
                   <div className="w-12 h-12 bg-gold/10 rounded-full flex items-center justify-center">
                     <Headphones className="w-6 h-6 text-gold" />
@@ -195,7 +212,7 @@ const HomeMaintenance = () => {
       </section>
 
       {/* Maintenance Plans Section */}
-      <section id="plans" className="py-20 bg-white scroll-mt-20">
+      <section id="plans" className="py-20 bg-slate-50 scroll-mt-20">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 text-center mb-16">
@@ -231,7 +248,7 @@ const HomeMaintenance = () => {
                   </li>
                 </ul>
                 <Button variant="outline" size="lg" className="w-full border-slate-300 text-slate-700 hover:bg-slate-50" asChild>
-                  <Link to="/quote">Request a Consultation</Link>
+                  <a href="#lead-form">Request a Consultation</a>
                 </Button>
               </div>
 
@@ -268,7 +285,7 @@ const HomeMaintenance = () => {
                   </li>
                 </ul>
                 <Button variant="gold" size="lg" className="w-full" asChild>
-                  <Link to="/quote">Request a Consultation</Link>
+                  <a href="#lead-form">Request a Consultation</a>
                 </Button>
               </div>
 
@@ -300,9 +317,17 @@ const HomeMaintenance = () => {
                   </li>
                 </ul>
                 <Button variant="outline" size="lg" className="w-full border-slate-300 text-slate-700 hover:bg-slate-50" asChild>
-                  <Link to="/quote">Request a Consultation</Link>
+                  <a href="#lead-form">Request a Consultation</a>
                 </Button>
               </div>
+            </div>
+
+            {/* Safety Disclaimer */}
+            <div className="mt-12 text-center">
+              <p className="text-slate-500 text-sm max-w-3xl mx-auto leading-relaxed">
+                CasaLuma provides preventive maintenance planning, inspections, coordination, and minor adjustments. 
+                This is not a repair or emergency restoration service. Materials and major repairs are not included.
+              </p>
             </div>
           </div>
         </div>
@@ -329,9 +354,22 @@ const HomeMaintenance = () => {
             <p className="text-gold text-xl font-semibold mb-8">
               Starting from $899/month
             </p>
-            <Button variant="gold" size="xl" asChild>
-              <Link to="/quote">Request a Business Consultation</Link>
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button variant="gold" size="xl" asChild>
+                <a href="#lead-form">Request a Business Consultation</a>
+              </Button>
+              <Button 
+                variant="outline" 
+                size="lg" 
+                className="border-gold/40 text-gold hover:bg-gold/10"
+                asChild
+              >
+                <a href="tel:+14708338890" className="flex items-center gap-2">
+                  <Phone className="w-4 h-4" />
+                  Call Now
+                </a>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -406,16 +444,18 @@ const HomeMaintenance = () => {
         </div>
       </section>
 
-      {/* Final CTA Section */}
+      {/* Final CTA Section with Form */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 mb-8">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 mb-4 text-center">
               Protect Your Home Before Problems Start
             </h2>
-            <Button variant="gold" size="xl" asChild>
-              <Link to="/quote">Schedule Your Home Maintenance Assessment</Link>
-            </Button>
+            <p className="text-slate-600 text-lg text-center mb-10">
+              Schedule your home maintenance assessment today.
+            </p>
+            
+            <HomeMaintenanceLeadForm variant="light" showTitle={false} />
           </div>
         </div>
       </section>

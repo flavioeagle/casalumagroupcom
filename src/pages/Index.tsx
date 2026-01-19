@@ -2,6 +2,7 @@ import { Layout } from "@/components/layout/Layout";
 import { HeroSection } from "@/components/home/HeroSection";
 import { BadgesSection } from "@/components/home/BadgesSection";
 import { AboutSection } from "@/components/home/AboutSection";
+import { LeadFormSection } from "@/components/home/LeadFormSection";
 import { DivisionsSection } from "@/components/home/DivisionsSection";
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
 import { ServiceAreaSection } from "@/components/home/ServiceAreaSection";
@@ -12,6 +13,7 @@ const Index = () => {
   return (
     <Layout>
       <HeroSection />
+      <LeadFormSection />
       <BadgesSection />
       <AboutSection />
       <DivisionsSection />

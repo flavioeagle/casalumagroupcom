@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Phone } from "lucide-react";
 import heroHouse from "@/assets/hero-house.jpg";
 
 export const HeroSection = () => {
@@ -38,9 +38,8 @@ export const HeroSection = () => {
           transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
           className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-serif font-medium leading-[1.1] mb-6 tracking-tight"
         >
-          <span className="text-foreground block">Turnkey Services for</span>
-          <span className="text-foreground block">Builders & Contractors</span>
-          <span className="text-gold block italic font-normal mt-2">Built to Scale</span>
+          <span className="text-foreground block">We don't fix problems.</span>
+          <span className="text-gold block italic font-normal mt-2">We prevent them.</span>
         </motion.h1>
 
         {/* Decorative gold line */}
@@ -58,10 +57,10 @@ export const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5 }}
         >
-          Reliable crews, structured workflows, and multi-state support for renovations, turnovers, and ongoing projects.
+          Preventive home maintenance focused on protecting your home, reducing unexpected repairs, and giving you peace of mind year-round.
         </motion.p>
 
-        {/* B2B Value Bullets */}
+        {/* Value Bullets */}
         <motion.div
           className="flex flex-col sm:flex-row flex-wrap justify-center items-center gap-4 sm:gap-8 mb-12 max-w-3xl mx-auto"
           initial={{ opacity: 0, y: 20 }}
@@ -70,19 +69,19 @@ export const HeroSection = () => {
         >
           <span className="flex items-center gap-2 text-foreground/60 text-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-            Kitchens & Bathrooms Remodeling
+            Preventive Maintenance
           </span>
           <span className="flex items-center gap-2 text-foreground/60 text-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-            Windows & Doors Installation
+            Home Inspections
           </span>
           <span className="flex items-center gap-2 text-foreground/60 text-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-            Interior & Exterior Painting
+            Maintenance Planning
           </span>
           <span className="flex items-center gap-2 text-foreground/60 text-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-            Post-Construction & Turnover Cleaning
+            Peace of Mind
           </span>
         </motion.div>
 
@@ -100,8 +99,8 @@ export const HeroSection = () => {
             size="xl" 
             className="rounded-none px-10 py-6 text-sm tracking-widest uppercase font-medium shadow-lg shadow-gold/20 hover:shadow-gold/40 transition-all duration-300 min-w-[320px]"
           >
-            <Link to="/quote" className="flex items-center justify-center gap-3">
-              Request a Builder Walkthrough
+            <Link to="/home-maintenance" className="flex items-center justify-center gap-3">
+              Request a Home Maintenance Assessment
               <ArrowRight className="w-4 h-4" />
             </Link>
           </Button>
@@ -113,10 +112,26 @@ export const HeroSection = () => {
             size="xl" 
             className="rounded-none px-10 py-6 text-sm tracking-widest uppercase font-medium border-gold/40 text-gold hover:bg-gold/10 hover:border-gold transition-all duration-300 min-w-[320px]"
           >
-            <a href="tel:+14708338890">
-              Talk to a Project Manager
-            </a>
+            <Link to="/home-maintenance#plans">
+              View Maintenance Plans
+            </Link>
           </Button>
+        </motion.div>
+
+        {/* Call Now Button */}
+        <motion.div
+          className="mt-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.8 }}
+        >
+          <a 
+            href="tel:+14708338890"
+            className="inline-flex items-center gap-2 text-gold/80 hover:text-gold text-sm tracking-wide transition-colors"
+          >
+            <Phone className="w-4 h-4" />
+            Or call us: (470) 833-8890
+          </a>
         </motion.div>
 
         {/* Footer line */}
@@ -124,10 +139,10 @@ export const HeroSection = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1 }}
-          className="mt-16"
+          className="mt-12"
         >
           <span className="text-gold/70 text-xs md:text-sm font-medium tracking-[0.2em] uppercase">
-            Serving Builders Across GA • NC • SC • TN
+            Serving Atlanta & Surrounding Areas
           </span>
         </motion.div>
       </div>
