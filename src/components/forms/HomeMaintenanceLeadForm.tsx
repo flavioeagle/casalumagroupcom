@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -278,6 +279,18 @@ export const HomeMaintenanceLeadForm = ({
             </a>
           </Button>
         </div>
+
+        {/* Legal Agreement Notice */}
+        <p className={`text-sm ${mutedTextClass} text-center pt-2`}>
+          By submitting this request, you agree to CasaLuma's{" "}
+          <Link to="/legal/home-maintenance-agreement" className="underline hover:text-gold">
+            Home Maintenance Agreement
+          </Link>{" "}
+          and{" "}
+          <Link to="/legal/terms-privacy" className="underline hover:text-gold">
+            Terms & Privacy Policy
+          </Link>.
+        </p>
       </form>
     </div>
   );
