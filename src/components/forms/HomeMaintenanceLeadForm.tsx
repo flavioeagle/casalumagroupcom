@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import { 
   Select,
   SelectContent,
@@ -29,6 +29,7 @@ export const HomeMaintenanceLeadForm = ({
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [legalAccepted, setLegalAccepted] = useState(false);
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
@@ -51,6 +52,17 @@ export const HomeMaintenanceLeadForm = ({
       return;
     }
 
+    if (!legalAccepted) {
+      toast({
+        title: "Legal agreement required",
+        description: "Please accept the terms and policies to continue.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const legalAcceptanceTimestamp = new Date().toISOString();
+
     setIsSubmitting(true);
 
     try {
@@ -64,8 +76,9 @@ export const HomeMaintenanceLeadForm = ({
             ? `Home Maintenance - ${formData.planInterest}` 
             : "Home Maintenance Inquiry",
           preferredTime: formData.preferredContactTime,
-          message: `Property Type: ${formData.propertyType || "Not specified"}\nPlan Interest: ${formData.planInterest || "Not specified"}\nPreferred Contact Time: ${formData.preferredContactTime || "Not specified"}\n\nNotes: ${formData.notes || "None"}`,
+          message: `Property Type: ${formData.propertyType || "Not specified"}\nPlan Interest: ${formData.planInterest || "Not specified"}\nPreferred Contact Time: ${formData.preferredContactTime || "Not specified"}\n\nNotes: ${formData.notes || "None"}\n\nLegal Acceptance: Accepted on ${legalAcceptanceTimestamp}`,
           formSource: "Home Maintenance Lead Form",
+          legalAcceptanceTimestamp,
         },
       });
 
@@ -81,6 +94,7 @@ export const HomeMaintenanceLeadForm = ({
         preferredContactTime: "",
         notes: "",
       });
+      setLegalAccepted(false);
     } catch (error) {
       console.error("Form submission error:", error);
       toast({
@@ -280,17 +294,36 @@ export const HomeMaintenanceLeadForm = ({
           </Button>
         </div>
 
-        {/* Legal Agreement Notice */}
-        <p className={`text-sm ${mutedTextClass} text-center pt-2`}>
-          By submitting this request, you agree to CasaLuma's{" "}
-          <Link to="/legal/home-maintenance-agreement" className="underline hover:text-gold">
-            Home Maintenance Agreement
-          </Link>{" "}
-          and{" "}
-          <Link to="/legal/terms-privacy" className="underline hover:text-gold">
-            Terms & Privacy Policy
-          </Link>.
-        </p>
+        {/* Legal Agreement Checkbox */}
+        <div className="flex items-start gap-3 pt-4">
+          <Checkbox 
+            id="legalAcceptance"
+            checked={legalAccepted}
+            onCheckedChange={(checked) => setLegalAccepted(checked === true)}
+            className="mt-1 border-gold/50 data-[state=checked]:bg-gold data-[state=checked]:border-gold"
+            required
+          />
+          <label htmlFor="legalAcceptance" className={`text-sm ${mutedTextClass} leading-relaxed cursor-pointer`}>
+            I have read and agree to the CasaLuma{" "}
+            <a 
+              href="https://casalumagroup.com/legal/CasaLuma_Home_Maintenance_Master_Agreement_GA_FINAL.pdf" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="underline hover:text-gold"
+            >
+              Home Maintenance Agreement
+            </a>
+            ,{" "}
+            <a 
+              href="https://casalumagroup.com/legal/CasaLuma_Website_Terms_Privacy_Cookies_FULL.pdf" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="underline hover:text-gold"
+            >
+              Terms of Service, Privacy Policy, and Cookies Policy
+            </a>.
+          </label>
+        </div>
       </form>
     </div>
   );

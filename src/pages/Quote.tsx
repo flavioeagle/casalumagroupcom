@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Send, Phone, Mail, MapPin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -40,6 +41,7 @@ const Quote = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [legalAccepted, setLegalAccepted] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -58,6 +60,17 @@ const Quote = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    
+    if (!legalAccepted) {
+      toast({
+        title: "Legal agreement required",
+        description: "Please accept the terms and policies to continue.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const legalAcceptanceTimestamp = new Date().toISOString();
     setIsSubmitting(true);
     
     try {
@@ -73,6 +86,7 @@ const Quote = () => {
           preferredTime: formData.preferredTime,
           message: formData.message,
           formSource: "Quote Request",
+          legalAcceptanceTimestamp,
         },
       });
 
@@ -95,6 +109,7 @@ const Quote = () => {
         preferredDate: "",
         preferredTime: "",
       });
+      setLegalAccepted(false);
 
       // Redirect to Our Services page after 2.5 seconds
       setTimeout(() => {
@@ -357,6 +372,37 @@ const Quote = () => {
                 <p className="text-foreground-muted/60 text-sm italic text-center mt-6">
                   You can send photos later by email if needed.
                 </p>
+
+                {/* Legal Agreement Checkbox */}
+                <div className="flex items-start gap-3 mt-6">
+                  <Checkbox 
+                    id="legalAcceptance"
+                    checked={legalAccepted}
+                    onCheckedChange={(checked) => setLegalAccepted(checked === true)}
+                    className="mt-1 border-gold/50 data-[state=checked]:bg-gold data-[state=checked]:border-gold"
+                    required
+                  />
+                  <label htmlFor="legalAcceptance" className="text-sm text-foreground-muted leading-relaxed cursor-pointer">
+                    I have read and agree to the CasaLuma{" "}
+                    <a 
+                      href="https://casalumagroup.com/legal/CasaLuma_Home_Maintenance_Master_Agreement_GA_FINAL.pdf" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="underline hover:text-gold"
+                    >
+                      Home Maintenance Agreement
+                    </a>
+                    ,{" "}
+                    <a 
+                      href="https://casalumagroup.com/legal/CasaLuma_Website_Terms_Privacy_Cookies_FULL.pdf" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="underline hover:text-gold"
+                    >
+                      Terms of Service, Privacy Policy, and Cookies Policy
+                    </a>.
+                  </label>
+                </div>
                 
                 <Button
                   type="submit" 
