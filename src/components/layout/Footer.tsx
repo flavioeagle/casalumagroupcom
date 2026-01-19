@@ -136,10 +136,13 @@ export const Footer = () => {
               © {new Date().getFullYear()} CasaLuma Group. All rights reserved.
             </p>
             <div className="flex gap-6">
-              <Link to="#" className="text-foreground-muted hover:text-gold transition-colors text-sm">
+              <Link to="/legal" className="text-foreground-muted hover:text-gold transition-colors text-sm">
+                Legal
+              </Link>
+              <Link to="/legal/terms-privacy" className="text-foreground-muted hover:text-gold transition-colors text-sm">
                 Privacy Policy
               </Link>
-              <Link to="#" className="text-foreground-muted hover:text-gold transition-colors text-sm">
+              <Link to="/legal/terms-privacy" className="text-foreground-muted hover:text-gold transition-colors text-sm">
                 Terms of Service
               </Link>
             </div>
