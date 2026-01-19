@@ -8,6 +8,7 @@ import OurServices from "./pages/OurServices";
 import Windows from "./pages/Windows";
 import Remodel from "./pages/Remodel";
 import Quote from "./pages/Quote";
+import HomeMaintenance from "./pages/HomeMaintenance";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -25,6 +26,7 @@ const App = () => (
           <Route path="/windows" element={<Windows />} />
           <Route path="/remodel" element={<Remodel />} />
           <Route path="/quote" element={<Quote />} />
+          <Route path="/home-maintenance" element={<HomeMaintenance />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
