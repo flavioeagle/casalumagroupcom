@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Facebook, Instagram, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 
 const divisions = [
+  { label: "Home Maintenance", href: "/home-maintenance" },
   { label: "Home Services", href: "/our-services" },
   { label: "Windows & Doors", href: "/windows" },
   { label: "Remodeling & Flooring", href: "/remodel" },
@@ -170,7 +171,7 @@ export const Footer = () => {
         <div className="container mx-auto px-4 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-foreground-muted text-sm">
-              © {new Date().getFullYear()} CasaLuma Group. All rights reserved.
+              © {new Date().getFullYear()} CasaLuma LLC. All rights reserved.
             </p>
           </div>
         </div>

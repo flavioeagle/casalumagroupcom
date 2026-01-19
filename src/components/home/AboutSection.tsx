@@ -36,7 +36,7 @@ export const AboutSection = () => {
             </div>
             <div className="mt-8">
               <Button asChild variant="outline" className="rounded-full border-gold/50 text-gold hover:bg-gold/10">
-                <Link to="/services" className="flex items-center gap-2">
+                <Link to="/our-services" className="flex items-center gap-2">
                   Discover Our Services
                   <ArrowRight className="w-4 h-4" />
                 </Link>
