@@ -56,6 +56,7 @@ const OurServices = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const [legalAccepted, setLegalAccepted] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -102,6 +103,16 @@ const OurServices = () => {
       return;
     }
 
+    if (!legalAccepted) {
+      toast({
+        title: "Legal agreement required",
+        description: "Please accept the terms and policies to continue.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const legalAcceptanceTimestamp = new Date().toISOString();
     setIsSubmitting(true);
     
     try {
@@ -115,6 +126,7 @@ const OurServices = () => {
           preferredDate: formData.preferredDate,
           message: formData.notes || "No additional notes provided.",
           formSource: "Our Services Page Quote",
+          legalAcceptanceTimestamp,
         },
       });
 
@@ -140,6 +152,7 @@ const OurServices = () => {
         notes: "",
       });
       setSelectedServices([]);
+      setLegalAccepted(false);
     } catch (error: any) {
       console.error("Form submission error:", error);
       toast({
@@ -661,6 +674,37 @@ const OurServices = () => {
                       className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50 resize-none"
                     />
                   </div>
+                </div>
+
+                {/* Legal Agreement Checkbox */}
+                <div className="flex items-start gap-3 mt-6">
+                  <Checkbox 
+                    id="legalAcceptance"
+                    checked={legalAccepted}
+                    onCheckedChange={(checked) => setLegalAccepted(checked === true)}
+                    className="mt-1 border-gold/50 data-[state=checked]:bg-gold data-[state=checked]:border-gold"
+                    required
+                  />
+                  <label htmlFor="legalAcceptance" className="text-sm text-foreground-muted leading-relaxed cursor-pointer">
+                    I have read and agree to the CasaLuma{" "}
+                    <a 
+                      href="https://casalumagroup.com/legal/CasaLuma_Home_Maintenance_Master_Agreement_GA_FINAL.pdf" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="underline hover:text-gold"
+                    >
+                      Home Maintenance Agreement
+                    </a>
+                    ,{" "}
+                    <a 
+                      href="https://casalumagroup.com/legal/CasaLuma_Website_Terms_Privacy_Cookies_FULL.pdf" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="underline hover:text-gold"
+                    >
+                      Terms of Service, Privacy Policy, and Cookies Policy
+                    </a>.
+                  </label>
                 </div>
                 
                 <Button
