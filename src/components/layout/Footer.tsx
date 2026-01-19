@@ -24,7 +24,7 @@ export const Footer = () => {
     <footer className="bg-background-dark border-t border-gold/10">
       {/* Main Footer */}
       <div className="container mx-auto px-4 py-16 lg:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-6">
@@ -125,6 +125,43 @@ export const Footer = () => {
               </li>
             </ul>
           </div>
+
+          {/* Legal */}
+          <div>
+            <h4 className="text-gold font-brand font-semibold text-sm uppercase tracking-wider mb-6">Legal</h4>
+            <ul className="space-y-3">
+              <li>
+                <a 
+                  href="https://casalumagroup.com/legal/CasaLuma_Home_Maintenance_Master_Agreement_GA_FINAL.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-foreground-muted hover:text-gold transition-colors text-sm"
+                >
+                  Home Maintenance Agreement
+                </a>
+              </li>
+              <li>
+                <a 
+                  href="https://casalumagroup.com/legal/CasaLuma_Independent_Contractor_Agreement_GA_FULL.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-foreground-muted hover:text-gold transition-colors text-sm"
+                >
+                  Independent Contractor Agreement
+                </a>
+              </li>
+              <li>
+                <a 
+                  href="https://casalumagroup.com/legal/CasaLuma_Website_Terms_Privacy_Cookies_FULL.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-foreground-muted hover:text-gold transition-colors text-sm"
+                >
+                  Terms, Privacy & Cookies
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -135,17 +172,6 @@ export const Footer = () => {
             <p className="text-foreground-muted text-sm">
               © {new Date().getFullYear()} CasaLuma Group. All rights reserved.
             </p>
-            <div className="flex gap-6">
-              <Link to="/legal" className="text-foreground-muted hover:text-gold transition-colors text-sm">
-                Legal
-              </Link>
-              <Link to="/legal/terms-privacy" className="text-foreground-muted hover:text-gold transition-colors text-sm">
-                Privacy Policy
-              </Link>
-              <Link to="/legal/terms-privacy" className="text-foreground-muted hover:text-gold transition-colors text-sm">
-                Terms of Service
-              </Link>
-            </div>
           </div>
         </div>
       </div>
