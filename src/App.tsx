@@ -10,6 +10,11 @@ import Remodel from "./pages/Remodel";
 import Quote from "./pages/Quote";
 import HomeMaintenance from "./pages/HomeMaintenance";
 import NotFound from "./pages/NotFound";
+import LegalIndex from "./pages/legal/LegalIndex";
+import HomeMaintenanceAgreement from "./pages/legal/HomeMaintenanceAgreement";
+import TermsPrivacy from "./pages/legal/TermsPrivacy";
+import ContractorTerms from "./pages/legal/ContractorTerms";
+import ServiceScope from "./pages/legal/ServiceScope";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +32,11 @@ const App = () => (
           <Route path="/remodel" element={<Remodel />} />
           <Route path="/quote" element={<Quote />} />
           <Route path="/home-maintenance" element={<HomeMaintenance />} />
+          <Route path="/legal" element={<LegalIndex />} />
+          <Route path="/legal/home-maintenance-agreement" element={<HomeMaintenanceAgreement />} />
+          <Route path="/legal/terms-privacy" element={<TermsPrivacy />} />
+          <Route path="/legal/contractor-terms" element={<ContractorTerms />} />
+          <Route path="/legal/service-scope" element={<ServiceScope />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
