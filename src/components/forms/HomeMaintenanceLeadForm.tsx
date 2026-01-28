@@ -287,7 +287,7 @@ export const HomeMaintenanceLeadForm = ({
             className="border-slate-300 text-slate-700 hover:bg-slate-50"
             asChild
           >
-            <a href="tel:+14708338890" className="flex items-center justify-center gap-2">
+            <a href="tel:+14709120750" className="flex items-center justify-center gap-2">
               <Phone className="w-4 h-4" />
               Call Now
             </a>

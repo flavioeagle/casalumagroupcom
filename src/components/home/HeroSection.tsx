@@ -126,11 +126,11 @@ export const HeroSection = () => {
           transition={{ duration: 1, delay: 0.8 }}
         >
           <a 
-            href="tel:+14708338890"
+            href="tel:+14709120750"
             className="inline-flex items-center gap-2 text-gold/80 hover:text-gold text-sm tracking-wide transition-colors"
           >
             <Phone className="w-4 h-4" />
-            Or call us: (470) 833-8890
+            Or call us: (470) 912-0750
           </a>
         </motion.div>
 
