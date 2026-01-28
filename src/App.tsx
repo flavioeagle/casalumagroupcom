@@ -26,8 +26,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<JunkRemoval />} />
-          <Route path="/home" element={<Index />} />
+          <Route path="/" element={<Index />} />
           <Route path="/services" element={<OurServices />} />
           <Route path="/our-services" element={<OurServices />} />
           <Route path="/windows" element={<Windows />} />
