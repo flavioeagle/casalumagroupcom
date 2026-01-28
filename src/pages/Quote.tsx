@@ -176,8 +176,8 @@ const Quote = () => {
                   </div>
                   <div>
                     <p className="text-foreground font-medium">Phone</p>
-                    <a href="tel:+14708338890" className="text-foreground-muted hover:text-gold transition-colors">
-                      +1 (470) 833-8890
+                    <a href="tel:+14709120750" className="text-foreground-muted hover:text-gold transition-colors">
+                      +1 (470) 912-0750
                     </a>
                   </div>
                 </div>

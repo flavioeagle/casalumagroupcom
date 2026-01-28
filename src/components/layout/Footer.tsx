@@ -103,11 +103,11 @@ export const Footer = () => {
             <h4 className="text-gold font-brand font-semibold text-sm uppercase tracking-wider mb-6">Contact Us</h4>
             <ul className="space-y-4">
               <li>
-                <a href="tel:+14708338890" className="flex items-center gap-3 text-foreground-muted hover:text-gold transition-colors text-sm">
+                <a href="tel:+14709120750" className="flex items-center gap-3 text-foreground-muted hover:text-gold transition-colors text-sm">
                   <div className="w-8 h-8 rounded-full bg-gold/10 flex items-center justify-center">
                     <Phone className="w-4 h-4 text-gold" />
                   </div>
-                  +1 (470) 833-8890
+                  +1 (470) 912-0750
                 </a>
               </li>
               <li>
