@@ -10,6 +10,7 @@ import Remodel from "./pages/Remodel";
 import Quote from "./pages/Quote";
 import HomeMaintenance from "./pages/HomeMaintenance";
 import JunkRemoval from "./pages/JunkRemoval";
+import LeadResponseSystem from "./pages/LeadResponseSystem";
 import NotFound from "./pages/NotFound";
 import LegalIndex from "./pages/legal/LegalIndex";
 import HomeMaintenanceAgreement from "./pages/legal/HomeMaintenanceAgreement";
@@ -34,6 +35,7 @@ const App = () => (
           <Route path="/quote" element={<Quote />} />
           <Route path="/home-maintenance" element={<HomeMaintenance />} />
           <Route path="/junk-removal" element={<JunkRemoval />} />
+          <Route path="/lrs" element={<LeadResponseSystem />} />
           <Route path="/legal" element={<LegalIndex />} />
           <Route path="/legal/home-maintenance-agreement" element={<HomeMaintenanceAgreement />} />
           <Route path="/legal/terms-privacy" element={<TermsPrivacy />} />
