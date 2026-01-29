@@ -1,14 +1,19 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /lrs
 
 User-agent: Bingbot
 Allow: /
+Disallow: /lrs
 
 User-agent: Twitterbot
 Allow: /
+Disallow: /lrs
 
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /lrs
 
 User-agent: *
 Allow: /
+Disallow: /lrs
