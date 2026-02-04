@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ContractorCharacter } from "./ContractorCharacter";
 
 export const AboutSection = () => {
   return (
@@ -34,46 +35,52 @@ export const AboutSection = () => {
                 and unwavering in our pursuit of excellence.
               </p>
             </div>
-            <div className="mt-8">
-              <Button asChild variant="outline" className="rounded-full border-gold/50 text-gold hover:bg-gold/10">
+            
+            {/* Stats Row */}
+            <div className="grid grid-cols-4 gap-4 mt-8 mb-8">
+              <div className="text-center">
+                <span className="text-2xl md:text-3xl font-serif text-gold block">500+</span>
+                <span className="text-foreground-muted text-xs">Projects</span>
+              </div>
+              <div className="text-center">
+                <span className="text-2xl md:text-3xl font-serif text-gold block">4</span>
+                <span className="text-foreground-muted text-xs">Divisions</span>
+              </div>
+              <div className="text-center">
+                <span className="text-2xl md:text-3xl font-serif text-gold block">9+</span>
+                <span className="text-foreground-muted text-xs">Years</span>
+              </div>
+              <div className="text-center">
+                <span className="text-2xl md:text-3xl font-serif text-gold block">100%</span>
+                <span className="text-foreground-muted text-xs">Satisfaction</span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-4">
+              <Button asChild variant="gold" className="rounded-none">
                 <Link to="/our-services" className="flex items-center gap-2">
                   Discover Our Services
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </Button>
+              <Button asChild variant="outline" className="rounded-none border-gold/50 text-gold hover:bg-gold/10">
+                <a href="tel:+14708338890" className="flex items-center gap-2">
+                  <Phone className="w-4 h-4" />
+                  (470) 833-8890
+                </a>
+              </Button>
             </div>
           </motion.div>
 
-          {/* Right Visual */}
+          {/* Right Visual - Contractor Character */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="relative"
+            className="relative flex justify-center lg:justify-end"
           >
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-4">
-                <div className="bg-gold/10 border border-gold/20 rounded-xl p-6 h-40 flex flex-col justify-end">
-                  <span className="text-4xl font-serif text-gold">500+</span>
-                  <span className="text-foreground-muted text-sm">Projects Delivered</span>
-                </div>
-                <div className="bg-background-deep border border-gold/20 rounded-xl p-6 h-48 flex flex-col justify-end">
-                  <span className="text-4xl font-serif text-gold">4</span>
-                  <span className="text-foreground-muted text-sm">Expert Divisions</span>
-                </div>
-              </div>
-              <div className="space-y-4 pt-8">
-                <div className="bg-background-deep border border-gold/20 rounded-xl p-6 h-48 flex flex-col justify-end">
-                  <span className="text-4xl font-serif text-gold">9+</span>
-                  <span className="text-foreground-muted text-sm">Years of Excellence</span>
-                </div>
-                <div className="bg-gold/10 border border-gold/20 rounded-xl p-6 h-40 flex flex-col justify-end">
-                  <span className="text-4xl font-serif text-gold">100%</span>
-                  <span className="text-foreground-muted text-sm">Satisfaction Guaranteed</span>
-                </div>
-              </div>
-            </div>
+            <ContractorCharacter className="max-w-md" />
           </motion.div>
         </div>
       </div>
