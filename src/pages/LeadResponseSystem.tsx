@@ -3,8 +3,8 @@ import { Phone, MessageSquare, Zap, Clock, Shield, CheckCircle, AlertTriangle, A
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 
-const DEMO_NUMBER = "4709120750";
-const DEMO_NUMBER_DISPLAY = "(470) 912-0750";
+const DEMO_NUMBER = "4708338890";
+const DEMO_NUMBER_DISPLAY = "(470) 833-8890";
 
 const problems = [
   { icon: AlertTriangle, text: "Leads are expensive and you miss them after hours" },

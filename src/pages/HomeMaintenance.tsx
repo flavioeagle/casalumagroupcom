@@ -40,11 +40,11 @@ const HomeMaintenance = () => {
               </Button>
             </div>
             <a 
-              href="tel:+14709120750"
+              href="tel:+14708338890"
               className="inline-flex items-center gap-2 text-slate-600 hover:text-gold text-sm transition-colors"
             >
               <Phone className="w-4 h-4" />
-              Or call us: (470) 912-0750
+              Or call us: (470) 833-8890
             </a>
           </div>
         </div>
@@ -364,7 +364,7 @@ const HomeMaintenance = () => {
                 className="border-gold/40 text-gold hover:bg-gold/10"
                 asChild
               >
-                <a href="tel:+14709120750" className="flex items-center gap-2">
+                <a href="tel:+14708338890" className="flex items-center gap-2">
                   <Phone className="w-4 h-4" />
                   Call Now
                 </a>
