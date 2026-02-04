@@ -33,6 +33,20 @@ import cabinetBefore2 from "@/assets/gallery/kitchen-cabinet-before-2.jpg";
 // Countertops
 import farmhouse1 from "@/assets/gallery/countertop-farmhouse-1.jpg";
 import quartz1 from "@/assets/gallery/countertop-quartz-1.jpg";
+import quartz2 from "@/assets/gallery/countertop-quartz-2.jpg";
+import granite1 from "@/assets/gallery/countertop-granite-1.jpg";
+import granite2 from "@/assets/gallery/countertop-granite-2.jpg";
+
+// Cabinet Installation - Additional Before
+import cabinetBuiltin1 from "@/assets/gallery/cabinet-builtin-1.jpg";
+import cabinetIslandBefore1 from "@/assets/gallery/cabinet-island-before-1.jpg";
+import cabinetKitchenBefore1 from "@/assets/gallery/cabinet-kitchen-before-1.jpg";
+import cabinetBefore3 from "@/assets/gallery/cabinet-before-3.jpg";
+import cabinetFarmhouseBefore1 from "@/assets/gallery/cabinet-farmhouse-before-1.jpg";
+
+// Bathroom Remodeling
+import bathroomMarbleTub1 from "@/assets/gallery/bathroom-marble-tub-1.jpg";
+import bathroomMarbleFull1 from "@/assets/gallery/bathroom-marble-full-1.jpg";
 
 interface GalleryImage {
   src: string;
@@ -78,6 +92,17 @@ const beforeAfterSets: BeforeAfterSet[] = [
     ],
     after: [],
   },
+  {
+    title: "Custom Cabinet Installation",
+    before: [
+      { src: cabinetBuiltin1, alt: "Built-in white cabinet unit", caption: "Custom built-in pantry and storage", category: "Cabinet Installation" },
+      { src: cabinetIslandBefore1, alt: "Gray kitchen island cabinets", caption: "Island cabinet base installation", category: "Cabinet Installation" },
+      { src: cabinetKitchenBefore1, alt: "Kitchen cabinets during construction", caption: "White and gray cabinet layout in progress", category: "Cabinet Installation" },
+      { src: cabinetBefore3, alt: "Kitchen island frame construction", caption: "Island cabinet frame preparation", category: "Cabinet Installation" },
+      { src: cabinetFarmhouseBefore1, alt: "Kitchen with farmhouse sink", caption: "Cabinet installation with farmhouse sink placement", category: "Cabinet Installation" },
+    ],
+    after: [],
+  },
 ];
 
 const completedProjects: GalleryImage[] = [
@@ -87,10 +112,18 @@ const completedProjects: GalleryImage[] = [
   { src: rustic4, alt: "Rustic kitchen with custom wood hood", caption: "Custom wood range hood with granite surfaces", category: "Countertops & Stone Work" },
   { src: farmhouse1, alt: "Kitchen island with farmhouse sink", caption: "Gray granite with farmhouse apron sink", category: "Countertops & Stone Work" },
   { src: quartz1, alt: "Kitchen with white quartz countertops", caption: "White quartz with blue painted cabinets", category: "Countertops & Stone Work" },
+  { src: quartz2, alt: "Kitchen with white quartz island", caption: "White quartz L-shaped island with undermount sink", category: "Countertops & Stone Work" },
+  { src: granite1, alt: "Large granite island with dramatic veining", caption: "Premium granite island with waterfall veining", category: "Countertops & Stone Work" },
+  { src: granite2, alt: "Granite island countertop installation", caption: "Polished granite island with natural stone pattern", category: "Countertops & Stone Work" },
   { src: custom1, alt: "Custom kitchen with live edge wood top", caption: "Live edge wood with granite combination", category: "Custom Carpentry" },
   { src: custom2, alt: "Kitchen island with live edge bar top", caption: "Live edge walnut bar top extension", category: "Custom Carpentry" },
   { src: custom3, alt: "Full kitchen view with custom live edge", caption: "Cherry cabinets with live edge bar", category: "Custom Carpentry" },
   { src: custom4, alt: "Gray granite countertops installation", caption: "Gray granite with waterfall edge detail", category: "Countertops & Stone Work" },
+];
+
+const bathroomProjects: GalleryImage[] = [
+  { src: bathroomMarbleTub1, alt: "Jetted tub with marble surround", caption: "Marble surround with jetted soaking tub", category: "Bathroom Remodeling" },
+  { src: bathroomMarbleFull1, alt: "Full bathroom with marble tub and shower", caption: "Complete bathroom with marble tub surround and walk-in shower", category: "Bathroom Remodeling" },
 ];
 
 export const RemodelGallery = () => {
@@ -235,6 +268,46 @@ export const RemodelGallery = () => {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
                 onClick={() => openLightbox(image, completedProjects, index)}
+              >
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img 
+                    src={image.src} 
+                    alt={image.alt}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
+                    <span className="text-gold text-xs uppercase tracking-wider">{image.category}</span>
+                    <p className="text-white text-sm mt-1">{image.caption}</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Bathroom Remodeling Section */}
+        <div className="mt-16">
+          <motion.h3 
+            className="text-2xl font-serif font-semibold text-foreground mb-8 text-center"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+          >
+            Bathroom Remodeling
+          </motion.h3>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {bathroomProjects.map((image, index) => (
+              <motion.div
+                key={index}
+                className="relative overflow-hidden rounded-lg cursor-pointer group"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                onClick={() => openLightbox(image, bathroomProjects, index)}
               >
                 <div className="aspect-[4/3] overflow-hidden">
                   <img 
