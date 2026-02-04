@@ -22,8 +22,7 @@ import custom2 from "@/assets/gallery/kitchen-custom-2.jpg";
 import custom3 from "@/assets/gallery/kitchen-custom-3.jpg";
 import custom4 from "@/assets/gallery/kitchen-custom-4.jpg";
 
-// White Kitchen - Before/After
-import whiteBefore1 from "@/assets/gallery/kitchen-white-before-1.jpg";
+// White Kitchen
 import whiteAfter1 from "@/assets/gallery/kitchen-white-after-1.jpg";
 
 // Cabinet Installation - Before
@@ -79,28 +78,20 @@ const cabinetInstallationProjects: GalleryImage[] = [
   { src: cabinetFarmhouseBefore1, alt: "Kitchen with farmhouse sink", caption: "Cabinet installation with farmhouse sink placement", category: "Cabinet Installation" },
 ];
 
-// Kitchen Transformations - Simple gallery (unified, no before/after)
+// Kitchen Transformations - Unified gallery (all kitchen projects, no before/after)
 const kitchenTransformations: GalleryImage[] = [
-  { src: whiteBefore1, alt: "Kitchen island during construction", caption: "Island frame and cabinet installation", category: "Kitchen Remodeling" },
+  // Luxury Kitchen
+  { src: luxuryBefore1, alt: "Kitchen island during construction", caption: "Island base installation in progress", category: "Kitchen Remodeling" },
+  { src: luxuryBefore2, alt: "Kitchen cabinets during installation", caption: "Cabinet and layout preparation", category: "Kitchen Remodeling" },
+  { src: luxuryAfter1, alt: "Completed luxury kitchen with marble countertops", caption: "Marble waterfall countertops with custom cabinetry", category: "Kitchen Remodeling" },
+  { src: luxuryAfter2, alt: "Kitchen range area with marble backsplash", caption: "Professional range with full-height marble backsplash", category: "Kitchen Remodeling" },
+  { src: luxuryAfter3, alt: "Open concept kitchen view", caption: "Open concept layout with dual islands", category: "Kitchen Remodeling" },
+  { src: luxuryAfter4, alt: "Kitchen island with pendant lighting", caption: "Completed kitchen with statement lighting", category: "Kitchen Remodeling" },
+  // White Kitchen
   { src: whiteAfter1, alt: "Completed modern white kitchen", caption: "Polished marble countertops with dark island", category: "Kitchen Remodeling" },
+  // Dark Cabinet Kitchen
   { src: darkCabinetBefore1, alt: "Dark cabinet island during construction", caption: "Dark cabinet island frame awaiting countertop", category: "Kitchen Remodeling" },
   { src: darkCabinetAfter1, alt: "Completed dark cabinet kitchen with granite", caption: "Granite countertop with farmhouse sink and dark cabinets", category: "Kitchen Remodeling" },
-];
-
-const beforeAfterSets: BeforeAfterSet[] = [
-  {
-    title: "Luxury Kitchen Remodel",
-    before: [
-      { src: luxuryBefore1, alt: "Kitchen island during construction", caption: "Island base installation in progress", category: "Kitchen Remodeling" },
-      { src: luxuryBefore2, alt: "Kitchen cabinets during installation", caption: "Cabinet and layout preparation", category: "Kitchen Remodeling" },
-    ],
-    after: [
-      { src: luxuryAfter1, alt: "Completed luxury kitchen with marble countertops", caption: "Marble waterfall countertops with custom cabinetry", category: "Kitchen Remodeling" },
-      { src: luxuryAfter2, alt: "Kitchen range area with marble backsplash", caption: "Professional range with full-height marble backsplash", category: "Kitchen Remodeling" },
-      { src: luxuryAfter3, alt: "Open concept kitchen view", caption: "Open concept layout with dual islands", category: "Kitchen Remodeling" },
-      { src: luxuryAfter4, alt: "Kitchen island with pendant lighting", caption: "Completed kitchen with statement lighting", category: "Kitchen Remodeling" },
-    ],
-  },
 ];
 
 const completedProjects: GalleryImage[] = [
@@ -181,86 +172,8 @@ export const RemodelGallery = () => {
           </p>
         </motion.div>
 
-        {/* Before & After Section */}
-        {beforeAfterSets.map((set, setIndex) => (
-          <div key={setIndex} className="mb-16">
-            <motion.h3 
-              className="text-2xl font-serif font-semibold text-foreground mb-8 text-center"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-            >
-              {set.title}
-            </motion.h3>
-            
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {/* Before Column */}
-              <div>
-                <span className="text-sm font-medium text-foreground-muted uppercase tracking-wider mb-4 block text-center">Before</span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {set.before.map((image, index) => (
-                    <motion.div
-                      key={index}
-                      className="relative overflow-hidden rounded-lg cursor-pointer group"
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: index * 0.1 }}
-                      onClick={() => openLightbox(image, [...set.before, ...set.after], index)}
-                    >
-                      <div className="aspect-[4/3] overflow-hidden">
-                        <img 
-                          src={image.src} 
-                          alt={image.alt}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      </div>
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <div className="absolute bottom-0 left-0 right-0 p-4">
-                          <p className="text-white text-sm">{image.caption}</p>
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-              
-              {/* After Column */}
-              <div>
-                <span className="text-sm font-medium text-gold uppercase tracking-wider mb-4 block text-center">After</span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {set.after.map((image, index) => (
-                    <motion.div
-                      key={index}
-                      className="relative overflow-hidden rounded-lg cursor-pointer group"
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: (index + set.before.length) * 0.1 }}
-                      onClick={() => openLightbox(image, [...set.before, ...set.after], set.before.length + index)}
-                    >
-                      <div className="aspect-[4/3] overflow-hidden">
-                        <img 
-                          src={image.src} 
-                          alt={image.alt}
-                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      </div>
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <div className="absolute bottom-0 left-0 right-0 p-4">
-                          <p className="text-white text-sm">{image.caption}</p>
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        ))}
-
         {/* Kitchen Transformations Section - Unified gallery */}
-        <div className="mt-16">
+        <div className="mb-16">
           <motion.h3 
             className="text-2xl font-serif font-semibold text-foreground mb-8 text-center"
             initial={{ opacity: 0 }}
@@ -278,7 +191,7 @@ export const RemodelGallery = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ delay: index * 0.05 }}
                 onClick={() => openLightbox(image, kitchenTransformations, index)}
               >
                 <div className="aspect-[4/3] overflow-hidden">
