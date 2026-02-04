@@ -12,6 +12,7 @@ import {
   Wind
 } from "lucide-react";
 import { WindowsGallery } from "@/components/gallery/WindowsGallery";
+import windowsComplete1 from "@/assets/gallery/windows-complete-1.jpg";
 
 const services = [
   {
@@ -57,11 +58,11 @@ const Windows = () => {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-background relative">
+      <section className="pt-32 pb-0 bg-background relative">
         <div className="absolute inset-0 hero-rays opacity-40" />
         <div className="container mx-auto px-4 relative z-10">
           <motion.div 
-            className="max-w-3xl mx-auto text-center"
+            className="max-w-3xl mx-auto text-center mb-12"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -79,6 +80,21 @@ const Windows = () => {
             </p>
           </motion.div>
         </div>
+        
+        {/* Hero Image */}
+        <motion.div 
+          className="relative w-full h-[400px] md:h-[500px] overflow-hidden"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+        >
+          <img 
+            src={windowsComplete1}
+            alt="Modern home with floor-to-ceiling windows and stone accents"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-background-deep via-transparent to-background/30" />
+        </motion.div>
       </section>
 
       {/* Services Grid */}

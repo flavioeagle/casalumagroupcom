@@ -68,6 +68,25 @@ interface BeforeAfterSet {
   after: GalleryImage[];
 }
 
+// Cabinet Installation - Simple gallery (no before/after)
+const cabinetInstallationProjects: GalleryImage[] = [
+  { src: cabinetBefore1, alt: "Kitchen with cabinets being installed", caption: "Dark stained cabinet installation", category: "Cabinet Installation" },
+  { src: cabinetBefore2, alt: "Kitchen cabinet layout", caption: "Upper and lower cabinet placement", category: "Cabinet Installation" },
+  { src: cabinetBuiltin1, alt: "Built-in white cabinet unit", caption: "Custom built-in pantry and storage", category: "Cabinet Installation" },
+  { src: cabinetIslandBefore1, alt: "Gray kitchen island cabinets", caption: "Island cabinet base installation", category: "Cabinet Installation" },
+  { src: cabinetKitchenBefore1, alt: "Kitchen cabinets during construction", caption: "White and gray cabinet layout in progress", category: "Cabinet Installation" },
+  { src: cabinetBefore3, alt: "Kitchen island frame construction", caption: "Island cabinet frame preparation", category: "Cabinet Installation" },
+  { src: cabinetFarmhouseBefore1, alt: "Kitchen with farmhouse sink", caption: "Cabinet installation with farmhouse sink placement", category: "Cabinet Installation" },
+];
+
+// Kitchen Transformations - Simple gallery (unified, no before/after)
+const kitchenTransformations: GalleryImage[] = [
+  { src: whiteBefore1, alt: "Kitchen island during construction", caption: "Island frame and cabinet installation", category: "Kitchen Remodeling" },
+  { src: whiteAfter1, alt: "Completed modern white kitchen", caption: "Polished marble countertops with dark island", category: "Kitchen Remodeling" },
+  { src: darkCabinetBefore1, alt: "Dark cabinet island during construction", caption: "Dark cabinet island frame awaiting countertop", category: "Kitchen Remodeling" },
+  { src: darkCabinetAfter1, alt: "Completed dark cabinet kitchen with granite", caption: "Granite countertop with farmhouse sink and dark cabinets", category: "Kitchen Remodeling" },
+];
+
 const beforeAfterSets: BeforeAfterSet[] = [
   {
     title: "Luxury Kitchen Remodel",
@@ -81,37 +100,6 @@ const beforeAfterSets: BeforeAfterSet[] = [
       { src: luxuryAfter3, alt: "Open concept kitchen view", caption: "Open concept layout with dual islands", category: "Kitchen Remodeling" },
       { src: luxuryAfter4, alt: "Kitchen island with pendant lighting", caption: "Completed kitchen with statement lighting", category: "Kitchen Remodeling" },
     ],
-  },
-  {
-    title: "Modern White Kitchen",
-    before: [
-      { src: whiteBefore1, alt: "Kitchen island during construction", caption: "Island frame and cabinet installation", category: "Kitchen Remodeling" },
-    ],
-    after: [
-      { src: whiteAfter1, alt: "Completed modern white kitchen", caption: "Polished marble countertops with dark island", category: "Kitchen Remodeling" },
-    ],
-  },
-  {
-    title: "Dark Cabinet Kitchen",
-    before: [
-      { src: darkCabinetBefore1, alt: "Dark cabinet island during construction", caption: "Dark cabinet island frame awaiting countertop", category: "Kitchen Remodeling" },
-    ],
-    after: [
-      { src: darkCabinetAfter1, alt: "Completed dark cabinet kitchen with granite", caption: "Granite countertop with farmhouse sink and dark cabinets", category: "Kitchen Remodeling" },
-    ],
-  },
-  {
-    title: "Cabinet Installation Projects",
-    before: [
-      { src: cabinetBefore1, alt: "Kitchen with cabinets being installed", caption: "Dark stained cabinet installation", category: "Cabinet Installation" },
-      { src: cabinetBefore2, alt: "Kitchen cabinet layout", caption: "Upper and lower cabinet placement", category: "Cabinet Installation" },
-      { src: cabinetBuiltin1, alt: "Built-in white cabinet unit", caption: "Custom built-in pantry and storage", category: "Cabinet Installation" },
-      { src: cabinetIslandBefore1, alt: "Gray kitchen island cabinets", caption: "Island cabinet base installation", category: "Cabinet Installation" },
-      { src: cabinetKitchenBefore1, alt: "Kitchen cabinets during construction", caption: "White and gray cabinet layout in progress", category: "Cabinet Installation" },
-      { src: cabinetBefore3, alt: "Kitchen island frame construction", caption: "Island cabinet frame preparation", category: "Cabinet Installation" },
-      { src: cabinetFarmhouseBefore1, alt: "Kitchen with farmhouse sink", caption: "Cabinet installation with farmhouse sink placement", category: "Cabinet Installation" },
-    ],
-    after: [],
   },
 ];
 
@@ -271,7 +259,87 @@ export const RemodelGallery = () => {
           </div>
         ))}
 
-        {/* Completed Projects Section */}
+        {/* Kitchen Transformations Section - Unified gallery */}
+        <div className="mt-16">
+          <motion.h3 
+            className="text-2xl font-serif font-semibold text-foreground mb-8 text-center"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+          >
+            Kitchen Transformations
+          </motion.h3>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {kitchenTransformations.map((image, index) => (
+              <motion.div
+                key={index}
+                className="relative overflow-hidden rounded-lg cursor-pointer group"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                onClick={() => openLightbox(image, kitchenTransformations, index)}
+              >
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img 
+                    src={image.src} 
+                    alt={image.alt}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
+                    <span className="text-gold text-xs uppercase tracking-wider">{image.category}</span>
+                    <p className="text-white text-sm mt-1">{image.caption}</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Cabinet Installation Section - Simple gallery */}
+        <div className="mt-16">
+          <motion.h3 
+            className="text-2xl font-serif font-semibold text-foreground mb-8 text-center"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+          >
+            Cabinet Installation Projects
+          </motion.h3>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {cabinetInstallationProjects.map((image, index) => (
+              <motion.div
+                key={index}
+                className="relative overflow-hidden rounded-lg cursor-pointer group"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                onClick={() => openLightbox(image, cabinetInstallationProjects, index)}
+              >
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img 
+                    src={image.src} 
+                    alt={image.alt}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
+                    <span className="text-gold text-xs uppercase tracking-wider">{image.category}</span>
+                    <p className="text-white text-sm mt-1">{image.caption}</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Countertops & Stone Work Section */}
         <div className="mt-16">
           <motion.h3 
             className="text-2xl font-serif font-semibold text-foreground mb-8 text-center"
