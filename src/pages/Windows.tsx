@@ -11,6 +11,7 @@ import {
   Sun,
   Wind
 } from "lucide-react";
+import { WindowsGallery } from "@/components/gallery/WindowsGallery";
 
 const services = [
   {
