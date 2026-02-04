@@ -26,6 +26,14 @@ import custom4 from "@/assets/gallery/kitchen-custom-4.jpg";
 import whiteBefore1 from "@/assets/gallery/kitchen-white-before-1.jpg";
 import whiteAfter1 from "@/assets/gallery/kitchen-white-after-1.jpg";
 
+// Cabinet Installation - Before
+import cabinetBefore1 from "@/assets/gallery/kitchen-cabinet-before-1.jpg";
+import cabinetBefore2 from "@/assets/gallery/kitchen-cabinet-before-2.jpg";
+
+// Countertops
+import farmhouse1 from "@/assets/gallery/countertop-farmhouse-1.jpg";
+import quartz1 from "@/assets/gallery/countertop-quartz-1.jpg";
+
 interface GalleryImage {
   src: string;
   alt: string;
@@ -62,6 +70,14 @@ const beforeAfterSets: BeforeAfterSet[] = [
       { src: whiteAfter1, alt: "Completed modern white kitchen", caption: "Polished marble countertops with dark island", category: "Kitchen Remodeling" },
     ],
   },
+  {
+    title: "Dark Cabinet Kitchen",
+    before: [
+      { src: cabinetBefore1, alt: "Kitchen with cabinets being installed", caption: "Dark stained cabinet installation", category: "Cabinet Installation" },
+      { src: cabinetBefore2, alt: "Kitchen cabinet layout", caption: "Upper and lower cabinet placement", category: "Cabinet Installation" },
+    ],
+    after: [],
+  },
 ];
 
 const completedProjects: GalleryImage[] = [
@@ -69,6 +85,8 @@ const completedProjects: GalleryImage[] = [
   { src: rustic2, alt: "Kitchen range with stone backsplash", caption: "Custom range hood with stone backsplash", category: "Countertops & Stone Work" },
   { src: rustic3, alt: "Kitchen island with bar seating", caption: "Large island with granite and bar seating", category: "Countertops & Stone Work" },
   { src: rustic4, alt: "Rustic kitchen with custom wood hood", caption: "Custom wood range hood with granite surfaces", category: "Countertops & Stone Work" },
+  { src: farmhouse1, alt: "Kitchen island with farmhouse sink", caption: "Gray granite with farmhouse apron sink", category: "Countertops & Stone Work" },
+  { src: quartz1, alt: "Kitchen with white quartz countertops", caption: "White quartz with blue painted cabinets", category: "Countertops & Stone Work" },
   { src: custom1, alt: "Custom kitchen with live edge wood top", caption: "Live edge wood with granite combination", category: "Custom Carpentry" },
   { src: custom2, alt: "Kitchen island with live edge bar top", caption: "Live edge walnut bar top extension", category: "Custom Carpentry" },
   { src: custom3, alt: "Full kitchen view with custom live edge", caption: "Cherry cabinets with live edge bar", category: "Custom Carpentry" },
