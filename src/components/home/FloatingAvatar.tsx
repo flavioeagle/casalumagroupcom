@@ -11,9 +11,9 @@ export const FloatingAvatar = () => {
   const avatarRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
 
-  // Avatar and bubble sizing
-  const avatarSize = isMobile ? 56 : 72;
-  const bubbleSize = avatarSize * 1.15; // 115% of avatar
+  // Avatar and bubble sizing - avatar scaled up 35%, occupies ~92% of bubble
+  const avatarSize = isMobile ? 76 : 96;
+  const bubbleSize = avatarSize * 1.08; // Bubble slightly larger than avatar
 
   // Show avatar after scrolling past hero
   useEffect(() => {
@@ -129,9 +129,9 @@ export const FloatingAvatar = () => {
           }}
           transition={{ duration: 0.35, ease: "easeInOut" }}
         >
-          {/* Avatar Image - Centered, Chest-up framing */}
+          {/* Avatar Image - Centered, Head & Shoulders visible */}
           <div
-            className="relative overflow-hidden rounded-full"
+            className="relative overflow-hidden rounded-full flex items-center justify-center"
             style={{
               width: avatarSize,
               height: avatarSize,
@@ -142,9 +142,9 @@ export const FloatingAvatar = () => {
               alt="CasaLuma assistant"
               className="absolute select-none pointer-events-none"
               style={{
-                width: "160%",
+                width: "180%",
                 height: "auto",
-                top: "5%",
+                top: "-5%",
                 left: "50%",
                 transform: "translateX(-50%)",
                 objectFit: "cover",
