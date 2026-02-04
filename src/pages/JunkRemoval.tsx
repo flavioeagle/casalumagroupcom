@@ -2,8 +2,8 @@ import { Phone, Truck, Clock, Shield, CheckCircle, Star, ArrowRight, Sofa, Build
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 
-const PHONE_NUMBER = "4709120750";
-const PHONE_DISPLAY = "(470) 912-0750";
+const PHONE_NUMBER = "4708338890";
+const PHONE_DISPLAY = "(470) 833-8890";
 
 const services = [
   { icon: Truck, title: "Junk Removal", desc: "Fast removal of unwanted items" },
