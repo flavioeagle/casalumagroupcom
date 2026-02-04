@@ -11,9 +11,9 @@ export const FloatingAvatar = () => {
   const avatarRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
 
-  // Avatar and bubble sizing - avatar scaled up 35%, occupies ~92% of bubble
-  const avatarSize = isMobile ? 76 : 96;
-  const bubbleSize = avatarSize * 1.08; // Bubble slightly larger than avatar
+  // Avatar dominates bubble - face is focal point
+  const avatarSize = isMobile ? 88 : 112;
+  const bubbleSize = avatarSize * 1.05; // Bubble barely visible behind avatar
 
   // Show avatar after scrolling past hero
   useEffect(() => {
