@@ -14,9 +14,17 @@ import luxuryAfter4 from "@/assets/gallery/kitchen-luxury-after-4.jpg";
 import rustic1 from "@/assets/gallery/kitchen-rustic-1.jpg";
 import rustic2 from "@/assets/gallery/kitchen-rustic-2.jpg";
 import rustic3 from "@/assets/gallery/kitchen-rustic-3.jpg";
+import rustic4 from "@/assets/gallery/kitchen-rustic-4.jpg";
 
-// Custom Kitchen
+// Custom Kitchen with Live Edge
 import custom1 from "@/assets/gallery/kitchen-custom-1.jpg";
+import custom2 from "@/assets/gallery/kitchen-custom-2.jpg";
+import custom3 from "@/assets/gallery/kitchen-custom-3.jpg";
+import custom4 from "@/assets/gallery/kitchen-custom-4.jpg";
+
+// White Kitchen - Before/After
+import whiteBefore1 from "@/assets/gallery/kitchen-white-before-1.jpg";
+import whiteAfter1 from "@/assets/gallery/kitchen-white-after-1.jpg";
 
 interface GalleryImage {
   src: string;
@@ -45,13 +53,26 @@ const beforeAfterSets: BeforeAfterSet[] = [
       { src: luxuryAfter4, alt: "Kitchen island with pendant lighting", caption: "Completed kitchen with statement lighting", category: "Kitchen Remodeling" },
     ],
   },
+  {
+    title: "Modern White Kitchen",
+    before: [
+      { src: whiteBefore1, alt: "Kitchen island during construction", caption: "Island frame and cabinet installation", category: "Kitchen Remodeling" },
+    ],
+    after: [
+      { src: whiteAfter1, alt: "Completed modern white kitchen", caption: "Polished marble countertops with dark island", category: "Kitchen Remodeling" },
+    ],
+  },
 ];
 
 const completedProjects: GalleryImage[] = [
   { src: rustic1, alt: "Kitchen with granite countertop and sink", caption: "Granite countertops with undermount sink", category: "Countertops & Stone Work" },
   { src: rustic2, alt: "Kitchen range with stone backsplash", caption: "Custom range hood with stone backsplash", category: "Countertops & Stone Work" },
   { src: rustic3, alt: "Kitchen island with bar seating", caption: "Large island with granite and bar seating", category: "Countertops & Stone Work" },
+  { src: rustic4, alt: "Rustic kitchen with custom wood hood", caption: "Custom wood range hood with granite surfaces", category: "Countertops & Stone Work" },
   { src: custom1, alt: "Custom kitchen with live edge wood top", caption: "Live edge wood with granite combination", category: "Custom Carpentry" },
+  { src: custom2, alt: "Kitchen island with live edge bar top", caption: "Live edge walnut bar top extension", category: "Custom Carpentry" },
+  { src: custom3, alt: "Full kitchen view with custom live edge", caption: "Cherry cabinets with live edge bar", category: "Custom Carpentry" },
+  { src: custom4, alt: "Gray granite countertops installation", caption: "Gray granite with waterfall edge detail", category: "Countertops & Stone Work" },
 ];
 
 export const RemodelGallery = () => {
