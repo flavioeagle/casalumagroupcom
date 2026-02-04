@@ -47,6 +47,9 @@ import cabinetFarmhouseBefore1 from "@/assets/gallery/cabinet-farmhouse-before-1
 // Bathroom Remodeling
 import bathroomMarbleTub1 from "@/assets/gallery/bathroom-marble-tub-1.jpg";
 import bathroomMarbleFull1 from "@/assets/gallery/bathroom-marble-full-1.jpg";
+import bathroomTileBefore1 from "@/assets/gallery/bathroom-tile-before-1.jpg";
+import bathroomTileBefore2 from "@/assets/gallery/bathroom-tile-before-2.jpg";
+import bathroomMarbleAfter1 from "@/assets/gallery/bathroom-marble-after-1.jpg";
 
 interface GalleryImage {
   src: string;
@@ -124,6 +127,20 @@ const completedProjects: GalleryImage[] = [
 const bathroomProjects: GalleryImage[] = [
   { src: bathroomMarbleTub1, alt: "Jetted tub with marble surround", caption: "Marble surround with jetted soaking tub", category: "Bathroom Remodeling" },
   { src: bathroomMarbleFull1, alt: "Full bathroom with marble tub and shower", caption: "Complete bathroom with marble tub surround and walk-in shower", category: "Bathroom Remodeling" },
+  { src: bathroomMarbleAfter1, alt: "Marble walk-in shower", caption: "Custom marble shower with grab bar and bench", category: "Bathroom Remodeling" },
+];
+
+const bathroomBeforeAfter: BeforeAfterSet[] = [
+  {
+    title: "Master Bathroom Upgrade",
+    before: [
+      { src: bathroomTileBefore1, alt: "Bathroom with tile shower enclosure", caption: "Original tile shower and tub surround", category: "Bathroom Remodeling" },
+      { src: bathroomTileBefore2, alt: "Jetted tub with tile surround", caption: "Existing jetted tub with tile and glass shower", category: "Bathroom Remodeling" },
+    ],
+    after: [
+      { src: bathroomMarbleAfter1, alt: "Upgraded marble shower", caption: "New marble walk-in shower with modern fixtures", category: "Bathroom Remodeling" },
+    ],
+  },
 ];
 
 export const RemodelGallery = () => {
@@ -287,7 +304,85 @@ export const RemodelGallery = () => {
           </div>
         </div>
 
-        {/* Bathroom Remodeling Section */}
+        {/* Bathroom Before & After Section */}
+        {bathroomBeforeAfter.map((set, setIndex) => (
+          <div key={`bath-${setIndex}`} className="mt-16">
+            <motion.h3 
+              className="text-2xl font-serif font-semibold text-foreground mb-8 text-center"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+            >
+              {set.title}
+            </motion.h3>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {/* Before Column */}
+              <div>
+                <span className="text-sm font-medium text-foreground-muted uppercase tracking-wider mb-4 block text-center">Before</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {set.before.map((image, index) => (
+                    <motion.div
+                      key={index}
+                      className="relative overflow-hidden rounded-lg cursor-pointer group"
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: index * 0.1 }}
+                      onClick={() => openLightbox(image, [...set.before, ...set.after], index)}
+                    >
+                      <div className="aspect-[4/3] overflow-hidden">
+                        <img 
+                          src={image.src} 
+                          alt={image.alt}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div className="absolute bottom-0 left-0 right-0 p-4">
+                          <p className="text-white text-sm">{image.caption}</p>
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+              
+              {/* After Column */}
+              <div>
+                <span className="text-sm font-medium text-gold uppercase tracking-wider mb-4 block text-center">After</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {set.after.map((image, index) => (
+                    <motion.div
+                      key={index}
+                      className="relative overflow-hidden rounded-lg cursor-pointer group"
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: (index + set.before.length) * 0.1 }}
+                      onClick={() => openLightbox(image, [...set.before, ...set.after], set.before.length + index)}
+                    >
+                      <div className="aspect-[4/3] overflow-hidden">
+                        <img 
+                          src={image.src} 
+                          alt={image.alt}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div className="absolute bottom-0 left-0 right-0 p-4">
+                          <p className="text-white text-sm">{image.caption}</p>
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+
+        {/* Bathroom Completed Projects Section */}
         <div className="mt-16">
           <motion.h3 
             className="text-2xl font-serif font-semibold text-foreground mb-8 text-center"
