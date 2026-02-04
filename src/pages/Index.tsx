@@ -8,10 +8,12 @@ import { WhyChooseSection } from "@/components/home/WhyChooseSection";
 import { ServiceAreaSection } from "@/components/home/ServiceAreaSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { CTASection } from "@/components/home/CTASection";
+import { FloatingAvatar } from "@/components/home/FloatingAvatar";
 
 const Index = () => {
   return (
     <Layout>
+      <FloatingAvatar />
       <HeroSection />
       <LeadFormSection />
       <BadgesSection />
