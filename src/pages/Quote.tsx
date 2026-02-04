@@ -16,6 +16,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Send, Phone, Mail, MapPin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { SmsConsentDisclaimer } from "@/components/forms/SmsConsentDisclaimer";
 
 const serviceTypes = [
   "Home Services (Handyman)",
@@ -42,6 +43,7 @@ const Quote = () => {
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [legalAccepted, setLegalAccepted] = useState(false);
+  const [smsConsent, setSmsConsent] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -84,7 +86,7 @@ const Quote = () => {
           serviceType: formData.serviceType,
           preferredDate: formData.preferredDate,
           preferredTime: formData.preferredTime,
-          message: formData.message,
+          message: `${formData.message}\n\nSMS/Call Consent: ${smsConsent ? "Yes" : "No"}`,
           formSource: "Quote Request",
           legalAcceptanceTimestamp,
         },
@@ -110,6 +112,7 @@ const Quote = () => {
         preferredTime: "",
       });
       setLegalAccepted(false);
+      setSmsConsent(false);
 
       // Redirect to Our Services page after 2.5 seconds
       setTimeout(() => {
@@ -286,7 +289,7 @@ const Quote = () => {
                     />
                   </div>
                   
-                  <div className="space-y-2">
+                  <div className="space-y-2 md:col-span-2">
                     <label className="text-foreground text-sm font-medium">Phone Number *</label>
                     <Input 
                       required 
@@ -295,6 +298,11 @@ const Quote = () => {
                       value={formData.phone}
                       onChange={(e) => handleInputChange("phone", e.target.value)}
                       className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
+                    />
+                    <SmsConsentDisclaimer 
+                      checked={smsConsent}
+                      onCheckedChange={setSmsConsent}
+                      variant="dark"
                     />
                   </div>
                   
