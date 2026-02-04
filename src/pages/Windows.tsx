@@ -11,6 +11,7 @@ import {
   Sun,
   Wind
 } from "lucide-react";
+import { WindowsGallery } from "@/components/gallery/WindowsGallery";
 
 const services = [
   {
@@ -118,6 +119,10 @@ const Windows = () => {
           </div>
         </div>
       </section>
+
+
+      {/* Project Gallery */}
+      <WindowsGallery />
 
       {/* Benefits Section */}
       <section className="py-20 bg-background">
