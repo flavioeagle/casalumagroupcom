@@ -1,37 +1,34 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Button } from "@/components/ui/button";
 import contractorImage from "@/assets/casaluma-contractor.png";
-
-const MESSAGES = [
-  "I've got this.",
-  "Need help with this?",
-  "Let's take care of it.",
-];
 
 export const FloatingAvatar = () => {
   const [isHovered, setIsHovered] = useState(false);
-  const [currentMessageIndex, setCurrentMessageIndex] = useState(0);
-  const [isAtCTA, setIsAtCTA] = useState(false);
+  const [isClicked, setIsClicked] = useState(false);
+  const [isNearCTA, setIsNearCTA] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const avatarRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
+
+  // Avatar and bubble sizing
+  const avatarSize = isMobile ? 56 : 72;
+  const bubbleSize = avatarSize * 1.15; // 115% of avatar
 
   // Show avatar after scrolling past hero
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY;
-      const heroHeight = window.innerHeight * 0.6;
+      const heroHeight = window.innerHeight * 0.5;
       
       setIsVisible(scrollY > heroHeight);
 
-      // Check if we're at the CTA section
+      // Check proximity to CTA section
       const ctaSection = document.getElementById('lead-form-section');
       if (ctaSection) {
         const ctaRect = ctaSection.getBoundingClientRect();
-        const isNearCTA = ctaRect.top < window.innerHeight * 0.7 && ctaRect.bottom > 0;
-        setIsAtCTA(isNearCTA);
+        const isNear = ctaRect.top < window.innerHeight * 0.8 && ctaRect.bottom > 0;
+        setIsNearCTA(isNear);
       }
     };
 
@@ -41,23 +38,30 @@ export const FloatingAvatar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Rotate messages
+  // Close tooltip when clicking outside
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentMessageIndex((prev) => (prev + 1) % MESSAGES.length);
-    }, 4000);
+    const handleClickOutside = (e: MouseEvent) => {
+      if (avatarRef.current && !avatarRef.current.contains(e.target as Node)) {
+        setIsClicked(false);
+      }
+    };
 
-    return () => clearInterval(interval);
-  }, []);
+    if (isClicked) {
+      document.addEventListener('click', handleClickOutside);
+      return () => document.removeEventListener('click', handleClickOutside);
+    }
+  }, [isClicked]);
+
+  const handleClick = () => {
+    setIsClicked(!isClicked);
+  };
 
   const scrollToCTA = () => {
     const ctaSection = document.getElementById('lead-form-section');
     if (ctaSection) {
       ctaSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      // Add highlight effect
-      ctaSection.classList.add('cta-highlight');
-      setTimeout(() => ctaSection.classList.remove('cta-highlight'), 2000);
     }
+    setIsClicked(false);
   };
 
   if (!isVisible) return null;
@@ -65,134 +69,118 @@ export const FloatingAvatar = () => {
   return (
     <motion.div
       ref={avatarRef}
-      className={`fixed z-50 ${
-        isMobile 
-          ? 'bottom-4 right-4' 
-          : 'bottom-8 right-8'
-      }`}
-      initial={{ opacity: 0, scale: 0.8, y: 20 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.8, y: 20 }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
+      className={`fixed z-50 ${isMobile ? 'bottom-4 right-4' : 'bottom-8 right-8'}`}
+      initial={{ opacity: 0, scale: 0.9, y: 16 }}
+      animate={{ 
+        opacity: 1, 
+        scale: 1, 
+        y: isNearCTA ? -4 : 0 
+      }}
+      exit={{ opacity: 0, scale: 0.9, y: 16 }}
+      transition={{ 
+        duration: isNearCTA ? 0.6 : 0.4, 
+        ease: "easeOut" 
+      }}
     >
-      <div className="flex flex-col items-center gap-2">
-        {/* Message Bubble */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentMessageIndex}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.4, ease: "easeInOut" }}
-            className="px-3 py-2 rounded-sm max-w-[140px] text-center"
-            style={{
-              background: "hsl(var(--background-deep) / 0.95)",
-              backdropFilter: "blur(8px)",
-              border: "1px solid hsl(var(--gold) / 0.15)",
-              boxShadow: "0 4px 20px hsl(var(--background-dark) / 0.3)",
-            }}
-          >
-            <p className="text-xs text-foreground font-light tracking-wide leading-relaxed">
-              {MESSAGES[currentMessageIndex]}
-            </p>
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Avatar Container */}
-        <motion.div
-          className="relative cursor-pointer"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-          onClick={scrollToCTA}
-          style={{ perspective: "600px" }}
-          whileHover={{ scale: 1.02 }}
-          transition={{ duration: 0.3 }}
-        >
-          {/* 3D Tilt Container */}
-          <motion.div
-            animate={{
-              rotateY: isHovered ? 6 : 0,
-              rotateX: isHovered ? -3 : 0,
-            }}
-            transition={{
-              duration: 0.5,
-              ease: "easeInOut",
-            }}
-          >
-            {/* Avatar with 3D depth */}
-            <div 
-              className="relative rounded-full overflow-hidden"
+      <div className="relative flex flex-col items-center">
+        {/* Hover Message - "How can I help?" */}
+        <AnimatePresence>
+          {isHovered && !isMobile && (
+            <motion.div
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 6 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="absolute -top-10 whitespace-nowrap px-3 py-1.5 rounded-sm"
               style={{
-                width: isMobile ? "64px" : "80px",
-                height: isMobile ? "64px" : "80px",
-                boxShadow: isHovered
-                  ? `
-                    0 8px 32px hsl(var(--background-dark) / 0.5),
-                    0 4px 12px hsl(var(--background-dark) / 0.3),
-                    inset 0 1px 0 hsl(var(--foreground) / 0.05)
-                  `
-                  : `
-                    0 6px 24px hsl(var(--background-dark) / 0.4),
-                    0 2px 8px hsl(var(--background-dark) / 0.2),
-                    inset 0 1px 0 hsl(var(--foreground) / 0.05)
-                  `,
-                background: "linear-gradient(135deg, hsl(var(--background-deep)) 0%, hsl(var(--background)) 100%)",
-                border: "1px solid hsl(var(--gold) / 0.2)",
-                transition: "box-shadow 0.4s ease",
+                background: "hsl(var(--background-deep) / 0.92)",
+                backdropFilter: "blur(6px)",
+                border: "1px solid hsl(var(--gold) / 0.12)",
               }}
             >
-              {/* Character Image - cropped to face */}
-              <img
-                src={contractorImage}
-                alt="CasaLuma assistant"
-                className="absolute select-none"
-                style={{
-                  width: "200%",
-                  height: "auto",
-                  top: "-10%",
-                  left: "-50%",
-                  objectFit: "cover",
-                }}
-                draggable={false}
-              />
-              
-              {/* Subtle highlight overlay */}
-              <div 
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                  background: "linear-gradient(135deg, hsl(var(--foreground) / 0.03) 0%, transparent 50%)",
-                }}
-              />
-            </div>
-          </motion.div>
+              <p className="text-xs text-foreground font-light tracking-wide">
+                How can I help?
+              </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-          {/* Subtle ring indicator */}
-          <div 
-            className="absolute -inset-1 rounded-full pointer-events-none"
+        {/* Glass Bubble Container */}
+        <motion.div
+          className="relative cursor-pointer flex items-center justify-center"
+          style={{
+            width: bubbleSize,
+            height: bubbleSize,
+            borderRadius: "50%",
+            background: "radial-gradient(ellipse at 30% 20%, hsl(var(--background) / 0.7) 0%, hsl(var(--background-deep) / 0.85) 60%, hsl(var(--background-dark) / 0.9) 100%)",
+            border: "1px solid hsl(var(--gold) / 0.12)",
+            boxShadow: isHovered
+              ? `0 8px 28px hsl(var(--background-dark) / 0.5), 0 3px 10px hsl(var(--background-dark) / 0.25)`
+              : `0 5px 18px hsl(var(--background-dark) / 0.35), 0 2px 6px hsl(var(--background-dark) / 0.15)`,
+            transition: "box-shadow 0.3s ease",
+            perspective: "500px",
+          }}
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          onClick={handleClick}
+          animate={{
+            rotateY: isHovered ? 4 : 0,
+            rotateX: isHovered ? -2 : 0,
+          }}
+          transition={{ duration: 0.35, ease: "easeInOut" }}
+        >
+          {/* Avatar Image - Centered, Chest-up framing */}
+          <div
+            className="relative overflow-hidden rounded-full"
             style={{
-              border: "1px solid hsl(var(--gold) / 0.1)",
+              width: avatarSize,
+              height: avatarSize,
+            }}
+          >
+            <img
+              src={contractorImage}
+              alt="CasaLuma assistant"
+              className="absolute select-none pointer-events-none"
+              style={{
+                width: "160%",
+                height: "auto",
+                top: "5%",
+                left: "50%",
+                transform: "translateX(-50%)",
+                objectFit: "cover",
+              }}
+              draggable={false}
+            />
+          </div>
+
+          {/* Subtle inner highlight */}
+          <div 
+            className="absolute inset-0 rounded-full pointer-events-none"
+            style={{
+              background: "linear-gradient(135deg, hsl(var(--foreground) / 0.02) 0%, transparent 40%)",
             }}
           />
         </motion.div>
 
-        {/* Get Started Button - Shows when at CTA section */}
+        {/* Click Tooltip - "Get Started" */}
         <AnimatePresence>
-          {isAtCTA && (
-            <motion.div
-              initial={{ opacity: 0, y: 10, scale: 0.9 }}
+          {isClicked && (
+            <motion.button
+              initial={{ opacity: 0, y: -4, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.9 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
+              exit={{ opacity: 0, y: -4, scale: 0.95 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              onClick={scrollToCTA}
+              className="absolute -bottom-9 whitespace-nowrap px-4 py-1.5 rounded-sm text-xs font-medium tracking-widest uppercase cursor-pointer"
+              style={{
+                background: "hsl(var(--background-deep) / 0.95)",
+                backdropFilter: "blur(6px)",
+                border: "1px solid hsl(var(--gold) / 0.25)",
+                color: "hsl(var(--gold))",
+              }}
             >
-              <Button
-                onClick={scrollToCTA}
-                variant="outline"
-                size="sm"
-                className="rounded-sm text-xs tracking-widest uppercase border-gold/30 text-gold hover:bg-gold/10 hover:border-gold/50 px-4 py-1.5"
-              >
-                Get Started
-              </Button>
-            </motion.div>
+              Get Started
+            </motion.button>
           )}
         </AnimatePresence>
       </div>
