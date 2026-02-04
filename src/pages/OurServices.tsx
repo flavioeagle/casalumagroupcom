@@ -23,6 +23,7 @@ import {
   CheckCircle2
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { SmsConsentDisclaimer } from "@/components/forms/SmsConsentDisclaimer";
 
 // Import images
 import handymanImage from "@/assets/services/handyman-service.jpg";
@@ -57,6 +58,7 @@ const OurServices = () => {
   const [isSuccess, setIsSuccess] = useState(false);
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [legalAccepted, setLegalAccepted] = useState(false);
+  const [smsConsent, setSmsConsent] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -124,7 +126,7 @@ const OurServices = () => {
           address: `ZIP: ${formData.zipCode}`,
           serviceType: selectedServices.join(", "),
           preferredDate: formData.preferredDate,
-          message: formData.notes || "No additional notes provided.",
+          message: `${formData.notes || "No additional notes provided."}\n\nSMS/Call Consent: ${smsConsent ? "Yes" : "No"}`,
           formSource: "Our Services Page Quote",
           legalAcceptanceTimestamp,
         },
@@ -153,6 +155,7 @@ const OurServices = () => {
       });
       setSelectedServices([]);
       setLegalAccepted(false);
+      setSmsConsent(false);
     } catch (error: any) {
       console.error("Form submission error:", error);
       toast({
@@ -631,7 +634,7 @@ const OurServices = () => {
                     />
                   </div>
                   
-                  <div className="space-y-2">
+                  <div className="space-y-2 md:col-span-2">
                     <label className="text-foreground text-sm font-medium">Phone Number *</label>
                     <Input 
                       required 
@@ -640,6 +643,11 @@ const OurServices = () => {
                       value={formData.phone}
                       onChange={(e) => handleInputChange("phone", e.target.value)}
                       className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
+                    />
+                    <SmsConsentDisclaimer 
+                      checked={smsConsent}
+                      onCheckedChange={setSmsConsent}
+                      variant="dark"
                     />
                   </div>
                   

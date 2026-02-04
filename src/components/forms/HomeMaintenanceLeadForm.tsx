@@ -14,6 +14,7 @@ import {
 import { Phone, CheckCircle2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { SmsConsentDisclaimer } from "./SmsConsentDisclaimer";
 
 interface HomeMaintenanceLeadFormProps {
   variant?: "light" | "dark";
@@ -30,6 +31,7 @@ export const HomeMaintenanceLeadForm = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [legalAccepted, setLegalAccepted] = useState(false);
+  const [smsConsent, setSmsConsent] = useState(false);
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
@@ -76,7 +78,7 @@ export const HomeMaintenanceLeadForm = ({
             ? `Home Maintenance - ${formData.planInterest}` 
             : "Home Maintenance Inquiry",
           preferredTime: formData.preferredContactTime,
-          message: `Property Type: ${formData.propertyType || "Not specified"}\nPlan Interest: ${formData.planInterest || "Not specified"}\nPreferred Contact Time: ${formData.preferredContactTime || "Not specified"}\n\nNotes: ${formData.notes || "None"}\n\nLegal Acceptance: Accepted on ${legalAcceptanceTimestamp}`,
+          message: `Property Type: ${formData.propertyType || "Not specified"}\nPlan Interest: ${formData.planInterest || "Not specified"}\nPreferred Contact Time: ${formData.preferredContactTime || "Not specified"}\n\nNotes: ${formData.notes || "None"}\n\nSMS/Call Consent: ${smsConsent ? "Yes" : "No"}\nLegal Acceptance: Accepted on ${legalAcceptanceTimestamp}`,
           formSource: "Home Maintenance Lead Form",
           legalAcceptanceTimestamp,
         },
@@ -95,6 +97,7 @@ export const HomeMaintenanceLeadForm = ({
         notes: "",
       });
       setLegalAccepted(false);
+      setSmsConsent(false);
     } catch (error) {
       console.error("Form submission error:", error);
       toast({
@@ -171,7 +174,7 @@ export const HomeMaintenanceLeadForm = ({
           </div>
 
           {/* Phone Number */}
-          <div className="space-y-2">
+          <div className="space-y-2 md:col-span-2">
             <Label htmlFor="phone" className={textClass}>
               Phone Number <span className="text-red-500">*</span>
             </Label>
@@ -183,6 +186,11 @@ export const HomeMaintenanceLeadForm = ({
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
               className={inputBgClass}
               required
+            />
+            <SmsConsentDisclaimer 
+              checked={smsConsent}
+              onCheckedChange={setSmsConsent}
+              variant={variant}
             />
           </div>
 
