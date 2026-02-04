@@ -69,7 +69,7 @@ export const FloatingAvatar = () => {
   return (
     <motion.div
       ref={avatarRef}
-      className={`fixed z-50 ${isMobile ? 'bottom-4 right-4' : 'bottom-8 right-8'}`}
+      className={`fixed z-50 right-4 top-1/2 -translate-y-1/2 ${isMobile ? 'right-3' : 'right-8'}`}
       initial={{ opacity: 0, scale: 0.9, y: 16 }}
       animate={{ 
         opacity: 1, 
