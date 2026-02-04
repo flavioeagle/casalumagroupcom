@@ -30,6 +30,10 @@ import whiteAfter1 from "@/assets/gallery/kitchen-white-after-1.jpg";
 import cabinetBefore1 from "@/assets/gallery/kitchen-cabinet-before-1.jpg";
 import cabinetBefore2 from "@/assets/gallery/kitchen-cabinet-before-2.jpg";
 
+// Dark Cabinet Kitchen - Before/After
+import darkCabinetBefore1 from "@/assets/gallery/dark-cabinet-before-1.jpg";
+import darkCabinetAfter1 from "@/assets/gallery/dark-cabinet-after-1.jpg";
+
 // Countertops
 import farmhouse1 from "@/assets/gallery/countertop-farmhouse-1.jpg";
 import quartz1 from "@/assets/gallery/countertop-quartz-1.jpg";
@@ -90,14 +94,17 @@ const beforeAfterSets: BeforeAfterSet[] = [
   {
     title: "Dark Cabinet Kitchen",
     before: [
-      { src: cabinetBefore1, alt: "Kitchen with cabinets being installed", caption: "Dark stained cabinet installation", category: "Cabinet Installation" },
-      { src: cabinetBefore2, alt: "Kitchen cabinet layout", caption: "Upper and lower cabinet placement", category: "Cabinet Installation" },
+      { src: darkCabinetBefore1, alt: "Dark cabinet island during construction", caption: "Dark cabinet island frame awaiting countertop", category: "Kitchen Remodeling" },
     ],
-    after: [],
+    after: [
+      { src: darkCabinetAfter1, alt: "Completed dark cabinet kitchen with granite", caption: "Granite countertop with farmhouse sink and dark cabinets", category: "Kitchen Remodeling" },
+    ],
   },
   {
-    title: "Custom Cabinet Installation",
+    title: "Cabinet Installation Projects",
     before: [
+      { src: cabinetBefore1, alt: "Kitchen with cabinets being installed", caption: "Dark stained cabinet installation", category: "Cabinet Installation" },
+      { src: cabinetBefore2, alt: "Kitchen cabinet layout", caption: "Upper and lower cabinet placement", category: "Cabinet Installation" },
       { src: cabinetBuiltin1, alt: "Built-in white cabinet unit", caption: "Custom built-in pantry and storage", category: "Cabinet Installation" },
       { src: cabinetIslandBefore1, alt: "Gray kitchen island cabinets", caption: "Island cabinet base installation", category: "Cabinet Installation" },
       { src: cabinetKitchenBefore1, alt: "Kitchen cabinets during construction", caption: "White and gray cabinet layout in progress", category: "Cabinet Installation" },
