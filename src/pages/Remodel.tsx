@@ -12,6 +12,7 @@ import {
   Grid3X3
 } from "lucide-react";
 import luxuryKitchenImage from "@/assets/services/luxury-kitchen-remodel.jpg";
+import { RemodelGallery } from "@/components/gallery/RemodelGallery";
 
 const services = [
   {
@@ -132,6 +133,10 @@ const Remodel = () => {
           </div>
         </div>
       </section>
+
+
+      {/* Project Gallery */}
+      <RemodelGallery />
 
       {/* Process Section */}
       <section className="py-20 bg-background">
