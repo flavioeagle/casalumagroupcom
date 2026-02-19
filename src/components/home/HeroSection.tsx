@@ -1,33 +1,35 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Phone, Play } from "lucide-react";
 import contractorImage from "@/assets/casaluma-contractor.png";
+import heroKitchen from "@/assets/hero-kitchen-luxury.jpg";
+import { useRef } from "react";
 
 export const HeroSection = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Dark gradient background */}
-      <div 
-        className="absolute inset-0"
-        style={{
-          background: "linear-gradient(135deg, hsl(215, 45%, 8%) 0%, hsl(220, 40%, 11%) 40%, hsl(210, 35%, 14%) 100%)",
-        }}
-      />
+    <section ref={sectionRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Parallax background image */}
+      <motion.div
+        className="absolute inset-0 w-full h-[130%] -top-[15%]"
+        style={{ y: bgY }}
+      >
+        <img
+          src={heroKitchen}
+          alt="Luxury kitchen remodel with marble countertops and gold pendant lighting"
+          className="w-full h-full object-cover"
+        />
+      </motion.div>
 
-      {/* Subtle geometric ray accents */}
-      <div className="absolute inset-0 hero-rays opacity-20" />
-
-      {/* Gold glow accent top-left */}
-      <div 
-        className="absolute -top-20 -left-20 w-[500px] h-[500px] rounded-full opacity-10 blur-3xl pointer-events-none"
-        style={{ background: "hsl(var(--gold))" }}
-      />
-      {/* Gold glow bottom-right */}
-      <div 
-        className="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full opacity-8 blur-3xl pointer-events-none"
-        style={{ background: "hsl(var(--gold) / 0.08)" }}
-      />
+      {/* Dark overlay 40% */}
+      <div className="absolute inset-0 bg-black/40" />
 
       {/* Content + Avatar grid */}
       <div className="relative z-10 container mx-auto px-4">
