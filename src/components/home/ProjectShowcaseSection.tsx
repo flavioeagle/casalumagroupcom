@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 // Kitchen projects
 import kitchenLuxuryBefore from "@/assets/gallery/kitchen-luxury-before-1.jpg";
 import kitchenLuxuryAfter from "@/assets/gallery/kitchen-luxury-after-1.jpg";
-import kitchenWhiteBefore from "@/assets/gallery/kitchen-white-before-1.jpg";
 import kitchenWhiteAfter from "@/assets/gallery/kitchen-white-after-1.jpg";
 import darkCabinetBefore from "@/assets/gallery/dark-cabinet-before-1.jpg";
 import darkCabinetAfter from "@/assets/gallery/dark-cabinet-after-1.jpg";
@@ -29,7 +28,7 @@ const kitchenProjects = [
     title: "Modern White Kitchen",
     location: "Sandy Springs, GA",
     description: "Crisp white shaker cabinets, quartz countertops, and a herringbone backsplash elevate this family kitchen to magazine quality.",
-    before: kitchenWhiteBefore,
+    before: null,
     after: kitchenWhiteAfter,
   },
   {
@@ -58,13 +57,22 @@ const bathroomProjects = [
   },
 ];
 
+type Project = {
+  title: string;
+  location?: string;
+  description: string;
+  before: string | null;
+  after: string;
+};
+
 const ProjectCard = ({
   project,
   index,
 }: {
-  project: (typeof kitchenProjects)[0];
+  project: Project;
   index: number;
 }) => {
+  const hasBefore = !!project.before;
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -77,51 +85,56 @@ const ProjectCard = ({
         border: "1px solid hsl(var(--gold) / 0.12)",
       }}
     >
-      {/* Before / After Images */}
-      <div className="grid grid-cols-2 relative overflow-hidden" style={{ height: "220px" }}>
-        {/* Before */}
-        <div className="relative overflow-hidden">
-          <img
-            src={project.before}
-            alt={`${project.title} - Before`}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-          <div className="absolute inset-0" style={{ background: "hsl(var(--background-dark) / 0.35)" }} />
-          <span
-            className="absolute bottom-2 left-2 text-[9px] font-bold tracking-[0.25em] uppercase px-2 py-0.5"
-            style={{
-              background: "hsl(var(--background-dark) / 0.85)",
-              color: "hsl(var(--foreground) / 0.7)",
-              backdropFilter: "blur(4px)",
-            }}
-          >
-            Before
-          </span>
-        </div>
+      {/* Images */}
+      <div className={`relative overflow-hidden ${hasBefore ? 'grid grid-cols-2' : ''}`} style={{ height: "220px" }}>
+        {hasBefore && (
+          <>
+            {/* Before */}
+            <div className="relative overflow-hidden">
+              <img
+                src={project.before!}
+                alt={`${project.title} - Before`}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0" style={{ background: "hsl(var(--background-dark) / 0.35)" }} />
+              <span
+                className="absolute bottom-2 left-2 text-[9px] font-bold tracking-[0.25em] uppercase px-2 py-0.5"
+                style={{
+                  background: "hsl(var(--background-dark) / 0.85)",
+                  color: "hsl(var(--foreground) / 0.7)",
+                  backdropFilter: "blur(4px)",
+                }}
+              >
+                Before
+              </span>
+            </div>
+            {/* Center divider */}
+            <div
+              className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px z-10 pointer-events-none"
+              style={{ background: "hsl(var(--gold) / 0.5)" }}
+            />
+          </>
+        )}
 
-        {/* After */}
-        <div className="relative overflow-hidden">
+        {/* After / Single image */}
+        <div className="relative overflow-hidden w-full h-full">
           <img
             src={project.after}
-            alt={`${project.title} - After`}
+            alt={`${project.title}${hasBefore ? ' - After' : ''}`}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
-          <span
-            className="absolute bottom-2 right-2 text-[9px] font-bold tracking-[0.25em] uppercase px-2 py-0.5"
-            style={{
-              background: "hsl(var(--gold) / 0.9)",
-              color: "hsl(var(--background-dark))",
-            }}
-          >
-            After
-          </span>
+          {hasBefore && (
+            <span
+              className="absolute bottom-2 right-2 text-[9px] font-bold tracking-[0.25em] uppercase px-2 py-0.5"
+              style={{
+                background: "hsl(var(--gold) / 0.9)",
+                color: "hsl(var(--background-dark))",
+              }}
+            >
+              After
+            </span>
+          )}
         </div>
-
-        {/* Center divider line */}
-        <div
-          className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px z-10 pointer-events-none"
-          style={{ background: "hsl(var(--gold) / 0.5)" }}
-        />
       </div>
 
       {/* Info */}
