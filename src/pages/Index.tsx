@@ -6,6 +6,7 @@ import { AdditionalServicesSection } from "@/components/home/AdditionalServicesS
 import { ServiceAreaSection } from "@/components/home/ServiceAreaSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { CTASection } from "@/components/home/CTASection";
+import { ContactSection } from "@/components/home/ContactSection";
 import { FloatingAvatar } from "@/components/home/FloatingAvatar";
 
 const Index = () => {
@@ -33,6 +34,9 @@ const Index = () => {
 
       {/* SECTION 5 — Final CTA */}
       <CTASection />
+
+      {/* SECTION 6 — Contact Form */}
+      <ContactSection />
 
       {/* SEO Text Block */}
       <section className="py-10" style={{ background: "hsl(var(--background-deep))", borderTop: "1px solid hsl(var(--gold) / 0.08)" }}>
