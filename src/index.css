@@ -153,6 +153,17 @@
   }
 }
 
+@keyframes contact-glow-pulse {
+  0%   { box-shadow: 0 0 0 0 hsl(var(--gold) / 0); }
+  30%  { box-shadow: 0 0 0 6px hsl(var(--gold) / 0.22), 0 0 40px hsl(var(--gold) / 0.12); }
+  70%  { box-shadow: 0 0 0 4px hsl(var(--gold) / 0.14), 0 0 20px hsl(var(--gold) / 0.08); }
+  100% { box-shadow: 0 0 0 0 hsl(var(--gold) / 0); }
+}
+
+.contact-glow {
+  animation: contact-glow-pulse 2s ease-out forwards;
+}
+
 @layer utilities {
   .animation-delay-200 {
     animation-delay: 200ms;
