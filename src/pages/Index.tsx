@@ -1,10 +1,8 @@
 import { Layout } from "@/components/layout/Layout";
 import { HeroSection } from "@/components/home/HeroSection";
-import { BadgesSection } from "@/components/home/BadgesSection";
-import { AboutSection } from "@/components/home/AboutSection";
-import { LeadFormSection } from "@/components/home/LeadFormSection";
-import { DivisionsSection } from "@/components/home/DivisionsSection";
+import { ProjectShowcaseSection } from "@/components/home/ProjectShowcaseSection";
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
+import { AdditionalServicesSection } from "@/components/home/AdditionalServicesSection";
 import { ServiceAreaSection } from "@/components/home/ServiceAreaSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { CTASection } from "@/components/home/CTASection";
@@ -14,21 +12,33 @@ const Index = () => {
   return (
     <Layout>
       <FloatingAvatar />
+
+      {/* SECTION 1 — Hero */}
       <HeroSection />
-      <LeadFormSection />
-      <BadgesSection />
-      <AboutSection />
-      <DivisionsSection />
+
+      {/* SECTION 2 — Project Showcase */}
+      <ProjectShowcaseSection />
+
+      {/* SECTION 3 — Why Choose CasaLuma */}
       <WhyChooseSection />
+
+      {/* SECTION 4 — Additional Services */}
+      <AdditionalServicesSection />
+
+      {/* Service Area */}
       <ServiceAreaSection />
+
+      {/* Testimonials */}
       <TestimonialsSection />
+
+      {/* SECTION 5 — Final CTA */}
       <CTASection />
-      
+
       {/* SEO Text Block */}
-      <section className="py-12 bg-background-deep border-t border-gold/10">
+      <section className="py-10" style={{ background: "hsl(var(--background-deep))", borderTop: "1px solid hsl(var(--gold) / 0.08)" }}>
         <div className="container mx-auto px-4">
-          <p className="text-foreground-muted/60 text-sm text-center max-w-3xl mx-auto leading-relaxed">
-            We serve residents across Georgia, North Carolina, South Carolina, and Tennessee with premium home services including cleaning, remodeling, windows &amp; doors, and home repair.
+          <p className="text-xs text-center max-w-3xl mx-auto leading-relaxed" style={{ color: "hsl(var(--foreground) / 0.3)" }}>
+            CasaLuma Group provides luxury kitchen and bathroom remodeling services across Atlanta, GA and surrounding areas including Sandy Springs, Buckhead, Alpharetta, Marietta, Roswell, and Duluth. Additional services include flooring installation, painting, junk removal, and home maintenance across Georgia, North Carolina, South Carolina, and Tennessee.
           </p>
         </div>
       </section>

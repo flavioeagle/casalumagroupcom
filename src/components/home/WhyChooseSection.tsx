@@ -1,91 +1,120 @@
 import { motion } from "framer-motion";
-import { Shield, Clock, Award, Users, MapPin, ThumbsUp } from "lucide-react";
+import { Users, Phone, Tag, Shield, LayoutList, Star } from "lucide-react";
 
 const benefits = [
-  { icon: Shield, text: "Fully Licensed & Insured" },
-  { icon: Users, text: "One Call for All Services" },
-  { icon: Award, text: "Uncompromising Quality" },
-  { icon: ThumbsUp, text: "Trusted by 500+ Families" },
-  { icon: MapPin, text: "Local Atlanta Expertise" },
-  { icon: Clock, text: "Prompt, Reliable Service" },
+  {
+    icon: Users,
+    title: "Managed Crews — Not Random Labor",
+    description: "Every project is staffed with vetted, professional tradespeople coordinated by our project managers.",
+  },
+  {
+    icon: Phone,
+    title: "One Point of Contact",
+    description: "No juggling multiple contractors. You communicate with one dedicated manager from demo to delivery.",
+  },
+  {
+    icon: Tag,
+    title: "Clear Estimates & Transparent Pricing",
+    description: "Fixed-price quotes with no hidden fees. You know exactly what you're paying before we start.",
+  },
+  {
+    icon: Shield,
+    title: "Licensed & Insured Partners",
+    description: "All work is covered. Our crews are fully licensed, bonded, and insured on every job.",
+  },
+  {
+    icon: LayoutList,
+    title: "Full Project Coordination",
+    description: "We handle scheduling, materials procurement, inspections, and final walkthrough — all of it.",
+  },
+  {
+    icon: Star,
+    title: "4.9-Star Rated by Homeowners",
+    description: "Over 500 completed projects with consistently 5-star outcomes and repeat clientele.",
+  },
 ];
 
 export const WhyChooseSection = () => {
   return (
-    <section className="relative bg-background-dark py-24 overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-30">
-        <div className="absolute inset-0 geometric-pattern" />
-      </div>
+    <section
+      className="relative py-24 overflow-hidden"
+      style={{ background: "hsl(var(--background-dark))" }}
+    >
+      {/* Background pattern */}
+      <div className="absolute inset-0 geometric-pattern opacity-25 pointer-events-none" />
+
+      {/* Gold glow top center */}
+      <div
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] rounded-full opacity-10 blur-3xl pointer-events-none"
+        style={{ background: "hsl(var(--gold))" }}
+      />
 
       <div className="relative z-10 container mx-auto px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Left Content */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="text-center mb-16"
+        >
+          <span
+            className="text-xs font-semibold tracking-[0.3em] uppercase block mb-4"
+            style={{ color: "hsl(var(--gold))" }}
           >
-            <span className="text-gold text-sm font-medium tracking-widest uppercase mb-4 block">
-              Why Homeowners Choose Us
+            Why Choose Us
+          </span>
+          <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-5 leading-tight">
+            Why Homeowners Choose{" "}
+            <span className="italic font-normal" style={{ color: "hsl(var(--gold))" }}>
+              CasaLuma
             </span>
-            <h2 className="text-3xl md:text-5xl font-serif text-foreground mb-6 leading-tight">
-              Excellence Isn't Optional— <span className="text-gold italic">It's Our Standard</span>
-            </h2>
-            <p className="text-foreground-muted text-lg mb-8 leading-relaxed">
-              At CasaLuma Group, we believe every home deserves the finest care. Our multi-division 
-              approach means you get comprehensive, white-glove service from a team that treats your 
-              home as if it were our own.
-            </p>
-
-            {/* Benefits Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {benefits.map((benefit, index) => (
-                <motion.div
-                  key={benefit.text}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="flex items-center gap-3 p-3 rounded-lg bg-background/50 border border-gold/10"
-                >
-                  <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0">
-                    <benefit.icon className="w-5 h-5 text-gold" />
-                  </div>
-                  <span className="text-foreground text-sm font-medium">{benefit.text}</span>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Right Stats */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="grid grid-cols-2 gap-6"
+          </h2>
+          <p
+            className="text-lg max-w-2xl mx-auto"
+            style={{ color: "hsl(var(--foreground) / 0.55)" }}
           >
-            {[
-              { value: "9+", label: "Years of Excellence" },
-              { value: "500+", label: "Happy Homeowners" },
-              { value: "4.9", label: "Average Rating" },
-              { value: "100%", label: "Satisfaction Rate" },
-            ].map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
-                className="bg-background-deep border border-gold/20 rounded-xl p-6 text-center hover:border-gold/40 transition-colors"
+            We're not just contractors — we're your remodeling partner, from first call to final reveal.
+          </p>
+        </motion.div>
+
+        {/* Benefits grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {benefits.map((benefit, index) => (
+            <motion.div
+              key={benefit.title}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: index * 0.08 }}
+              className="flex gap-4 p-6"
+              style={{
+                background: "hsl(var(--background) / 0.5)",
+                border: "1px solid hsl(var(--gold) / 0.12)",
+              }}
+            >
+              {/* Icon */}
+              <div
+                className="w-11 h-11 rounded-full flex-shrink-0 flex items-center justify-center mt-0.5"
+                style={{
+                  background: "hsl(var(--gold) / 0.1)",
+                  border: "1px solid hsl(var(--gold) / 0.25)",
+                }}
               >
-                <span className="text-4xl md:text-5xl font-serif text-gold block mb-2">{stat.value}</span>
-                <span className="text-foreground-muted text-sm uppercase tracking-wider">{stat.label}</span>
-              </motion.div>
-            ))}
-          </motion.div>
+                <benefit.icon className="w-5 h-5" style={{ color: "hsl(var(--gold))" }} />
+              </div>
+
+              {/* Text */}
+              <div>
+                <h3 className="text-foreground font-medium text-sm leading-snug mb-2">
+                  {benefit.title}
+                </h3>
+                <p className="text-sm leading-relaxed" style={{ color: "hsl(var(--foreground) / 0.5)" }}>
+                  {benefit.description}
+                </p>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
