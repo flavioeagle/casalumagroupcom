@@ -132,10 +132,10 @@ export const HomeMaintenanceLeadForm = ({
         <div className="text-center py-8">
           <CheckCircle2 className="w-16 h-16 text-green-500 mx-auto mb-4" />
           <h3 className={`text-2xl font-serif font-bold ${textClass} mb-4`}>
-            Thank You
+            Thank you!
           </h3>
           <p className={`${mutedTextClass} text-lg`}>
-            A CasaLuma specialist will contact you shortly.
+            Your request has been received. Our team will contact you shortly.
           </p>
         </div>
       </div>

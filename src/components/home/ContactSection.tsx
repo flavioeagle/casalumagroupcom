@@ -5,10 +5,13 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Send, CheckCircle } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
 
 export const ContactSection = () => {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const { toast } = useToast();
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -19,7 +22,6 @@ export const ContactSection = () => {
 
   const firstInputRef = useRef<HTMLInputElement>(null);
 
-  // Expose firstInputRef for external focus
   (ContactSection as any)._focusFirst = () => {
     setTimeout(() => firstInputRef.current?.focus(), 400);
   };
@@ -33,10 +35,33 @@ export const ContactSection = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate submission
-    await new Promise((r) => setTimeout(r, 1200));
-    setLoading(false);
-    setSubmitted(true);
+
+    try {
+      const { error } = await supabase.functions.invoke("send-contact-form", {
+        body: {
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          serviceType: form.projectType || "Not specified",
+          message: form.message || "No additional message provided.",
+          formSource: "Homepage Contact Form",
+        },
+      });
+
+      if (error) throw error;
+
+      setSubmitted(true);
+      setForm({ name: "", phone: "", email: "", projectType: "", message: "" });
+    } catch (error) {
+      console.error("Form submission error:", error);
+      toast({
+        title: "Submission failed",
+        description: "Please try again or call us directly at (470) 833-8890.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -104,10 +129,10 @@ export const ContactSection = () => {
                 style={{ color: "hsl(var(--gold))" }}
               />
               <h3 className="text-xl font-serif text-foreground mb-2">
-                Message Received!
+                Thank you!
               </h3>
               <p style={{ color: "hsl(var(--foreground) / 0.55)" }}>
-                We'll reach out to you within 24 hours.
+                Your request has been received. Our team will contact you shortly.
               </p>
             </motion.div>
           ) : (
@@ -210,9 +235,9 @@ export const ContactSection = () => {
                   <option value="" disabled>
                     Select a project type…
                   </option>
-                  <option value="kitchen">Kitchen Remodeling</option>
-                  <option value="bathroom">Bathroom Remodeling</option>
-                  <option value="other">Other</option>
+                  <option value="Kitchen Remodeling">Kitchen Remodeling</option>
+                  <option value="Bathroom Remodeling">Bathroom Remodeling</option>
+                  <option value="Other">Other</option>
                 </select>
               </div>
 

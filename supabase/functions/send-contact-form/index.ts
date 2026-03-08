@@ -5,7 +5,7 @@ const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
+    "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
 interface ContactFormRequest {
@@ -14,14 +14,15 @@ interface ContactFormRequest {
   phone: string;
   address?: string;
   serviceType?: string;
+  cleaningServiceType?: string;
   preferredDate?: string;
   preferredTime?: string;
   message?: string;
   formSource: string;
+  legalAcceptanceTimestamp?: string;
 }
 
 const handler = async (req: Request): Promise<Response> => {
-  // Handle CORS preflight requests
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
@@ -35,7 +36,6 @@ const handler = async (req: Request): Promise<Response> => {
       formSource: formData.formSource,
     });
 
-    // Validate required fields (message is now optional for service quote forms)
     if (!formData.name || !formData.email || !formData.phone) {
       console.error("Missing required fields");
       return new Response(
@@ -47,10 +47,13 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
     
-    // Default message if none provided
     const messageContent = formData.message || "No additional message provided.";
 
-    // Build email HTML content
+    // Combine service types for display
+    const serviceDisplay = [formData.cleaningServiceType, formData.serviceType]
+      .filter(Boolean)
+      .join(" | ") || "Not specified";
+
     const emailHtml = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <div style="background: #0B1C2C; padding: 20px; text-align: center;">
@@ -86,12 +89,10 @@ const handler = async (req: Request): Promise<Response> => {
               <td style="padding: 10px 0; color: #333;">${formData.address}</td>
             </tr>
             ` : ''}
-            ${formData.serviceType ? `
             <tr>
-              <td style="padding: 10px 0; color: #666;"><strong>Service Type:</strong></td>
-              <td style="padding: 10px 0; color: #333;">${formData.serviceType}</td>
+              <td style="padding: 10px 0; color: #666;"><strong>Service Requested:</strong></td>
+              <td style="padding: 10px 0; color: #333;">${serviceDisplay}</td>
             </tr>
-            ` : ''}
             ${formData.preferredDate ? `
             <tr>
               <td style="padding: 10px 0; color: #666;"><strong>Preferred Date:</strong></td>
@@ -104,6 +105,10 @@ const handler = async (req: Request): Promise<Response> => {
               <td style="padding: 10px 0; color: #333;">${formData.preferredTime}</td>
             </tr>
             ` : ''}
+            <tr>
+              <td style="padding: 10px 0; color: #666;"><strong>Page Source:</strong></td>
+              <td style="padding: 10px 0; color: #333;">${formData.formSource}</td>
+            </tr>
           </table>
           
           <h2 style="color: #0B1C2C; border-bottom: 2px solid #D4AF37; padding-bottom: 10px; margin-top: 30px;">
@@ -114,13 +119,12 @@ const handler = async (req: Request): Promise<Response> => {
         
         <div style="background: #0B1C2C; padding: 15px; text-align: center;">
           <p style="color: #A2A9B0; margin: 0; font-size: 12px;">
-            This email was sent from the CasaLuma Group website
+            This email was sent from the CasaLuma Group website — ${formData.formSource}
           </p>
         </div>
       </div>
     `;
 
-    // Send email using Resend API
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
