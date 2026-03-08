@@ -563,10 +563,10 @@ const OurServices = () => {
                   <CheckCircle2 className="w-10 h-10 text-gold" />
                 </div>
                 <h3 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-4">
-                  Thank You!
+                  Thank you!
                 </h3>
                 <p className="text-foreground-muted text-lg mb-6 max-w-md mx-auto">
-                  Your request has been received. A <span className="text-gold font-medium">CasaLuma specialist</span> will contact you shortly.
+                  Your request has been received. Our team will contact you shortly.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Button 

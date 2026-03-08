@@ -95,8 +95,8 @@ const Quote = () => {
       if (error) throw error;
 
       toast({
-        title: "Request Received!",
-        description: "Thank you for reaching out. Our team will contact you within 24 hours.",
+        title: "Thank you!",
+        description: "Your request has been received. Our team will contact you shortly.",
       });
       
       // Reset form
