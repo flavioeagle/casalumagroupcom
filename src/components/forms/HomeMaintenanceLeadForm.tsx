@@ -15,6 +15,7 @@ import { Phone, CheckCircle2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { SmsConsentDisclaimer } from "./SmsConsentDisclaimer";
+import { saveLead } from "@/lib/saveLead";
 
 interface HomeMaintenanceLeadFormProps {
   variant?: "light" | "dark";
