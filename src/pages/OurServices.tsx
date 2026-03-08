@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { SmsConsentDisclaimer } from "@/components/forms/SmsConsentDisclaimer";
+import { saveLead } from "@/lib/saveLead";
 
 // Import images
 import handymanImage from "@/assets/services/handyman-service.jpg";
@@ -117,6 +118,17 @@ const OurServices = () => {
     const legalAcceptanceTimestamp = new Date().toISOString();
     setIsSubmitting(true);
     
+    await saveLead({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      address: `ZIP: ${formData.zipCode}`,
+      service_type: selectedServices.join(", "),
+      preferred_date: formData.preferredDate,
+      message: formData.notes,
+      form_source: "Our Services Page Quote",
+    });
+
     try {
       const { data, error } = await supabase.functions.invoke('send-contact-form', {
         body: {

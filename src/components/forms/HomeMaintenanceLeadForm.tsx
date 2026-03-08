@@ -15,6 +15,7 @@ import { Phone, CheckCircle2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { SmsConsentDisclaimer } from "./SmsConsentDisclaimer";
+import { saveLead } from "@/lib/saveLead";
 
 interface HomeMaintenanceLeadFormProps {
   variant?: "light" | "dark";
@@ -66,6 +67,21 @@ export const HomeMaintenanceLeadForm = ({
     const legalAcceptanceTimestamp = new Date().toISOString();
 
     setIsSubmitting(true);
+
+    const leadData = {
+      name: formData.fullName,
+      email: "lead@casalumagroup.com",
+      phone: formData.phone,
+      address: formData.zipCode ? `Zip: ${formData.zipCode}` : undefined,
+      service_type: formData.planInterest
+        ? `Home Maintenance - ${formData.planInterest}`
+        : "Home Maintenance Inquiry",
+      preferred_time: formData.preferredContactTime,
+      message: `Property Type: ${formData.propertyType || "Not specified"}\nPlan Interest: ${formData.planInterest || "Not specified"}\nNotes: ${formData.notes || "None"}`,
+      form_source: "Home Maintenance Lead Form",
+    };
+
+    await saveLead(leadData);
 
     try {
       const { error } = await supabase.functions.invoke("send-contact-form", {

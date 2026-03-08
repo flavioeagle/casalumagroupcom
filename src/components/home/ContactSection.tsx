@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Send, CheckCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { saveLead } from "@/lib/saveLead";
 
 export const ContactSection = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -35,6 +36,18 @@ export const ContactSection = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+
+    const leadData = {
+      name: form.name,
+      email: form.email,
+      phone: form.phone,
+      service_type: form.projectType || "Not specified",
+      message: form.message || undefined,
+      form_source: "Homepage Contact Form",
+    };
+
+    // Save to database first (safety net)
+    await saveLead(leadData);
 
     try {
       const { error } = await supabase.functions.invoke("send-contact-form", {
