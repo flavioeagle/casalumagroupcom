@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -14,51 +13,53 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Send, Phone, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Phone, Mail, MapPin, Shield, Clock, Star, CheckCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { SmsConsentDisclaimer } from "@/components/forms/SmsConsentDisclaimer";
 import { saveLead } from "@/lib/saveLead";
 
-const serviceTypes = [
-  "Home Services (Handyman)",
+const projectTypes = [
+  "Kitchen Remodeling",
+  "Bathroom Remodeling",
+  "Flooring Installation",
+  "Interior Painting",
   "Windows & Doors",
-  "Remodeling & Flooring",
-  "Multiple Services",
-  "Other",
+  "Full Home Renovation",
 ];
 
-const cleaningServiceTypes = [
-  "Deep Clean (Promo)",
-  "Standard Cleaning (One-Time)",
-  "Weekly Recurring Cleaning",
-  "Bi-Weekly Recurring Cleaning",
-  "Monthly Cleaning",
-  "Move-In / Move-Out Cleaning",
-  "Post-Construction Cleaning",
-  "Airbnb / Rental Turnover",
-  "Not sure — help me choose",
+const budgetRanges = [
+  "Under $5,000",
+  "$5,000 – $15,000",
+  "$15,000 – $40,000",
+  "$40,000 – $100,000",
+  "$100,000+",
 ];
 
 const Quote = () => {
   const { toast } = useToast();
-  const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
   const [legalAccepted, setLegalAccepted] = useState(false);
   const [smsConsent, setSmsConsent] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
-    cleaningServiceType: "",
     serviceType: "",
     address: "",
+    budget: "",
     message: "",
-    preferredDate: "",
-    preferredTime: "",
   });
 
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const resetForm = () => {
+    setFormData({ name: "", email: "", phone: "", serviceType: "", address: "", budget: "", message: "" });
+    setLegalAccepted(false);
+    setSmsConsent(false);
+    setIsSuccess(false);
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -75,33 +76,31 @@ const Quote = () => {
 
     const legalAcceptanceTimestamp = new Date().toISOString();
     setIsSubmitting(true);
-    
-    const serviceDisplay = [formData.cleaningServiceType, formData.serviceType].filter(Boolean).join(" | ");
 
+    const messageWithBudget = [
+      formData.message || "No additional details provided.",
+      formData.budget ? `Estimated Budget: ${formData.budget}` : null,
+    ].filter(Boolean).join("\n\n");
+    
     await saveLead({
       name: formData.name,
       email: formData.email,
       phone: formData.phone,
       address: formData.address,
-      service_type: serviceDisplay || undefined,
-      preferred_date: formData.preferredDate,
-      preferred_time: formData.preferredTime,
-      message: formData.message,
+      service_type: formData.serviceType,
+      message: messageWithBudget,
       form_source: "Quote Request",
     });
 
     try {
-      const { data, error } = await supabase.functions.invoke('send-contact-form', {
+      const { error } = await supabase.functions.invoke('send-contact-form', {
         body: {
           name: formData.name,
           email: formData.email,
           phone: formData.phone,
           address: formData.address,
-          cleaningServiceType: formData.cleaningServiceType,
           serviceType: formData.serviceType,
-          preferredDate: formData.preferredDate,
-          preferredTime: formData.preferredTime,
-          message: `${formData.message}\n\nSMS/Call Consent: ${smsConsent ? "Yes" : "No"}`,
+          message: `${messageWithBudget}\n\nSMS/Call Consent: ${smsConsent ? "Yes" : "No"}`,
           formSource: "Quote Request",
           legalAcceptanceTimestamp,
         },
@@ -109,30 +108,10 @@ const Quote = () => {
 
       if (error) throw error;
 
-      toast({
-        title: "Thank you!",
-        description: "Your request has been received. Our team will contact you shortly.",
-      });
-      
-      // Reset form
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        cleaningServiceType: "",
-        serviceType: "",
-        address: "",
-        message: "",
-        preferredDate: "",
-        preferredTime: "",
-      });
+      setIsSuccess(true);
+      setFormData({ name: "", email: "", phone: "", serviceType: "", address: "", budget: "", message: "" });
       setLegalAccepted(false);
       setSmsConsent(false);
-
-      // Redirect to Our Services page after 2.5 seconds
-      setTimeout(() => {
-        navigate("/our-services");
-      }, 2500);
     } catch (error: any) {
       console.error("Form submission error:", error);
       toast({
@@ -158,25 +137,30 @@ const Quote = () => {
             transition={{ duration: 0.6 }}
           >
             <span className="text-gold text-sm font-medium tracking-[0.2em] uppercase mb-4 block">
-              Request Your Estimate
+              Free, No-Obligation Estimate
             </span>
             <h1 className="text-4xl md:text-6xl font-serif font-bold text-foreground mb-6">
-              Let's Discuss<br />
-              <span className="text-gold-gradient">Your Project</span>
+              Get Your Free<br />
+              <span className="text-gold-gradient">Remodeling Estimate</span>
             </h1>
-            <p className="text-foreground-muted text-lg leading-relaxed">
-              Share your vision with us. Complete the form below and our team will 
-              provide a detailed, no-obligation estimate within 24 hours.
+            <p className="text-foreground-muted text-lg leading-relaxed mb-8">
+              Tell us about your project and receive a detailed, personalized estimate within 24 hours. No pressure, no hidden fees.
             </p>
+            <Button variant="gold" size="xl" asChild>
+              <a href="#quote-form" className="flex items-center gap-2">
+                GET FREE ESTIMATE
+                <ArrowRight className="w-5 h-5" />
+              </a>
+            </Button>
           </motion.div>
         </div>
       </section>
 
       {/* Form Section */}
-      <section className="py-16 bg-background-deep">
+      <section id="quote-form" className="py-16 bg-background-deep scroll-mt-20">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-            {/* Contact Info */}
+            {/* Contact Info Sidebar */}
             <motion.div
               className="lg:col-span-1"
               initial={{ opacity: 0, x: -30 }}
@@ -219,7 +203,7 @@ const Quote = () => {
                   <div>
                     <p className="text-foreground font-medium">Service Area</p>
                     <p className="text-foreground-muted">
-                      Atlanta Metropolitan Area<br />
+                      Marietta & Greater Atlanta<br />
                       Georgia, USA
                     </p>
                   </div>
@@ -249,6 +233,20 @@ const Quote = () => {
                   </li>
                 </ul>
               </div>
+
+              {/* Trust signals */}
+              <div className="mt-6 space-y-3">
+                {[
+                  { icon: Shield, text: "Licensed & Insured" },
+                  { icon: Star, text: "5-Star Rated on Google" },
+                  { icon: Clock, text: "Response Within 24 Hours" },
+                ].map(({ icon: Icon, text }) => (
+                  <div key={text} className="flex items-center gap-3">
+                    <Icon className="w-4 h-4 text-gold/60" />
+                    <span className="text-foreground-muted text-sm">{text}</span>
+                  </div>
+                ))}
+              </div>
             </motion.div>
 
             {/* Form */}
@@ -258,192 +256,189 @@ const Quote = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <form onSubmit={handleSubmit} className="card-premium rounded-2xl p-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Cleaning Service Selection - First Field */}
-                  <div className="space-y-2 md:col-span-2">
-                    <label className="text-foreground text-sm font-medium">Service Needed *</label>
-                    <Select 
-                      required 
-                      value={formData.cleaningServiceType}
-                      onValueChange={(value) => handleInputChange("cleaningServiceType", value)}
-                    >
-                      <SelectTrigger className="bg-background border-gold/20 focus:border-gold text-foreground">
-                        <SelectValue placeholder="Select a cleaning service" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-background-deep border-gold/20">
-                        {cleaningServiceTypes.map((type) => (
-                          <SelectItem key={type} value={type} className="text-foreground hover:bg-gold/10">
-                            {type}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
+              {isSuccess ? (
+                <div className="card-premium rounded-2xl p-8 text-center">
+                  <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gold/10 flex items-center justify-center">
+                    <CheckCircle className="w-10 h-10 text-gold" />
                   </div>
-
-                  <div className="space-y-2">
-                    <label className="text-foreground text-sm font-medium">Full Name *</label>
-                    <Input 
-                      required 
-                      placeholder="John Smith"
-                      value={formData.name}
-                      onChange={(e) => handleInputChange("name", e.target.value)}
-                      className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
-                    />
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <label className="text-foreground text-sm font-medium">Email Address *</label>
-                    <Input 
-                      required 
-                      type="email"
-                      placeholder="john@example.com"
-                      value={formData.email}
-                      onChange={(e) => handleInputChange("email", e.target.value)}
-                      className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
-                    />
-                  </div>
-                  
-                  <div className="space-y-2 md:col-span-2">
-                    <label className="text-foreground text-sm font-medium">Phone Number *</label>
-                    <Input 
-                      required 
-                      type="tel"
-                      placeholder="+1 (470) 833-8890"
-                      value={formData.phone}
-                      onChange={(e) => handleInputChange("phone", e.target.value)}
-                      className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
-                    />
-                    <SmsConsentDisclaimer 
-                      checked={smsConsent}
-                      onCheckedChange={setSmsConsent}
-                      variant="dark"
-                    />
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <label className="text-foreground text-sm font-medium">Additional Services (Optional)</label>
-                    <Select 
-                      value={formData.serviceType}
-                      onValueChange={(value) => handleInputChange("serviceType", value)}
-                    >
-                      <SelectTrigger className="bg-background border-gold/20 focus:border-gold text-foreground">
-                        <SelectValue placeholder="Select additional service" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-background-deep border-gold/20">
-                        {serviceTypes.map((type) => (
-                          <SelectItem key={type} value={type} className="text-foreground hover:bg-gold/10">
-                            {type}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  
-                  <div className="space-y-2 md:col-span-2">
-                    <label className="text-foreground text-sm font-medium">Property Address *</label>
-                    <Input 
-                      required 
-                      placeholder="123 Main Street, Atlanta, GA 30301"
-                      value={formData.address}
-                      onChange={(e) => handleInputChange("address", e.target.value)}
-                      className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
-                    />
-                  </div>
-                  
-                  <div className="space-y-2 md:col-span-2">
-                    <label className="text-foreground text-sm font-medium">Project Details *</label>
-                    <Textarea 
-                      required 
-                      rows={4}
-                      placeholder="Please describe your project, including any specific requirements or preferences..."
-                      value={formData.message}
-                      onChange={(e) => handleInputChange("message", e.target.value)}
-                      className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50 resize-none"
-                    />
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <label className="text-foreground text-sm font-medium">Preferred Date</label>
-                    <Input 
-                      type="date"
-                      value={formData.preferredDate}
-                      onChange={(e) => handleInputChange("preferredDate", e.target.value)}
-                      className="bg-background border-gold/20 focus:border-gold text-foreground"
-                    />
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <label className="text-foreground text-sm font-medium">Preferred Time</label>
-                    <Select
-                      value={formData.preferredTime}
-                      onValueChange={(value) => handleInputChange("preferredTime", value)}
-                    >
-                      <SelectTrigger className="bg-background border-gold/20 focus:border-gold text-foreground">
-                        <SelectValue placeholder="Select a time" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-background-deep border-gold/20">
-                        <SelectItem value="Morning (8am - 12pm)" className="text-foreground hover:bg-gold/10">Morning (8am - 12pm)</SelectItem>
-                        <SelectItem value="Afternoon (12pm - 5pm)" className="text-foreground hover:bg-gold/10">Afternoon (12pm - 5pm)</SelectItem>
-                        <SelectItem value="Flexible" className="text-foreground hover:bg-gold/10">Flexible</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  
+                  <h3 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-4">
+                    Thank you!
+                  </h3>
+                  <p className="text-foreground-muted text-lg mb-6 max-w-md mx-auto">
+                    Your request has been received. Our team will contact you shortly.
+                  </p>
+                  <Button variant="outline" onClick={resetForm} className="border-gold/40 text-gold hover:bg-gold/10">
+                    Submit Another Request
+                  </Button>
                 </div>
-                
-                <p className="text-foreground-muted/60 text-sm italic text-center mt-6">
-                  You can send photos later by email if needed.
-                </p>
+              ) : (
+                <form onSubmit={handleSubmit} className="card-premium rounded-2xl p-6 sm:p-8">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {/* Service Type */}
+                    <div className="space-y-2 md:col-span-2">
+                      <label className="text-foreground text-sm font-medium">Project Type *</label>
+                      <Select 
+                        required 
+                        value={formData.serviceType}
+                        onValueChange={(value) => handleInputChange("serviceType", value)}
+                      >
+                        <SelectTrigger className="bg-background border-gold/20 focus:border-gold text-foreground">
+                          <SelectValue placeholder="Select your remodeling project…" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-background-deep border-gold/20">
+                          {projectTypes.map((type) => (
+                            <SelectItem key={type} value={type} className="text-foreground hover:bg-gold/10">
+                              {type}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
 
-                {/* Legal Agreement Checkbox */}
-                <div className="flex items-start gap-3 mt-6">
-                  <Checkbox 
-                    id="legalAcceptance"
-                    checked={legalAccepted}
-                    onCheckedChange={(checked) => setLegalAccepted(checked === true)}
-                    className="mt-1 border-gold/50 data-[state=checked]:bg-gold data-[state=checked]:border-gold"
-                    required
-                  />
-                  <label htmlFor="legalAcceptance" className="text-sm text-foreground-muted leading-relaxed cursor-pointer">
-                    I have read and agree to the CasaLuma{" "}
-                    <a 
-                      href="https://casalumagroup.com/legal/CasaLuma_Home_Maintenance_Master_Agreement_GA_FINAL.pdf" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="underline hover:text-gold"
-                    >
-                      Home Maintenance Agreement
-                    </a>
-                    ,{" "}
-                    <a 
-                      href="https://casalumagroup.com/legal/CasaLuma_Website_Terms_Privacy_Cookies_FULL.pdf" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      className="underline hover:text-gold"
-                    >
-                      Terms of Service, Privacy Policy, and Cookies Policy
-                    </a>.
-                  </label>
-                </div>
-                
-                <Button
-                  type="submit" 
-                  variant="gold" 
-                  size="xl" 
-                  className="w-full mt-8"
-                  disabled={isSubmitting}
-                >
-                  {isSubmitting ? (
-                    "Sending Request..."
-                  ) : (
-                    <>
-                      Submit Request
-                      <Send className="w-5 h-5 ml-2" />
-                    </>
-                  )}
-                </Button>
-              </form>
+                    {/* Name */}
+                    <div className="space-y-2">
+                      <label className="text-foreground text-sm font-medium">Full Name *</label>
+                      <Input 
+                        required 
+                        placeholder="John Smith"
+                        value={formData.name}
+                        onChange={(e) => handleInputChange("name", e.target.value)}
+                        className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
+                      />
+                    </div>
+                    
+                    {/* Email */}
+                    <div className="space-y-2">
+                      <label className="text-foreground text-sm font-medium">Email Address *</label>
+                      <Input 
+                        required 
+                        type="email"
+                        placeholder="john@example.com"
+                        value={formData.email}
+                        onChange={(e) => handleInputChange("email", e.target.value)}
+                        className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
+                      />
+                    </div>
+                    
+                    {/* Phone */}
+                    <div className="space-y-2 md:col-span-2">
+                      <label className="text-foreground text-sm font-medium">Phone Number *</label>
+                      <Input 
+                        required 
+                        type="tel"
+                        placeholder="(470) 000-0000"
+                        value={formData.phone}
+                        onChange={(e) => handleInputChange("phone", e.target.value)}
+                        className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
+                      />
+                      <SmsConsentDisclaimer 
+                        checked={smsConsent}
+                        onCheckedChange={setSmsConsent}
+                        variant="dark"
+                      />
+                    </div>
+                    
+                    {/* Address / ZIP */}
+                    <div className="space-y-2">
+                      <label className="text-foreground text-sm font-medium">Project Address or ZIP Code *</label>
+                      <Input 
+                        required 
+                        placeholder="Atlanta, GA 30301"
+                        value={formData.address}
+                        onChange={(e) => handleInputChange("address", e.target.value)}
+                        className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50"
+                      />
+                    </div>
+
+                    {/* Budget */}
+                    <div className="space-y-2">
+                      <label className="text-foreground text-sm font-medium">Estimated Budget</label>
+                      <Select 
+                        value={formData.budget}
+                        onValueChange={(value) => handleInputChange("budget", value)}
+                      >
+                        <SelectTrigger className="bg-background border-gold/20 focus:border-gold text-foreground">
+                          <SelectValue placeholder="Select budget range…" />
+                        </SelectTrigger>
+                        <SelectContent className="bg-background-deep border-gold/20">
+                          {budgetRanges.map((range) => (
+                            <SelectItem key={range} value={range} className="text-foreground hover:bg-gold/10">
+                              {range}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    
+                    {/* Message */}
+                    <div className="space-y-2 md:col-span-2">
+                      <label className="text-foreground text-sm font-medium">Project Details</label>
+                      <Textarea 
+                        rows={4}
+                        placeholder="Tell us about your project…"
+                        value={formData.message}
+                        onChange={(e) => handleInputChange("message", e.target.value)}
+                        className="bg-background border-gold/20 focus:border-gold text-foreground placeholder:text-foreground-muted/50 resize-none"
+                      />
+                    </div>
+                  </div>
+                  
+                  <p className="text-foreground-muted/60 text-sm italic text-center mt-6">
+                    You can send photos later by email if needed.
+                  </p>
+
+                  {/* Legal Agreement */}
+                  <div className="flex items-start gap-3 mt-6">
+                    <Checkbox 
+                      id="legalAcceptance"
+                      checked={legalAccepted}
+                      onCheckedChange={(checked) => setLegalAccepted(checked === true)}
+                      className="mt-1 border-gold/50 data-[state=checked]:bg-gold data-[state=checked]:border-gold"
+                      required
+                    />
+                    <label htmlFor="legalAcceptance" className="text-sm text-foreground-muted leading-relaxed cursor-pointer">
+                      I have read and agree to the CasaLuma{" "}
+                      <a 
+                        href="https://casalumagroup.com/legal/CasaLuma_Home_Maintenance_Master_Agreement_GA_FINAL.pdf" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="underline hover:text-gold"
+                      >
+                        Service Agreement
+                      </a>
+                      ,{" "}
+                      <a 
+                        href="https://casalumagroup.com/legal/CasaLuma_Website_Terms_Privacy_Cookies_FULL.pdf" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="underline hover:text-gold"
+                      >
+                        Terms of Service, Privacy Policy, and Cookies Policy
+                      </a>.
+                    </label>
+                  </div>
+                  
+                  <Button
+                    type="submit" 
+                    variant="gold" 
+                    size="xl" 
+                    className="w-full mt-8 tracking-widest"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? (
+                      <span className="flex items-center gap-2">
+                        <span className="animate-spin rounded-full h-4 w-4 border-2 border-background border-t-transparent" />
+                        Sending…
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-2">
+                        GET FREE ESTIMATE
+                        <ArrowRight className="w-5 h-5" />
+                      </span>
+                    )}
+                  </Button>
+                </form>
+              )}
             </motion.div>
           </div>
         </div>
