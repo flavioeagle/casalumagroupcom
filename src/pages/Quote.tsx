@@ -17,6 +17,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Send, Phone, Mail, MapPin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { SmsConsentDisclaimer } from "@/components/forms/SmsConsentDisclaimer";
+import { saveLead } from "@/lib/saveLead";
 
 const serviceTypes = [
   "Home Services (Handyman)",
