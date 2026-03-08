@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { SmsConsentDisclaimer } from "@/components/forms/SmsConsentDisclaimer";
+import { saveLead } from "@/lib/saveLead";
 
 // Import images
 import handymanImage from "@/assets/services/handyman-service.jpg";
