@@ -76,6 +76,20 @@ const Quote = () => {
     const legalAcceptanceTimestamp = new Date().toISOString();
     setIsSubmitting(true);
     
+    const serviceDisplay = [formData.cleaningServiceType, formData.serviceType].filter(Boolean).join(" | ");
+
+    await saveLead({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      address: formData.address,
+      service_type: serviceDisplay || undefined,
+      preferred_date: formData.preferredDate,
+      preferred_time: formData.preferredTime,
+      message: formData.message,
+      form_source: "Quote Request",
+    });
+
     try {
       const { data, error } = await supabase.functions.invoke('send-contact-form', {
         body: {

@@ -118,6 +118,17 @@ const OurServices = () => {
     const legalAcceptanceTimestamp = new Date().toISOString();
     setIsSubmitting(true);
     
+    await saveLead({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      address: `ZIP: ${formData.zipCode}`,
+      service_type: selectedServices.join(", "),
+      preferred_date: formData.preferredDate,
+      message: formData.notes,
+      form_source: "Our Services Page Quote",
+    });
+
     try {
       const { data, error } = await supabase.functions.invoke('send-contact-form', {
         body: {

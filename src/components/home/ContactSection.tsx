@@ -37,6 +37,18 @@ export const ContactSection = () => {
     e.preventDefault();
     setLoading(true);
 
+    const leadData = {
+      name: form.name,
+      email: form.email,
+      phone: form.phone,
+      service_type: form.projectType || "Not specified",
+      message: form.message || undefined,
+      form_source: "Homepage Contact Form",
+    };
+
+    // Save to database first (safety net)
+    await saveLead(leadData);
+
     try {
       const { error } = await supabase.functions.invoke("send-contact-form", {
         body: {
