@@ -105,7 +105,7 @@ export const HeroSection = () => {
             className="rounded-none px-8 py-5 text-sm tracking-widest uppercase font-semibold shadow-lg"
             style={{ boxShadow: "0 8px 32px hsl(var(--gold) / 0.25)" }}
           >
-            <Link to="/quote" className="flex items-center gap-3">
+            <Link to="/quote#quote-form" className="flex items-center gap-3">
               Get Free Estimate
               <ArrowRight className="w-4 h-4" />
             </Link>
