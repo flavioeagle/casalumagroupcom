@@ -34,12 +34,19 @@ import {
 
 import heroKitchen from "@/assets/landing/hero-kitchen.jpg";
 import contractorInstalling from "@/assets/landing/contractor-installing.jpg";
-import beforeKitchen1 from "@/assets/landing/before-kitchen-1.jpg";
-import afterKitchen1 from "@/assets/landing/after-kitchen-1.jpg";
-import beforeKitchen2 from "@/assets/landing/before-kitchen-2.jpg";
-import afterKitchen2 from "@/assets/landing/after-kitchen-2.jpg";
 import premiumKitchen from "@/assets/landing/premium-kitchen.jpg";
 import luxuryKitchen from "@/assets/landing/luxury-kitchen.jpg";
+
+import transformBefore1 from "@/assets/landing/transform-before-1.jpg";
+import transformAfter1 from "@/assets/landing/transform-after-1.jpg";
+import transformBefore2 from "@/assets/landing/transform-before-2.jpg";
+import transformAfter2 from "@/assets/landing/transform-after-2.jpg";
+import transformBefore3 from "@/assets/landing/transform-before-3.jpg";
+import transformAfter3 from "@/assets/landing/transform-after-3.jpg";
+import transformBefore4 from "@/assets/landing/transform-before-4.jpg";
+import transformAfter4 from "@/assets/landing/transform-after-4.jpg";
+import transformBefore5 from "@/assets/landing/transform-before-5.jpg";
+import transformAfter5 from "@/assets/landing/transform-after-5.jpg";
 
 const budgetRanges = [
   "Under $15,000",
@@ -331,22 +338,40 @@ const KitchenRemodel = () => {
         </div>
       </section>
 
-      {/* ── BEFORE & AFTER SHOWCASE ── */}
+      {/* ── REAL KITCHEN TRANSFORMATIONS ── */}
       <section className="py-20 bg-background-deep">
         <div className="container mx-auto px-4">
           <AnimatedSection className="text-center mb-14">
-            <span className="text-gold text-sm font-semibold tracking-[0.2em] uppercase mb-4 block">Real Results</span>
+            <span className="text-gold text-sm font-semibold tracking-[0.2em] uppercase mb-4 block">Proof of Quality</span>
             <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground">
-              Kitchen Transformations
+              Real Kitchen Transformations
             </h2>
+            <p className="text-foreground-muted text-lg mt-4 max-w-xl mx-auto">
+              Every project features new cabinets, quartz countertops, and updated lighting.
+            </p>
           </AnimatedSection>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
-            <AnimatedSection>
-              <BeforeAfterSlider before={beforeKitchen1} after={afterKitchen1} label="Complete Cabinet & Countertop Renovation" />
-            </AnimatedSection>
-            <AnimatedSection>
-              <BeforeAfterSlider before={beforeKitchen2} after={afterKitchen2} label="Modern Kitchen Upgrade" />
-            </AnimatedSection>
+          <div className="space-y-10 max-w-5xl mx-auto">
+            {[
+              { before: transformBefore1, after: transformAfter1, label: "Oak Cabinet Kitchen → White Shaker & Quartz" },
+              { before: transformBefore2, after: transformAfter2, label: "Dark Wood Galley → Gray Cabinets & Subway Tile" },
+              { before: transformBefore3, after: transformAfter3, label: "Cherry Cabinet Kitchen → Navy Blue & Quartz Island" },
+              { before: transformBefore4, after: transformAfter4, label: "Outdated Melamine → Modern White & Herringbone" },
+              { before: transformBefore5, after: transformAfter5, label: "Open-Concept Oak → Two-Tone Waterfall Island" },
+            ].map(({ before, after, label }, i) => (
+              <AnimatedSection key={i}>
+                <p className="text-foreground text-sm font-semibold mb-3 text-center md:text-left">{label}</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="relative rounded-xl overflow-hidden border border-gold/20 aspect-[4/3]">
+                    <img src={before} alt={`Before - ${label}`} className="w-full h-full object-cover" />
+                    <span className="absolute top-3 left-3 bg-background/80 text-foreground text-xs font-bold px-3 py-1 rounded uppercase tracking-wider">Before</span>
+                  </div>
+                  <div className="relative rounded-xl overflow-hidden border border-gold/30 aspect-[4/3]">
+                    <img src={after} alt={`After - ${label}`} className="w-full h-full object-cover" />
+                    <span className="absolute top-3 left-3 bg-gold/90 text-background text-xs font-bold px-3 py-1 rounded uppercase tracking-wider">After</span>
+                  </div>
+                </div>
+              </AnimatedSection>
+            ))}
           </div>
         </div>
       </section>
@@ -376,9 +401,9 @@ const KitchenRemodel = () => {
                   "Professional cabinet installation",
                   "Standard kitchen size",
                 ]}
-                image={afterKitchen1}
-                beforeImg={beforeKitchen1}
-                afterImg={afterKitchen1}
+                image={transformAfter1}
+                beforeImg={transformBefore1}
+                afterImg={transformAfter1}
                 onCTA={scrollToForm}
               />
             </AnimatedSection>
@@ -395,8 +420,8 @@ const KitchenRemodel = () => {
                   "Full professional installation",
                 ]}
                 image={premiumKitchen}
-                beforeImg={beforeKitchen2}
-                afterImg={afterKitchen2}
+                beforeImg={transformBefore2}
+                afterImg={transformAfter2}
                 popular
                 onCTA={scrollToForm}
               />
@@ -414,8 +439,8 @@ const KitchenRemodel = () => {
                   "Lighting upgrade options",
                 ]}
                 image={luxuryKitchen}
-                beforeImg={beforeKitchen1}
-                afterImg={luxuryKitchen}
+                beforeImg={transformBefore3}
+                afterImg={transformAfter3}
                 onCTA={scrollToForm}
               />
             </AnimatedSection>
