@@ -24,10 +24,12 @@ import {
   Star,
   CheckCircle,
   AlertTriangle,
-  Package,
+  DollarSign,
   Lock,
   Users,
   Check,
+  CreditCard,
+  TrendingDown,
 } from "lucide-react";
 
 import heroKitchen from "@/assets/landing/hero-kitchen.jpg";
@@ -94,13 +96,10 @@ const BeforeAfterSlider = ({ before, after, label }: { before: string; after: st
         onMouseMove={(e) => e.buttons === 1 && handleMove(e.clientX)}
         onTouchMove={(e) => handleMove(e.touches[0].clientX)}
       >
-        {/* After (full background) */}
         <img src={after} alt="After renovation" className="absolute inset-0 w-full h-full object-cover" />
-        {/* Before (clipped) */}
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
           <img src={before} alt="Before renovation" className="absolute inset-0 w-full h-full object-cover" />
         </div>
-        {/* Slider handle */}
         <div
           className="absolute top-0 bottom-0 w-0.5 bg-gold z-10"
           style={{ left: `${position}%` }}
@@ -109,7 +108,6 @@ const BeforeAfterSlider = ({ before, after, label }: { before: string; after: st
             <span className="text-background font-bold text-xs">↔</span>
           </div>
         </div>
-        {/* Labels */}
         <span className="absolute top-3 left-3 bg-background/80 text-foreground text-xs font-semibold px-2 py-1 rounded z-20">BEFORE</span>
         <span className="absolute top-3 right-3 bg-gold/90 text-background text-xs font-semibold px-2 py-1 rounded z-20">AFTER</span>
       </div>
@@ -119,9 +117,9 @@ const BeforeAfterSlider = ({ before, after, label }: { before: string; after: st
 
 /* ─── Package Card ─── */
 const PackageCard = ({
-  title, price, features, image, beforeImg, afterImg, popular, onCTA,
+  title, price, monthlyEstimate, features, image, beforeImg, afterImg, popular, onCTA,
 }: {
-  title: string; price: string; features: string[]; image: string;
+  title: string; price: string; monthlyEstimate: string; features: string[]; image: string;
   beforeImg: string; afterImg: string; popular?: boolean; onCTA: () => void;
 }) => (
   <div className={`card-premium rounded-2xl overflow-hidden flex flex-col ${popular ? "ring-2 ring-gold relative" : ""}`}>
@@ -133,7 +131,11 @@ const PackageCard = ({
     <img src={image} alt={title} className="w-full h-48 object-cover" />
     <div className="p-6 flex flex-col flex-1">
       <h3 className="text-xl font-serif font-bold text-foreground mb-1">{title}</h3>
-      <p className="text-gold text-2xl font-bold mb-4">{price}</p>
+      <p className="text-gold text-2xl font-bold mb-1">{price}</p>
+      <p className="text-foreground-muted text-sm mb-4">
+        <CreditCard className="w-3.5 h-3.5 inline mr-1 text-gold" />
+        From about {monthlyEstimate}/mo*
+      </p>
       <ul className="space-y-2 mb-6 flex-1">
         {features.map((f) => (
           <li key={f} className="flex items-start gap-2 text-foreground-muted text-sm">
@@ -144,14 +146,14 @@ const PackageCard = ({
       </ul>
       <BeforeAfterSlider before={beforeImg} after={afterImg} />
       <Button variant="gold" size="lg" className="w-full mt-6" onClick={onCTA}>
-        Request Estimate <ArrowRight className="w-4 h-4 ml-1" />
+        Check If I Qualify <ArrowRight className="w-4 h-4 ml-1" />
       </Button>
     </div>
   </div>
 );
 
 /* ═══════════════════════════════════════════════════════════════
-   MAIN PAGE
+   MAIN PAGE — FINANCING-FIRST STRATEGY
    ═══════════════════════════════════════════════════════════════ */
 const KitchenRemodel = () => {
   const { toast } = useToast();
@@ -220,37 +222,44 @@ const KitchenRemodel = () => {
 
   return (
     <Layout>
-      {/* ── HERO ── */}
+      {/* ── HERO — Financing-First ── */}
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img src={heroKitchen} alt="Luxury modern kitchen" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/70 to-background" />
         </div>
         <div className="relative z-10 container mx-auto px-4 py-32 text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
             <span className="inline-block text-gold text-sm font-semibold tracking-[0.25em] uppercase mb-6 border border-gold/40 px-4 py-1.5 rounded-full">
-              Fixed-Price Kitchen Packages
+              Flexible Payment Options Available
             </span>
             <h1 className="text-4xl sm:text-5xl md:text-7xl font-serif font-bold text-foreground leading-tight mb-6">
-              Kitchen Remodel Packages<br />
-              <span className="text-gold-gradient">Starting at $18,900</span>
+              Remodel Your Kitchen<br />
+              <span className="text-gold-gradient">Without Paying Everything Upfront</span>
             </h1>
-            <p className="text-foreground-muted text-lg md:text-xl max-w-2xl mx-auto mb-4">
-              Cabinets, Quartz Countertops and Professional Installation.
+            <p className="text-foreground-muted text-lg md:text-2xl max-w-3xl mx-auto mb-3 font-medium">
+              Flexible Payment Options Available — Many Projects From About{" "}
+              <span className="text-gold font-bold">$130–$390 Per Month</span>
+            </p>
+            <p className="text-foreground-muted text-base md:text-lg max-w-2xl mx-auto mb-2">
+              Cabinets • Quartz Countertops • Full Kitchen Remodeling
             </p>
             <p className="text-foreground-muted/70 mb-10">
               Serving North Georgia and Western North Carolina.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button variant="gold" size="xl" onClick={scrollToForm} className="text-base">
-                Get My Free Kitchen Quote <ArrowRight className="w-5 h-5 ml-1" />
+                Check If I Qualify <ArrowRight className="w-5 h-5 ml-1" />
               </Button>
               <Button variant="outline" size="xl" onClick={scrollToForm} className="text-base border-gold/50 text-foreground">
-                Check If My Project Qualifies
+                Get Free Kitchen Estimate
               </Button>
             </div>
+            <p className="text-foreground-muted/60 text-xs mt-6 max-w-lg mx-auto">
+              Financing options may be available for qualified homeowners after consultation.
+            </p>
             {/* Trust Badges */}
-            <div className="flex flex-wrap justify-center gap-6 mt-12">
+            <div className="flex flex-wrap justify-center gap-6 mt-10">
               {[
                 { icon: Shield, text: "Licensed" },
                 { icon: Lock, text: "Insured" },
@@ -274,13 +283,13 @@ const KitchenRemodel = () => {
               <AlertTriangle className="w-8 h-8 text-destructive" />
             </div>
             <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mb-6">
-              Most Kitchen Remodels<br />Go Over Budget
+              Why Many Homeowners<br />Delay Remodeling
             </h2>
             <p className="text-foreground-muted text-lg leading-relaxed mb-4">
-              Homeowners fear remodeling because of unpredictable costs, endless delays, and contractors who keep changing the price after work starts.
+              Most homeowners want a modern kitchen — but they put it off because they believe the entire cost must be paid upfront. The fear of draining savings, unpredictable expenses, and contractors changing prices keeps families stuck with outdated kitchens.
             </p>
             <p className="text-foreground-muted text-lg leading-relaxed">
-              You deserve to know <span className="text-gold font-semibold">exactly</span> what you're paying before a single cabinet is installed.
+              <span className="text-gold font-semibold">What if you didn't have to wait?</span> What if you could start your kitchen remodel today with manageable monthly payments?
             </p>
           </AnimatedSection>
         </div>
@@ -293,19 +302,27 @@ const KitchenRemodel = () => {
             <AnimatedSection>
               <span className="text-gold text-sm font-semibold tracking-[0.2em] uppercase mb-4 block">The CasaLuma Way</span>
               <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mb-6">
-                Simple Fixed-Price<br />Kitchen Remodel Packages
+                Upgrade Your Kitchen With<br />Flexible Payment Options
               </h2>
               <p className="text-foreground-muted text-lg leading-relaxed mb-6">
-                CasaLuma designed structured kitchen packages to remove uncertainty and simplify the entire remodeling process. You choose a package, we handle everything from demolition to final walkthrough — at one clear price.
+                CasaLuma helps homeowners explore financing options that can make remodeling projects affordable. Instead of paying everything at once, many qualified homeowners can spread the cost into predictable monthly payments.
               </p>
               <ul className="space-y-3">
-                {["No surprise add-ons", "Professional crews — not random labor", "One point of contact from start to finish", "Managed timelines with clear milestones"].map((t) => (
+                {[
+                  "Many projects from about $130–$390/month",
+                  "Fixed-price packages — no surprise add-ons",
+                  "Professional crews, not random labor",
+                  "One point of contact from start to finish",
+                ].map((t) => (
                   <li key={t} className="flex items-center gap-3 text-foreground-muted">
                     <CheckCircle className="w-5 h-5 text-gold shrink-0" />
                     {t}
                   </li>
                 ))}
               </ul>
+              <p className="text-foreground-muted/60 text-xs mt-4">
+                *Monthly estimates are illustrative. Actual terms depend on credit approval and project scope.
+              </p>
             </AnimatedSection>
             <AnimatedSection>
               <img src={contractorInstalling} alt="Contractor installing cabinets" className="rounded-2xl border border-gold/20 shadow-lg w-full" />
@@ -314,20 +331,44 @@ const KitchenRemodel = () => {
         </div>
       </section>
 
-      {/* ── KITCHEN PACKAGES ── */}
+      {/* ── BEFORE & AFTER SHOWCASE ── */}
       <section className="py-20 bg-background-deep">
         <div className="container mx-auto px-4">
           <AnimatedSection className="text-center mb-14">
-            <span className="text-gold text-sm font-semibold tracking-[0.2em] uppercase mb-4 block">Choose Your Package</span>
+            <span className="text-gold text-sm font-semibold tracking-[0.2em] uppercase mb-4 block">Real Results</span>
+            <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground">
+              Kitchen Transformations
+            </h2>
+          </AnimatedSection>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
+            <AnimatedSection>
+              <BeforeAfterSlider before={beforeKitchen1} after={afterKitchen1} label="Complete Cabinet & Countertop Renovation" />
+            </AnimatedSection>
+            <AnimatedSection>
+              <BeforeAfterSlider before={beforeKitchen2} after={afterKitchen2} label="Modern Kitchen Upgrade" />
+            </AnimatedSection>
+          </div>
+        </div>
+      </section>
+
+      {/* ── KITCHEN PACKAGES ── */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
+          <AnimatedSection className="text-center mb-14">
+            <span className="text-gold text-sm font-semibold tracking-[0.2em] uppercase mb-4 block">Fixed-Price Packages</span>
             <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground">
               Kitchen Remodel Packages
             </h2>
+            <p className="text-foreground-muted text-lg mt-4 max-w-xl mx-auto">
+              Flexible payment options may be available for each package.
+            </p>
           </AnimatedSection>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <AnimatedSection>
               <PackageCard
                 title="Essential Kitchen Refresh"
                 price="Starting at $18,900"
+                monthlyEstimate="$130"
                 features={[
                   "Shaker cabinets",
                   "Quartz countertop",
@@ -345,6 +386,7 @@ const KitchenRemodel = () => {
               <PackageCard
                 title="Premium Kitchen Upgrade"
                 price="Starting at $28,900"
+                monthlyEstimate="$250"
                 features={[
                   "Premium shaker cabinets",
                   "Quartz countertops",
@@ -363,6 +405,7 @@ const KitchenRemodel = () => {
               <PackageCard
                 title="Signature Kitchen Transformation"
                 price="Starting at $39,900"
+                monthlyEstimate="$390"
                 features={[
                   "Custom cabinetry options",
                   "Premium quartz countertops",
@@ -377,79 +420,42 @@ const KitchenRemodel = () => {
               />
             </AnimatedSection>
           </div>
-        </div>
-      </section>
-
-      {/* ── BEFORE & AFTER SHOWCASE ── */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <AnimatedSection className="text-center mb-14">
-            <span className="text-gold text-sm font-semibold tracking-[0.2em] uppercase mb-4 block">Proof of Quality</span>
-            <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground">
-              Real Kitchen Transformations
-            </h2>
-          </AnimatedSection>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto">
-            <AnimatedSection>
-              <BeforeAfterSlider before={beforeKitchen1} after={afterKitchen1} label="Complete Cabinet & Countertop Renovation" />
-            </AnimatedSection>
-            <AnimatedSection>
-              <BeforeAfterSlider before={beforeKitchen2} after={afterKitchen2} label="Modern Kitchen Upgrade" />
-            </AnimatedSection>
-          </div>
-        </div>
-      </section>
-
-      {/* ── FINANCING ── */}
-      <section className="py-20 bg-background-deep">
-        <div className="container mx-auto px-4">
-          <AnimatedSection className="max-w-3xl mx-auto text-center">
-            <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-gold/10 flex items-center justify-center">
-              <Package className="w-8 h-8 text-gold" />
-            </div>
-            <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mb-6">
-              Flexible Financing Options Available
-            </h2>
-            <p className="text-foreground-muted text-lg leading-relaxed mb-4">
-              Many homeowners choose financing to upgrade their kitchen without paying everything upfront.
-            </p>
-            <p className="text-foreground-muted text-lg leading-relaxed mb-8">
-              Financing options may be available for qualified homeowners after project consultation and approval.
-            </p>
-            <Button variant="gold" size="xl" onClick={scrollToForm}>
-              See If My Project Qualifies <ArrowRight className="w-5 h-5 ml-1" />
-            </Button>
-          </AnimatedSection>
+          <p className="text-foreground-muted/50 text-xs text-center mt-6 max-w-lg mx-auto">
+            *Monthly estimates are illustrative and based on sample financing terms. Actual monthly payments depend on credit approval, loan terms, and project scope.
+          </p>
         </div>
       </section>
 
       {/* ── SCARCITY ── */}
-      <section className="py-16 bg-background">
+      <section className="py-16 bg-background-deep">
         <div className="container mx-auto px-4">
           <AnimatedSection className="max-w-2xl mx-auto text-center card-premium rounded-2xl p-10">
             <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-gold/10 flex items-center justify-center">
-              <Users className="w-7 h-7 text-gold" />
+              <Clock className="w-7 h-7 text-gold" />
             </div>
             <h2 className="text-2xl md:text-4xl font-serif font-bold text-foreground mb-4">
               Limited Project Availability
             </h2>
             <p className="text-foreground-muted text-lg leading-relaxed">
-              To maintain quality, CasaLuma accepts only a limited number of kitchen remodeling projects each month. Secure your spot today.
+              To maintain quality, CasaLuma accepts only a limited number of kitchen remodeling projects each month. Check if your project qualifies today.
             </p>
+            <Button variant="gold" size="lg" onClick={scrollToForm} className="mt-6">
+              See If My Project Qualifies <ArrowRight className="w-4 h-4 ml-1" />
+            </Button>
           </AnimatedSection>
         </div>
       </section>
 
       {/* ── LEAD FORM ── */}
-      <section ref={formRef} id="kitchen-form" className="py-20 bg-background-deep scroll-mt-20">
+      <section ref={formRef} id="kitchen-form" className="py-20 bg-background scroll-mt-20">
         <div className="container mx-auto px-4">
           <AnimatedSection className="text-center mb-12">
-            <span className="text-gold text-sm font-semibold tracking-[0.2em] uppercase mb-4 block">Start Your Project</span>
+            <span className="text-gold text-sm font-semibold tracking-[0.2em] uppercase mb-4 block">Get Started</span>
             <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mb-4">
-              Request Your Free Kitchen Estimate
+              See If Your Project Qualifies
             </h2>
             <p className="text-foreground-muted text-lg max-w-xl mx-auto">
-              Tell us about your kitchen and we'll prepare a personalized estimate — no obligation.
+              Tell us about your kitchen and we'll help you explore your options — no obligation.
             </p>
           </AnimatedSection>
 
@@ -529,11 +535,15 @@ const KitchenRemodel = () => {
                 </span>
               ) : (
                 <span className="flex items-center gap-2">
-                  Request Free Kitchen Estimate
+                  Check My Project
                   <ArrowRight className="w-5 h-5" />
                 </span>
               )}
             </Button>
+
+            <p className="text-foreground-muted/50 text-xs text-center mt-4">
+              Financing options may be available for qualified homeowners after consultation and project approval.
+            </p>
           </form>
         </div>
       </section>
