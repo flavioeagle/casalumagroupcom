@@ -401,9 +401,9 @@ const KitchenRemodel = () => {
                   "Professional cabinet installation",
                   "Standard kitchen size",
                 ]}
-                image={afterKitchen1}
-                beforeImg={beforeKitchen1}
-                afterImg={afterKitchen1}
+                image={transformAfter1}
+                beforeImg={transformBefore1}
+                afterImg={transformAfter1}
                 onCTA={scrollToForm}
               />
             </AnimatedSection>
