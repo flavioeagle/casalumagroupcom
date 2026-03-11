@@ -34,12 +34,19 @@ import {
 
 import heroKitchen from "@/assets/landing/hero-kitchen.jpg";
 import contractorInstalling from "@/assets/landing/contractor-installing.jpg";
-import beforeKitchen1 from "@/assets/landing/before-kitchen-1.jpg";
-import afterKitchen1 from "@/assets/landing/after-kitchen-1.jpg";
-import beforeKitchen2 from "@/assets/landing/before-kitchen-2.jpg";
-import afterKitchen2 from "@/assets/landing/after-kitchen-2.jpg";
 import premiumKitchen from "@/assets/landing/premium-kitchen.jpg";
 import luxuryKitchen from "@/assets/landing/luxury-kitchen.jpg";
+
+import transformBefore1 from "@/assets/landing/transform-before-1.jpg";
+import transformAfter1 from "@/assets/landing/transform-after-1.jpg";
+import transformBefore2 from "@/assets/landing/transform-before-2.jpg";
+import transformAfter2 from "@/assets/landing/transform-after-2.jpg";
+import transformBefore3 from "@/assets/landing/transform-before-3.jpg";
+import transformAfter3 from "@/assets/landing/transform-after-3.jpg";
+import transformBefore4 from "@/assets/landing/transform-before-4.jpg";
+import transformAfter4 from "@/assets/landing/transform-after-4.jpg";
+import transformBefore5 from "@/assets/landing/transform-before-5.jpg";
+import transformAfter5 from "@/assets/landing/transform-after-5.jpg";
 
 const budgetRanges = [
   "Under $15,000",
