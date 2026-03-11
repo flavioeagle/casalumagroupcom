@@ -420,8 +420,8 @@ const KitchenRemodel = () => {
                   "Full professional installation",
                 ]}
                 image={premiumKitchen}
-                beforeImg={beforeKitchen2}
-                afterImg={afterKitchen2}
+                beforeImg={transformBefore2}
+                afterImg={transformAfter2}
                 popular
                 onCTA={scrollToForm}
               />
