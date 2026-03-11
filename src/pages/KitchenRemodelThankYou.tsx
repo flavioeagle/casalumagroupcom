@@ -62,8 +62,11 @@ const KitchenRemodelThankYou = () => {
               <span className="text-gold-gradient">Your Kitchen Consultation Request Was Received.</span>
             </h1>
 
-            <p className="text-foreground-muted text-lg leading-relaxed mb-10 max-w-lg mx-auto">
-              Our team will review your project details and contact you shortly to schedule your consultation.
+            <p className="text-foreground-muted text-lg leading-relaxed mb-4 max-w-lg mx-auto">
+              Our team will review your project and contact you shortly to schedule your consultation.
+            </p>
+            <p className="text-foreground-muted text-base leading-relaxed mb-10 max-w-lg mx-auto">
+              Financing options may be discussed after your project estimate is completed.
             </p>
 
             {/* Photo Upload Section */}
