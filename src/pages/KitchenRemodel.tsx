@@ -439,8 +439,8 @@ const KitchenRemodel = () => {
                   "Lighting upgrade options",
                 ]}
                 image={luxuryKitchen}
-                beforeImg={beforeKitchen1}
-                afterImg={luxuryKitchen}
+                beforeImg={transformBefore3}
+                afterImg={transformAfter3}
                 onCTA={scrollToForm}
               />
             </AnimatedSection>
