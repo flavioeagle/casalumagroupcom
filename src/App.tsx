@@ -11,6 +11,8 @@ import Quote from "./pages/Quote";
 import HomeMaintenance from "./pages/HomeMaintenance";
 import JunkRemoval from "./pages/JunkRemoval";
 import LeadResponseSystem from "./pages/LeadResponseSystem";
+import KitchenRemodel from "./pages/KitchenRemodel";
+import KitchenRemodelThankYou from "./pages/KitchenRemodelThankYou";
 import NotFound from "./pages/NotFound";
 import LegalIndex from "./pages/legal/LegalIndex";
 import HomeMaintenanceAgreement from "./pages/legal/HomeMaintenanceAgreement";
