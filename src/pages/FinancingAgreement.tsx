@@ -264,7 +264,7 @@ const FinancingAgreement = () => {
             disabled={!canSubmit || loading}
             className="w-full bg-[#D4AF37] hover:bg-[#c9a22e] text-[#0B1F3A] font-bold h-14 rounded-lg uppercase tracking-wide text-base disabled:opacity-40"
           >
-            {loading ? "Submitting…" : "Continue to Financing Application"}
+            {loading ? "Submitting…" : "Continue to Secure Financing Application"}
             {!loading && <ArrowRight className="ml-2 w-4 h-4" />}
           </Button>
         </motion.form>
