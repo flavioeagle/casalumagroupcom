@@ -13,6 +13,7 @@ import JunkRemoval from "./pages/JunkRemoval";
 import LeadResponseSystem from "./pages/LeadResponseSystem";
 import KitchenRemodel from "./pages/KitchenRemodel";
 import KitchenRemodelThankYou from "./pages/KitchenRemodelThankYou";
+import FinancingNetwork from "./pages/FinancingNetwork";
 import NotFound from "./pages/NotFound";
 import LegalIndex from "./pages/legal/LegalIndex";
 import HomeMaintenanceAgreement from "./pages/legal/HomeMaintenanceAgreement";
@@ -45,6 +46,7 @@ const App = () => (
           <Route path="/legal/terms-privacy" element={<TermsPrivacy />} />
           <Route path="/legal/contractor-terms" element={<ContractorTerms />} />
           <Route path="/legal/service-scope" element={<ServiceScope />} />
+          <Route path="/financing" element={<FinancingNetwork />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
