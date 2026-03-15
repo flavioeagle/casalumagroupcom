@@ -125,17 +125,25 @@ const FinancingAgreement = () => {
             Agreement Submitted
           </h1>
           <p className="text-gray-600 mb-8">
-            Your project financing agreement has been received. Click below to continue to the financing application.
+            Your project agreement has been recorded. Please continue to the financing application.
           </p>
           <a
-            href="https://casalumagroup.com/financing/apply"
+            href="https://www.acornfinance.com/pre-qualify/?d=98Y1R&utm_medium=web_pre_qual_link_copy"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => {
+              if (typeof window !== "undefined" && (window as any).gtag) {
+                (window as any).gtag("event", "FinancingApplicationStarted");
+              }
+            }}
           >
             <Button className="bg-[#D4AF37] hover:bg-[#c9a22e] text-[#0B1F3A] font-bold h-14 px-10 rounded-lg uppercase tracking-wide text-base w-full">
-              Continue to Financing Application <ArrowRight className="ml-2 w-4 h-4" />
+              Continue to Secure Financing Application <ArrowRight className="ml-2 w-4 h-4" />
             </Button>
           </a>
+          <p className="text-xs text-gray-400 mt-3 text-center leading-relaxed">
+            You will now be redirected to our financing partner to check available loan options. This process does not impact your credit score.
+          </p>
           <Link to="/financing" className="block mt-4 text-sm text-gray-500 hover:text-[#D4AF37] transition-colors">
             ← Back to Financing
           </Link>
@@ -256,7 +264,7 @@ const FinancingAgreement = () => {
             disabled={!canSubmit || loading}
             className="w-full bg-[#D4AF37] hover:bg-[#c9a22e] text-[#0B1F3A] font-bold h-14 rounded-lg uppercase tracking-wide text-base disabled:opacity-40"
           >
-            {loading ? "Submitting…" : "Continue to Financing Application"}
+            {loading ? "Submitting…" : "Continue to Secure Financing Application"}
             {!loading && <ArrowRight className="ml-2 w-4 h-4" />}
           </Button>
         </motion.form>
