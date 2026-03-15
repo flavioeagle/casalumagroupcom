@@ -125,7 +125,7 @@ const FinancingAgreement = () => {
             Agreement Submitted
           </h1>
           <p className="text-gray-600 mb-8">
-            Your project financing agreement has been received. Click below to continue to the financing application.
+            Your project agreement has been recorded. Please continue to the financing application.
           </p>
           <a
             href="https://www.acornfinance.com/pre-qualify/?d=98Y1R&utm_medium=web_pre_qual_link_copy"
