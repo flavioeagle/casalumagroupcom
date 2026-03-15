@@ -10,6 +10,7 @@ const menuLinks = [
   { label: "Our Services", href: "/our-services" },
   { label: "Windows & Doors", href: "/windows" },
   { label: "Remodeling", href: "/remodel" },
+  { label: "Financing", href: "/financing" },
   { label: "Request Estimate", href: "/quote" },
   { label: "Book Your Service", href: "/quote", highlight: true },
 ];

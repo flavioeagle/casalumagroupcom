@@ -14,6 +14,7 @@ import LeadResponseSystem from "./pages/LeadResponseSystem";
 import KitchenRemodel from "./pages/KitchenRemodel";
 import KitchenRemodelThankYou from "./pages/KitchenRemodelThankYou";
 import FinancingNetwork from "./pages/FinancingNetwork";
+import FinancingAgreement from "./pages/FinancingAgreement";
 import NotFound from "./pages/NotFound";
 import LegalIndex from "./pages/legal/LegalIndex";
 import HomeMaintenanceAgreement from "./pages/legal/HomeMaintenanceAgreement";
@@ -47,6 +48,7 @@ const App = () => (
           <Route path="/legal/contractor-terms" element={<ContractorTerms />} />
           <Route path="/legal/service-scope" element={<ServiceScope />} />
           <Route path="/financing" element={<FinancingNetwork />} />
+          <Route path="/financing/agreement" element={<FinancingAgreement />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
