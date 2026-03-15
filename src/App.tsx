@@ -14,6 +14,7 @@ import LeadResponseSystem from "./pages/LeadResponseSystem";
 import KitchenRemodel from "./pages/KitchenRemodel";
 import KitchenRemodelThankYou from "./pages/KitchenRemodelThankYou";
 import FinancingNetwork from "./pages/FinancingNetwork";
+import FinancingAgreement from "./pages/FinancingAgreement";
 import NotFound from "./pages/NotFound";
 import LegalIndex from "./pages/legal/LegalIndex";
 import HomeMaintenanceAgreement from "./pages/legal/HomeMaintenanceAgreement";
