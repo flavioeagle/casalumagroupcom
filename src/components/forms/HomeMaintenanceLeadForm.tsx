@@ -70,7 +70,7 @@ export const HomeMaintenanceLeadForm = ({
 
     const leadData = {
       name: formData.fullName,
-      email: "lead@casalumagroup.com",
+      email: "contact@casalumagroup.com",
       phone: formData.phone,
       address: formData.zipCode ? `Zip: ${formData.zipCode}` : undefined,
       service_type: formData.planInterest
@@ -87,7 +87,7 @@ export const HomeMaintenanceLeadForm = ({
       const { error } = await supabase.functions.invoke("send-contact-form", {
         body: {
           name: formData.fullName,
-          email: "lead@casalumagroup.com", // Placeholder since email is sent to contact@
+          email: "contact@casalumagroup.com",
           phone: formData.phone,
           address: formData.zipCode ? `Zip: ${formData.zipCode}` : undefined,
           serviceType: formData.planInterest 
