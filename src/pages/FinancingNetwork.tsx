@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { useToast } from "@/hooks/use-toast";
 import { saveLead } from "@/lib/saveLead";
+import { supabase } from "@/integrations/supabase/client";
 import {
   ClipboardList,
   CreditCard,
@@ -108,30 +109,60 @@ const FinancingNetwork = () => {
     e.preventDefault();
     if (!hw.name || !hw.email || !hw.phone) return;
     setHwLoading(true);
+    const message = [
+      hw.budget ? `Estimated Budget: ${hw.budget}` : null,
+      hw.zip ? `Zip Code: ${hw.zip}` : null,
+    ].filter(Boolean).join("\n");
     await saveLead({
       name: hw.name, email: hw.email, phone: hw.phone,
-      address: hw.zip, service_type: hw.projectType,
-      message: `Budget: ${hw.budget}`,
+      address: hw.zip, service_type: hw.projectType || "Not specified",
+      message: message || undefined,
       form_source: "Financing Network – Homeowner",
     });
+    try {
+      await supabase.functions.invoke("send-contact-form", {
+        body: {
+          name: hw.name, email: hw.email, phone: hw.phone,
+          address: hw.zip || undefined,
+          serviceType: hw.projectType || "Not specified",
+          message: message || "No additional details provided.",
+          formSource: "New Homeowner Lead – CasaLuma Financing",
+        },
+      });
+    } catch (err) { console.error("Email send error:", err); }
     setHwLoading(false);
     setHwDone(true);
-    toast({ title: "Request received!", description: "Our team will contact you shortly." });
+    toast({ title: "Thank you!", description: "Your request has been received. Our team will contact you shortly." });
   };
 
   const submitContractor = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!ct.name || !ct.email || !ct.phone) return;
     setCtLoading(true);
+    const message = [
+      ct.company ? `Company: ${ct.company}` : null,
+      ct.services ? `Services: ${ct.services}` : null,
+      ct.experience ? `Experience: ${ct.experience}` : null,
+    ].filter(Boolean).join("\n");
     await saveLead({
       name: ct.name, email: ct.email, phone: ct.phone,
-      service_type: ct.services,
-      message: `Company: ${ct.company} | Experience: ${ct.experience}`,
+      service_type: ct.services || "Contractor Application",
+      message,
       form_source: "Financing Network – Contractor",
     });
+    try {
+      await supabase.functions.invoke("send-contact-form", {
+        body: {
+          name: ct.name, email: ct.email, phone: ct.phone,
+          serviceType: ct.services || "Contractor Application",
+          message: message || "No additional details provided.",
+          formSource: "New Contractor Partner Request – CasaLuma",
+        },
+      });
+    } catch (err) { console.error("Email send error:", err); }
     setCtLoading(false);
     setCtDone(true);
-    toast({ title: "Application received!", description: "We'll reach out soon." });
+    toast({ title: "Thank you!", description: "Your application has been received. Our team will contact you shortly." });
   };
 
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
