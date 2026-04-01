@@ -260,6 +260,14 @@ export const ContactSection = () => {
                 />
               </div>
 
+              {/* Honeypot — hidden from real users */}
+              <div className="absolute opacity-0 -z-10" style={{ position: "absolute", left: "-9999px" }} aria-hidden="true">
+                <Input
+                  id="website" name="website" tabIndex={-1} autoComplete="off"
+                  value={form.website} onChange={handleChange}
+                />
+              </div>
+
               {/* Submit */}
               <Button
                 type="submit" variant="gold" size="lg" disabled={loading}
