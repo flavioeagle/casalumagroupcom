@@ -34,6 +34,65 @@
 
   <body>
     <div id="root"></div>
+
+    <!-- Static SEO content for crawlers (hidden, rendered in DOM for indexing) -->
+    <noscript>
+      <h1>CasaLuma Group — Premium Kitchen Remodeling & Home Services in Atlanta, GA</h1>
+      <p>CasaLuma Group is Atlanta's premier kitchen remodeling and home renovation company. We specialize in kitchen remodeling, bathroom renovations, flooring installation, interior painting, and full home renovations across Marietta, Sandy Springs, Buckhead, Alpharetta, Roswell, and North Georgia.</p>
+      <h2>Our Services</h2>
+      <ul>
+        <li>Kitchen Remodeling — Custom cabinets, quartz countertops, modern layouts</li>
+        <li>Bathroom Remodeling — Full renovations, tile, vanities, fixtures</li>
+        <li>Flooring Installation — Hardwood, LVP, tile, laminate</li>
+        <li>Interior Painting — Professional painting services</li>
+        <li>Windows & Doors — Energy-efficient replacement windows</li>
+        <li>Full Home Renovation — Complete home transformations</li>
+      </ul>
+      <h2>Service Areas</h2>
+      <p>Serving Atlanta, Marietta, Sandy Springs, Buckhead, Alpharetta, Roswell, Duluth, Smyrna, Kennesaw, and surrounding areas in Georgia, North Carolina, South Carolina, and Tennessee.</p>
+      <p>Licensed & Insured. Free Estimates. Call (470) 833-8890 or email contact@casalumagroup.com</p>
+    </noscript>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HomeAndConstructionBusiness",
+      "name": "CasaLuma Group",
+      "description": "Premium kitchen remodeling, bathroom renovations, flooring installation, and home services in Atlanta, GA.",
+      "url": "https://casalumagroup.com",
+      "telephone": "+1-470-833-8890",
+      "email": "contact@casalumagroup.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Marietta",
+        "addressRegion": "GA",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Atlanta" },
+        { "@type": "City", "name": "Marietta" },
+        { "@type": "City", "name": "Sandy Springs" },
+        { "@type": "City", "name": "Buckhead" },
+        { "@type": "City", "name": "Alpharetta" },
+        { "@type": "City", "name": "Roswell" }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Home Remodeling Services",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kitchen Remodeling" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bathroom Remodeling" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Flooring Installation" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Interior Painting" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Windows & Doors" } }
+        ]
+      },
+      "priceRange": "$$-$$$$",
+      "sameAs": []
+    }
+    </script>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
