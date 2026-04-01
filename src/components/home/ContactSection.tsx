@@ -43,6 +43,7 @@ export const ContactSection = () => {
     budget: "",
     address: "",
     message: "",
+    website: "", // honeypot
   });
 
   const firstInputRef = useRef<HTMLInputElement>(null);
@@ -88,13 +89,14 @@ export const ContactSection = () => {
           serviceType: form.projectType || "Not specified",
           message: messageWithBudget,
           formSource: "Homepage Estimate Form",
+          website: form.website, // honeypot
         },
       });
 
       if (error) throw error;
 
       setSubmitted(true);
-      setForm({ name: "", phone: "", email: "", projectType: "", budget: "", address: "", message: "" });
+      setForm({ name: "", phone: "", email: "", projectType: "", budget: "", address: "", message: "", website: "" });
     } catch (error) {
       console.error("Form submission error:", error);
       toast({
@@ -255,6 +257,14 @@ export const ContactSection = () => {
                   value={form.message} onChange={handleChange}
                   placeholder="Tell us about your project…"
                   rows={4} className={`${inputClass} resize-none`}
+                />
+              </div>
+
+              {/* Honeypot — hidden from real users */}
+              <div className="absolute opacity-0 -z-10" style={{ position: "absolute", left: "-9999px" }} aria-hidden="true">
+                <Input
+                  id="website" name="website" tabIndex={-1} autoComplete="off"
+                  value={form.website} onChange={handleChange}
                 />
               </div>
 
