@@ -89,13 +89,14 @@ export const ContactSection = () => {
           serviceType: form.projectType || "Not specified",
           message: messageWithBudget,
           formSource: "Homepage Estimate Form",
+          website: form.website, // honeypot
         },
       });
 
       if (error) throw error;
 
       setSubmitted(true);
-      setForm({ name: "", phone: "", email: "", projectType: "", budget: "", address: "", message: "" });
+      setForm({ name: "", phone: "", email: "", projectType: "", budget: "", address: "", message: "", website: "" });
     } catch (error) {
       console.error("Form submission error:", error);
       toast({
