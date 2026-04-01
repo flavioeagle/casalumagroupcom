@@ -43,6 +43,7 @@ export const ContactSection = () => {
     budget: "",
     address: "",
     message: "",
+    website: "", // honeypot
   });
 
   const firstInputRef = useRef<HTMLInputElement>(null);
