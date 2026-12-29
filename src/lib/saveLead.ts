@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { getLeadOrigin } from "@/lib/leadOrigin";
 
 interface LeadData {
   name: string;
@@ -28,6 +29,8 @@ export const saveLead = async (data: LeadData) => {
       preferred_date: data.preferred_date || null,
       preferred_time: data.preferred_time || null,
       form_source: data.form_source,
+      // Lead origin: page URL, session UTMs, service taxonomy ID (city_id null for now)
+      ...getLeadOrigin(data.service_type),
     });
 
     if (error) {

@@ -1,6 +1,10 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
+import { captureUtmParams } from "./lib/leadOrigin";
+
+// Remember campaign tags from the landing URL for the rest of the session.
+captureUtmParams();
 
 const container = document.getElementById("root")!;
 

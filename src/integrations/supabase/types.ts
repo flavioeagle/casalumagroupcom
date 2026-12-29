@@ -17,6 +17,7 @@ export type Database = {
       leads: {
         Row: {
           address: string | null
+          city_id: string | null
           created_at: string
           email: string
           form_source: string
@@ -26,11 +27,17 @@ export type Database = {
           phone: string
           preferred_date: string | null
           preferred_time: string | null
+          service_id: string | null
           service_type: string | null
+          source_page: string | null
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
         }
         ComputedFields: never
         Insert: {
           address?: string | null
+          city_id?: string | null
           created_at?: string
           email: string
           form_source: string
@@ -40,10 +47,16 @@ export type Database = {
           phone: string
           preferred_date?: string | null
           preferred_time?: string | null
+          service_id?: string | null
           service_type?: string | null
+          source_page?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
         }
         Update: {
           address?: string | null
+          city_id?: string | null
           created_at?: string
           email?: string
           form_source?: string
@@ -53,7 +66,12 @@ export type Database = {
           phone?: string
           preferred_date?: string | null
           preferred_time?: string | null
+          service_id?: string | null
           service_type?: string | null
+          source_page?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
         }
         Relationships: []
       }

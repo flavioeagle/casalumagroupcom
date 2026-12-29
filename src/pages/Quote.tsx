@@ -17,15 +17,9 @@ import { ArrowRight, Phone, Mail, MapPin, Shield, Clock, Star, CheckCircle } fro
 import { supabase } from "@/integrations/supabase/client";
 import { SmsConsentDisclaimer } from "@/components/forms/SmsConsentDisclaimer";
 import { saveLead } from "@/lib/saveLead";
+import { PROJECT_TYPE_LABELS } from "@/lib/leadOrigin";
 
-const projectTypes = [
-  "Kitchen Remodeling",
-  "Bathroom Remodeling",
-  "Flooring Installation",
-  "Interior Painting",
-  "Windows & Doors",
-  "Full Home Renovation",
-];
+const projectTypes = PROJECT_TYPE_LABELS;
 
 const budgetRanges = [
   "Under $5,000",
