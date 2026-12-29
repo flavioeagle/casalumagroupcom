@@ -16,6 +16,7 @@ import KitchenRemodelThankYou from "./pages/KitchenRemodelThankYou";
 import FinancingNetwork from "./pages/FinancingNetwork";
 import FinancingAgreement from "./pages/FinancingAgreement";
 import NotFound from "./pages/NotFound";
+import { RouteHead } from "./seo/RouteHead";
 import LegalIndex from "./pages/legal/LegalIndex";
 import HomeMaintenanceAgreement from "./pages/legal/HomeMaintenanceAgreement";
 import TermsPrivacy from "./pages/legal/TermsPrivacy";
@@ -24,37 +25,44 @@ import ServiceScope from "./pages/legal/ServiceScope";
 
 const queryClient = new QueryClient();
 
-const App = () => (
+// Everything below the router. The browser wraps it in BrowserRouter (App);
+// the build-time prerender wraps it in StaticRouter (src/entry-server.tsx).
+export const AppShell = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/services" element={<OurServices />} />
-          <Route path="/our-services" element={<OurServices />} />
-          <Route path="/windows" element={<Windows />} />
-          <Route path="/remodel" element={<Remodel />} />
-          <Route path="/quote" element={<Quote />} />
-          <Route path="/home-maintenance" element={<HomeMaintenance />} />
-          <Route path="/junk-removal" element={<JunkRemoval />} />
-          <Route path="/kitchen-remodel" element={<KitchenRemodel />} />
-          <Route path="/kitchen-remodel/thank-you" element={<KitchenRemodelThankYou />} />
-          <Route path="/lrs" element={<LeadResponseSystem />} />
-          <Route path="/legal" element={<LegalIndex />} />
-          <Route path="/legal/home-maintenance-agreement" element={<HomeMaintenanceAgreement />} />
-          <Route path="/legal/terms-privacy" element={<TermsPrivacy />} />
-          <Route path="/legal/contractor-terms" element={<ContractorTerms />} />
-          <Route path="/legal/service-scope" element={<ServiceScope />} />
-          <Route path="/financing" element={<FinancingNetwork />} />
-          <Route path="/financing/agreement" element={<FinancingAgreement />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
+      <RouteHead />
+      <Routes>
+        <Route path="/" element={<Index />} />
+        <Route path="/services" element={<OurServices />} />
+        <Route path="/our-services" element={<OurServices />} />
+        <Route path="/windows" element={<Windows />} />
+        <Route path="/remodel" element={<Remodel />} />
+        <Route path="/quote" element={<Quote />} />
+        <Route path="/home-maintenance" element={<HomeMaintenance />} />
+        <Route path="/junk-removal" element={<JunkRemoval />} />
+        <Route path="/kitchen-remodel" element={<KitchenRemodel />} />
+        <Route path="/kitchen-remodel/thank-you" element={<KitchenRemodelThankYou />} />
+        <Route path="/lrs" element={<LeadResponseSystem />} />
+        <Route path="/legal" element={<LegalIndex />} />
+        <Route path="/legal/home-maintenance-agreement" element={<HomeMaintenanceAgreement />} />
+        <Route path="/legal/terms-privacy" element={<TermsPrivacy />} />
+        <Route path="/legal/contractor-terms" element={<ContractorTerms />} />
+        <Route path="/legal/service-scope" element={<ServiceScope />} />
+        <Route path="/financing" element={<FinancingNetwork />} />
+        <Route path="/financing/agreement" element={<FinancingAgreement />} />
+        {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </TooltipProvider>
   </QueryClientProvider>
+);
+
+const App = () => (
+  <BrowserRouter>
+    <AppShell />
+  </BrowserRouter>
 );
 
 export default App;

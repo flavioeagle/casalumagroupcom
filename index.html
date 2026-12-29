@@ -3,39 +3,52 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CasaLuma Group | Kitchen Remodeling & Home Services Atlanta, GA</title>
-    <meta name="description" content="Atlanta's premier kitchen remodeling and home services company. Expert kitchen renovations, bathroom remodeling, flooring installation, and painting. Licensed & insured. Free estimates in Marietta, Sandy Springs, Buckhead & North Georgia." />
+    <!-- Per-route tags. Each prerendered page gets its own copy of this block from src/seo/routes.ts. -->
+    <!--seo:start-->
+    <title>CasaLuma Group | Kitchen Remodeling &amp; Home Services Atlanta, GA</title>
+    <meta name="description" content="Atlanta's premier kitchen remodeling and home services company. Expert kitchen renovations, bathroom remodeling, flooring installation, and painting. Licensed &amp; insured. Free estimates in Marietta, Sandy Springs, Buckhead &amp; North Georgia." />
+    <link rel="canonical" href="https://www.casalumagroup.com/" />
+    <meta property="og:title" content="CasaLuma Group | Kitchen Remodeling &amp; Home Services Atlanta, GA" />
+    <meta property="og:description" content="Premium kitchen remodeling, bathroom renovations, flooring &amp; painting in Atlanta, GA. Licensed &amp; insured. Fixed-price estimates. Serving Marietta, Sandy Springs, Buckhead &amp; North Georgia." />
+    <meta property="og:url" content="https://www.casalumagroup.com/" />
+    <meta name="twitter:title" content="CasaLuma Group | Kitchen Remodeling Atlanta, GA" />
+    <meta name="twitter:description" content="Premium kitchen remodeling &amp; home services in Atlanta. Licensed, insured, fixed-price estimates." />
+    <!--seo:end-->
     <meta name="author" content="CasaLuma Group" />
     <meta name="keywords" content="kitchen remodeling Atlanta GA, bathroom remodeling Atlanta, home remodeling Marietta GA, flooring installation Atlanta, interior painting Atlanta, home renovation North Georgia, kitchen cabinets Atlanta, quartz countertops Atlanta" />
     <meta name="geo.region" content="US-GA" />
     <meta name="geo.placename" content="Atlanta" />
 
-    <meta property="og:title" content="CasaLuma Group | Kitchen Remodeling & Home Services Atlanta, GA" />
-    <meta property="og:description" content="Premium kitchen remodeling, bathroom renovations, flooring & painting in Atlanta, GA. Licensed & insured. Fixed-price estimates. Serving Marietta, Sandy Springs, Buckhead & North Georgia." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://casalumagroup.com" />
     <meta property="og:image" content="https://casalumagroup.com/og-image.jpg" />
     <meta property="og:site_name" content="CasaLuma Group" />
     <meta property="og:locale" content="en_US" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@CasaLumaGroup" />
-    <meta name="twitter:title" content="CasaLuma Group | Kitchen Remodeling Atlanta, GA" />
-    <meta name="twitter:description" content="Premium kitchen remodeling & home services in Atlanta. Licensed, insured, fixed-price estimates." />
     <meta name="twitter:image" content="https://casalumagroup.com/og-image.jpg" />
     
     <!-- Professional Brand Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <link rel="canonical" href="https://casalumagroup.com" />
   </head>
 
   <body>
     <div id="root"></div>
+    <!-- Prerendered HTML is only valid for its own URL; when the host falls back to another page's file, start from an empty root. -->
+    <script>
+      (function () {
+        var root = document.getElementById("root");
+        var page = root.getAttribute("data-prerendered");
+        if (page === null) return;
+        var current = location.pathname.replace(/\/+$/, "") || "/";
+        if (current !== page) root.innerHTML = "";
+      })();
+    </script>
 
-    <!-- Static SEO content for crawlers (hidden, rendered in DOM for indexing) -->
+    <!-- Fallback content for pages served without prerendered HTML; the prerender drops it from pages that carry their real content. -->
+    <!--noscript-fallback:start-->
     <noscript>
       <h1>CasaLuma Group — Premium Kitchen Remodeling & Home Services in Atlanta, GA</h1>
       <p>CasaLuma Group is Atlanta's premier kitchen remodeling and home renovation company. We specialize in kitchen remodeling, bathroom renovations, flooring installation, interior painting, and full home renovations across Marietta, Sandy Springs, Buckhead, Alpharetta, Roswell, and North Georgia.</p>
@@ -52,6 +65,7 @@
       <p>Serving Atlanta, Marietta, Sandy Springs, Buckhead, Alpharetta, Roswell, Duluth, Smyrna, Kennesaw, and surrounding areas in Georgia, North Carolina, South Carolina, and Tennessee.</p>
       <p>Licensed & Insured. Free Estimates. Call (470) 833-8890 or email contact@casalumagroup.com</p>
     </noscript>
+    <!--noscript-fallback:end-->
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">

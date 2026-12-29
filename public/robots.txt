@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /lrs
 
-Sitemap: https://casalumagroup.com/sitemap.xml
+Sitemap: https://www.casalumagroup.com/sitemap.xml
