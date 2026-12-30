@@ -16,7 +16,8 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { saveLead } from "@/lib/saveLead";
 import { SmsConsentDisclaimer } from "@/components/forms/SmsConsentDisclaimer";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { kitchenCities } from "@/data/kitchenCities";
 import {
   ArrowRight,
   Shield,
@@ -30,6 +31,7 @@ import {
   Check,
   CreditCard,
   TrendingDown,
+  MapPin,
 } from "lucide-react";
 
 import heroKitchen from "@/assets/landing/hero-kitchen.jpg";
@@ -471,8 +473,33 @@ const KitchenRemodel = () => {
         </div>
       </section>
 
+      {/* ── SERVICE AREAS ── */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
+          <AnimatedSection className="max-w-4xl mx-auto text-center">
+            <span className="text-gold text-sm font-semibold tracking-[0.2em] uppercase mb-4 block">Service Areas</span>
+            <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mb-10">
+              Kitchen Remodeling Near You
+            </h2>
+            <ul className="grid grid-cols-2 md:grid-cols-5 gap-3">
+              {kitchenCities.map((city) => (
+                <li key={city.slug}>
+                  <Link
+                    to={`/kitchen-remodel/${city.slug}`}
+                    className="flex items-center justify-center gap-2 rounded-lg border border-gold/20 px-3 py-3 text-foreground hover:border-gold/50 hover:text-gold transition-colors"
+                  >
+                    <MapPin className="w-4 h-4 text-gold shrink-0" />
+                    {city.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </AnimatedSection>
+        </div>
+      </section>
+
       {/* ── LEAD FORM ── */}
-      <section ref={formRef} id="kitchen-form" className="py-20 bg-background scroll-mt-20">
+      <section ref={formRef} id="kitchen-form" className="py-20 bg-background-deep scroll-mt-20">
         <div className="container mx-auto px-4">
           <AnimatedSection className="text-center mb-12">
             <span className="text-gold text-sm font-semibold tracking-[0.2em] uppercase mb-4 block">Get Started</span>

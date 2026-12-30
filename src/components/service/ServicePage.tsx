@@ -10,7 +10,7 @@ import { SITE_URL } from "@/seo/routes";
 
 const QUOTE_URL = "/quote#quote-form";
 
-const Reveal = ({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) => (
+export const Reveal = ({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) => (
   <motion.div
     className={className}
     initial={{ opacity: 0, y: 24 }}
@@ -22,11 +22,11 @@ const Reveal = ({ children, className = "", delay = 0 }: { children: ReactNode; 
   </motion.div>
 );
 
-const Eyebrow = ({ children }: { children: ReactNode }) => (
+export const Eyebrow = ({ children }: { children: ReactNode }) => (
   <span className="text-gold text-sm font-medium tracking-[0.2em] uppercase mb-4 block">{children}</span>
 );
 
-const Photo = ({
+export const Photo = ({
   photo,
   badge,
   badgeGold,

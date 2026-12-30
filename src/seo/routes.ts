@@ -4,13 +4,15 @@
  * it is listed in sitemap.xml. Used by the browser (RouteHead), the build
  * (scripts/prerender.ts) and the dev server (/sitemap.xml).
  *
- * Keep this file free of React, DOM and "@/" imports: vite.config.ts loads it in Node.
+ * Keep this file (and what it imports) free of React, DOM and "@/" imports: vite.config.ts loads it in Node.
  *
  * Adding a page: add its <Route> in src/App.tsx and one entry here.
  * Adding a family of pages (e.g. /kitchen-remodel/:city): add ONE parametrised
  * <Route> in src/App.tsx and generate one entry per concrete URL here, e.g.
  *   ...cities.map((c) => ({ path: `/kitchen-remodel/${c.slug}`, title: ..., description: ..., sitemap: {...} }))
  */
+
+import { kitchenCities } from "../data/kitchenCities";
 
 export const SITE_URL = "https://www.casalumagroup.com";
 
@@ -75,6 +77,12 @@ export const seoRoutes: SeoRoute[] = [
       "Kitchen remodeling packages from CasaLuma Group: cabinets, quartz countertops and full kitchen remodeling. Serving North Georgia and Western North Carolina. Get a free kitchen estimate.",
     sitemap: { changefreq: "monthly", priority: "0.9" },
   },
+  ...kitchenCities.map((city) => ({
+    path: `/kitchen-remodel/${city.slug}`,
+    title: `Kitchen Remodeling in ${city.name}, GA | CasaLuma Group`,
+    description: city.metaDescription,
+    sitemap: { changefreq: "monthly", priority: "0.7" },
+  })),
   {
     path: "/kitchen-remodel/thank-you",
     title: "Thank You — Kitchen Consultation Request Received | CasaLuma Group",
