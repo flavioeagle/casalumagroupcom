@@ -17,6 +17,7 @@ import { countertopCities } from "../data/countertopCities";
 import { flooringCities } from "../data/flooringCities";
 import { kitchenCities } from "../data/kitchenCities";
 import { tileCities } from "../data/tileCities";
+import { paintingCities } from "../data/paintingCities";
 
 export const SITE_URL = "https://www.casalumagroup.com";
 
@@ -153,6 +154,12 @@ export const seoRoutes: SeoRoute[] = [
       "Interior painting in Marietta and Greater Atlanta: walls, ceilings, trim and doors, with patching and priming done before the first coat. Free estimate.",
     sitemap: { changefreq: "monthly", priority: "0.8" },
   },
+  ...paintingCities.map((city) => ({
+    path: `/painting/${city.slug}`,
+    title: `Interior Painting in ${city.name}, GA | CasaLuma Group`,
+    description: city.metaDescription,
+    sitemap: { changefreq: "monthly", priority: "0.7" },
+  })),
   {
     path: "/drywall-repairs",
     title: "Drywall Installation & Repairs in Marietta & Atlanta, GA | CasaLuma Group",
