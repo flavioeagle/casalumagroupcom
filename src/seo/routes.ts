@@ -13,6 +13,7 @@
  */
 
 import { bathroomCities } from "../data/bathroomCities";
+import { countertopCities } from "../data/countertopCities";
 import { kitchenCities } from "../data/kitchenCities";
 
 export const SITE_URL = "https://www.casalumagroup.com";
@@ -111,6 +112,12 @@ export const seoRoutes: SeoRoute[] = [
       "Granite and quartz countertops for kitchens, islands and vanities in Marietta and Greater Atlanta. Templated to your cabinets and professionally installed. Free estimate.",
     sitemap: { changefreq: "monthly", priority: "0.8" },
   },
+  ...countertopCities.map((city) => ({
+    path: `/countertops/${city.slug}`,
+    title: `Granite & Quartz Countertops in ${city.name}, GA | CasaLuma Group`,
+    description: city.metaDescription,
+    sitemap: { changefreq: "monthly", priority: "0.7" },
+  })),
   {
     path: "/flooring",
     title: "Flooring Installation in Marietta & Atlanta, GA | CasaLuma Group",
