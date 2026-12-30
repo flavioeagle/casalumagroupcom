@@ -16,6 +16,7 @@ import BathroomRemodelCity from "./pages/BathroomRemodelCity";
 import KitchenRemodelCity from "./pages/KitchenRemodelCity";
 import KitchenRemodelThankYou from "./pages/KitchenRemodelThankYou";
 import CountertopsCity from "./pages/CountertopsCity";
+import FlooringCity from "./pages/FlooringCity";
 import FinancingNetwork from "./pages/FinancingNetwork";
 import FinancingAgreement from "./pages/FinancingAgreement";
 import NotFound from "./pages/NotFound";
@@ -54,6 +55,7 @@ export const AppShell = () => (
         <Route path="/countertops" element={<ServicePage id="countertops" />} />
         <Route path="/countertops/:city" element={<CountertopsCity />} />
         <Route path="/flooring" element={<ServicePage id="flooring" />} />
+        <Route path="/flooring/:city" element={<FlooringCity />} />
         <Route path="/tile-porcelain" element={<ServicePage id="tile-porcelain" />} />
         <Route path="/painting" element={<ServicePage id="painting" />} />
         <Route path="/drywall-repairs" element={<ServicePage id="drywall-repairs" />} />

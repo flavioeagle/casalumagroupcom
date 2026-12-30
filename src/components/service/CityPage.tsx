@@ -33,13 +33,13 @@ export interface CityPageProps {
     /** "Get Free Kitchen Estimate" */
     estimateLabel: string;
   };
-  hero: { image: { src: string; alt: string }; tagline: string; badges: string[] };
+  hero: { image?: { src: string; alt: string }; tagline: string; badges: string[] };
   /** Card beside the local intro. */
   introAside: { heading: string; items: string[]; pins?: boolean };
   /** Packages or scope: the shared, non-local part of the offer. */
   offer: ReactNode;
   process: { heading: string; steps: { title: string; text: string }[] };
-  photos: { heading: string; intro: string; content: ReactNode };
+  photos?: { heading: string; intro: string; content: ReactNode };
   relatedHeading: string;
   professionals: { question: string; link: string };
   closing: { heading: string; text: string };
@@ -91,9 +91,9 @@ export const CityPage = ({
       })}
 
       {/* Hero */}
-      <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden bg-background">
         <div className="absolute inset-0">
-          <img src={hero.image.src} alt={hero.image.alt} className="w-full h-full object-cover" />
+          {hero.image && <img src={hero.image.src} alt={hero.image.alt} className="w-full h-full object-cover" />}
           <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/80 to-background" />
         </div>
         <div className="relative z-10 container mx-auto px-4 pt-36 pb-20 text-center">
@@ -190,17 +190,19 @@ export const CityPage = ({
         </div>
       </section>
 
-      {/* Real project photos */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <Reveal className="text-center mb-12 max-w-2xl mx-auto">
-            <Eyebrow>Our Work</Eyebrow>
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">{photos.heading}</h2>
-            <p className="text-foreground-muted text-lg">{photos.intro}</p>
-          </Reveal>
-          {photos.content}
-        </div>
-      </section>
+      {/* Real project photos, when the service has a real gallery. */}
+      {photos && (
+        <section className="py-20 bg-background">
+          <div className="container mx-auto px-4">
+            <Reveal className="text-center mb-12 max-w-2xl mx-auto">
+              <Eyebrow>Our Work</Eyebrow>
+              <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">{photos.heading}</h2>
+              <p className="text-foreground-muted text-lg">{photos.intro}</p>
+            </Reveal>
+            {photos.content}
+          </div>
+        </section>
+      )}
 
       {/* FAQ: native <details> so answers are in the prerendered HTML */}
       <section className="py-20 bg-background-deep">

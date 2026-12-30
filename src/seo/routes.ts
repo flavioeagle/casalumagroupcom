@@ -14,6 +14,7 @@
 
 import { bathroomCities } from "../data/bathroomCities";
 import { countertopCities } from "../data/countertopCities";
+import { flooringCities } from "../data/flooringCities";
 import { kitchenCities } from "../data/kitchenCities";
 
 export const SITE_URL = "https://www.casalumagroup.com";
@@ -125,6 +126,12 @@ export const seoRoutes: SeoRoute[] = [
       "Luxury vinyl plank flooring installation and flooring repairs in Marietta and Greater Atlanta, with subfloor preparation, baseboards and transitions. Free estimate.",
     sitemap: { changefreq: "monthly", priority: "0.8" },
   },
+  ...flooringCities.map((city) => ({
+    path: `/flooring/${city.slug}`,
+    title: `Flooring Installation in ${city.name}, GA | CasaLuma Group`,
+    description: city.metaDescription,
+    sitemap: { changefreq: "monthly", priority: "0.7" },
+  })),
   {
     path: "/tile-porcelain",
     title: "Tile & Porcelain Installation in Marietta & Atlanta, GA | CasaLuma Group",
