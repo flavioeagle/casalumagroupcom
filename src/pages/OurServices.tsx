@@ -466,6 +466,27 @@ const OurServices = () => {
               ))}
             </div>
 
+            <div className="flex flex-wrap gap-3 mb-10">
+              {[
+                { to: "/kitchen-remodel", label: "Kitchen Remodeling" },
+                { to: "/bathroom-remodel", label: "Bathroom Remodeling" },
+                { to: "/countertops", label: "Countertops" },
+                { to: "/flooring", label: "Flooring Installation" },
+                { to: "/tile-porcelain", label: "Tile & Porcelain Installation" },
+                { to: "/painting", label: "Interior Painting" },
+                { to: "/drywall-repairs", label: "Drywall & Repairs" },
+                { to: "/windows", label: "Windows & Doors" },
+              ].map((page) => (
+                <Link
+                  key={page.to}
+                  to={page.to}
+                  className="rounded-full border border-gold/50 px-4 py-2 text-sm font-medium text-background-deep hover:bg-gold/10 transition-colors"
+                >
+                  {page.label}
+                </Link>
+              ))}
+            </div>
+
             <Button variant="gold" size="lg" asChild>
               <Link to="/remodel">Request Remodeling Quote</Link>
             </Button>

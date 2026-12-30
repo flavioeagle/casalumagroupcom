@@ -83,6 +83,48 @@ export const seoRoutes: SeoRoute[] = [
     noindex: true,
   },
   {
+    path: "/bathroom-remodel",
+    title: "Bathroom Remodeling in Marietta & Atlanta, GA | CasaLuma Group",
+    description:
+      "Bathroom remodeling in Marietta and Greater Atlanta: tub and shower surrounds, walk-in shower conversions, vanities and flooring. Projects from $8,000 to $25,000. Free estimate.",
+    sitemap: { changefreq: "monthly", priority: "0.8" },
+  },
+  {
+    path: "/countertops",
+    title: "Granite & Quartz Countertops in Marietta & Atlanta, GA | CasaLuma Group",
+    description:
+      "Granite and quartz countertops for kitchens, islands and vanities in Marietta and Greater Atlanta. Templated to your cabinets and professionally installed. Free estimate.",
+    sitemap: { changefreq: "monthly", priority: "0.8" },
+  },
+  {
+    path: "/flooring",
+    title: "Flooring Installation in Marietta & Atlanta, GA | CasaLuma Group",
+    description:
+      "Luxury vinyl plank flooring installation and flooring repairs in Marietta and Greater Atlanta, with subfloor preparation, baseboards and transitions. Free estimate.",
+    sitemap: { changefreq: "monthly", priority: "0.8" },
+  },
+  {
+    path: "/tile-porcelain",
+    title: "Tile & Porcelain Installation in Marietta & Atlanta, GA | CasaLuma Group",
+    description:
+      "Tile and porcelain installation in Marietta and Greater Atlanta: kitchen backsplashes, waterproofed showers and bathroom floors, with the layout planned first. Free estimate.",
+    sitemap: { changefreq: "monthly", priority: "0.8" },
+  },
+  {
+    path: "/painting",
+    title: "Interior Painting in Marietta & Atlanta, GA | CasaLuma Group",
+    description:
+      "Interior painting in Marietta and Greater Atlanta: walls, ceilings, trim and doors, with patching and priming done before the first coat. Free estimate.",
+    sitemap: { changefreq: "monthly", priority: "0.8" },
+  },
+  {
+    path: "/drywall-repairs",
+    title: "Drywall Installation & Repairs in Marietta & Atlanta, GA | CasaLuma Group",
+    description:
+      "Drywall repairs in Marietta and Greater Atlanta: holes, cracks, water damage and texture matching, finished ready for paint. Projects from $500 to $3,000. Free estimate.",
+    sitemap: { changefreq: "monthly", priority: "0.8" },
+  },
+  {
     path: "/windows",
     title: "Windows & Doors in Atlanta, GA | CasaLuma Group",
     description:

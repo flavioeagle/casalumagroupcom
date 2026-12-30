@@ -5,3 +5,4 @@
 - Canonical host is the `SITE_URL` constant in `src/seo/routes.ts` (the www host; apex redirects to it).
 - Code reachable from `AppShell` must render in Node: touch `window`, `document` and storage only inside effects or event handlers. Why: prerender runs the pages without a browser, and render output must match the browser's first render for hydration.
 - Keep the `<!--seo:start-->…<!--seo:end-->` block and the empty `<div id="root"></div>` in `index.html` intact: the prerender replaces both.
+- Service pages (`/bathroom-remodel`, `/windows`, …) are one template, `src/components/service/ServicePage.tsx`, fed by one content entry each in `src/data/servicePages.ts`; a new service page is a content entry, a `<Route>` and a `src/seo/routes.ts` entry, not a new page component. Why: structure, Service JSON-LD and internal links stay identical across services; `servicePages.test.ts` enforces the approved-price rule.

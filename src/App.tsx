@@ -16,6 +16,7 @@ import KitchenRemodelThankYou from "./pages/KitchenRemodelThankYou";
 import FinancingNetwork from "./pages/FinancingNetwork";
 import FinancingAgreement from "./pages/FinancingAgreement";
 import NotFound from "./pages/NotFound";
+import { ServicePage } from "./components/service/ServicePage";
 import { RouteHead } from "./seo/RouteHead";
 import LegalIndex from "./pages/legal/LegalIndex";
 import HomeMaintenanceAgreement from "./pages/legal/HomeMaintenanceAgreement";
@@ -44,6 +45,12 @@ export const AppShell = () => (
         <Route path="/junk-removal" element={<JunkRemoval />} />
         <Route path="/kitchen-remodel" element={<KitchenRemodel />} />
         <Route path="/kitchen-remodel/thank-you" element={<KitchenRemodelThankYou />} />
+        <Route path="/bathroom-remodel" element={<ServicePage id="bathroom-remodel" />} />
+        <Route path="/countertops" element={<ServicePage id="countertops" />} />
+        <Route path="/flooring" element={<ServicePage id="flooring" />} />
+        <Route path="/tile-porcelain" element={<ServicePage id="tile-porcelain" />} />
+        <Route path="/painting" element={<ServicePage id="painting" />} />
+        <Route path="/drywall-repairs" element={<ServicePage id="drywall-repairs" />} />
         <Route path="/lrs" element={<LeadResponseSystem />} />
         <Route path="/legal" element={<LegalIndex />} />
         <Route path="/legal/home-maintenance-agreement" element={<HomeMaintenanceAgreement />} />
