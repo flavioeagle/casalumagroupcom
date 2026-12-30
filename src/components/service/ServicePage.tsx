@@ -9,6 +9,7 @@ import { SERVICE_CITIES, getServicePage, serviceLinks, type ServicePhoto } from 
 import { bathroomCities } from "@/data/bathroomCities";
 import { countertopCities } from "@/data/countertopCities";
 import { flooringCities } from "@/data/flooringCities";
+import { tileCities } from "@/data/tileCities";
 import { SITE_URL } from "@/seo/routes";
 
 /** Services that have city pages: their service-areas block links to them. */
@@ -16,6 +17,7 @@ const CITY_PAGES: Record<string, { slug: string; name: string }[]> = {
   "/bathroom-remodel": bathroomCities,
   "/countertops": countertopCities,
   "/flooring": flooringCities,
+  "/tile-porcelain": tileCities,
 };
 
 const QUOTE_URL = "/quote#quote-form";

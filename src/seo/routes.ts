@@ -16,6 +16,7 @@ import { bathroomCities } from "../data/bathroomCities";
 import { countertopCities } from "../data/countertopCities";
 import { flooringCities } from "../data/flooringCities";
 import { kitchenCities } from "../data/kitchenCities";
+import { tileCities } from "../data/tileCities";
 
 export const SITE_URL = "https://www.casalumagroup.com";
 
@@ -139,6 +140,12 @@ export const seoRoutes: SeoRoute[] = [
       "Tile and porcelain installation in Marietta and Greater Atlanta: kitchen backsplashes, waterproofed showers and bathroom floors, with the layout planned first. Free estimate.",
     sitemap: { changefreq: "monthly", priority: "0.8" },
   },
+  ...tileCities.map((city) => ({
+    path: `/tile-porcelain/${city.slug}`,
+    title: `Tile & Porcelain Installation in ${city.name}, GA | CasaLuma Group`,
+    description: city.metaDescription,
+    sitemap: { changefreq: "monthly", priority: "0.7" },
+  })),
   {
     path: "/painting",
     title: "Interior Painting in Marietta & Atlanta, GA | CasaLuma Group",
