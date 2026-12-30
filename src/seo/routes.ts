@@ -19,6 +19,7 @@ import { kitchenCities } from "../data/kitchenCities";
 import { tileCities } from "../data/tileCities";
 import { paintingCities } from "../data/paintingCities";
 import { drywallCities } from "../data/drywallCities";
+import { renovationCities } from "../data/renovationCities";
 
 export const SITE_URL = "https://www.casalumagroup.com";
 
@@ -46,6 +47,12 @@ const servicesHead = {
     "Explore CasaLuma Group's home and business services in Atlanta, GA: cleaning, windows & doors, remodeling and outdoor care. Request your quote online.",
 };
 
+const remodelHead = {
+  title: "Home Remodeling & Flooring Services | CasaLuma Group",
+  description:
+    "Remodeling and flooring services from CasaLuma Group: LVP flooring, professional painting, kitchen and bathroom upgrades, custom carpentry, accent walls and backsplash installation.",
+};
+
 export const seoRoutes: SeoRoute[] = [
   {
     path: "/",
@@ -71,11 +78,21 @@ export const seoRoutes: SeoRoute[] = [
   },
   {
     path: "/remodel",
-    title: "Home Remodeling & Flooring Services | CasaLuma Group",
-    description:
-      "Remodeling and flooring services from CasaLuma Group: LVP flooring, professional painting, kitchen and bathroom upgrades, custom carpentry, accent walls and backsplash installation.",
+    ...remodelHead,
     sitemap: { changefreq: "monthly", priority: "0.9" },
   },
+  // Redirects to /remodel in the browser; its city pages live under it.
+  {
+    path: "/full-renovation",
+    ...remodelHead,
+    canonicalPath: "/remodel",
+  },
+  ...renovationCities.map((city) => ({
+    path: `/full-renovation/${city.slug}`,
+    title: `Full Home Renovation in ${city.name}, GA | CasaLuma Group`,
+    description: city.metaDescription,
+    sitemap: { changefreq: "monthly", priority: "0.7" },
+  })),
   {
     path: "/kitchen-remodel",
     title: "Kitchen Remodeling Packages | CasaLuma Group",

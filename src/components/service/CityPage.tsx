@@ -32,6 +32,8 @@ export interface CityPageProps {
     path: string;
     /** "Get Free Kitchen Estimate" */
     estimateLabel: string;
+    /** Mother page, when it is not at `path` (Full Home Renovation -> /remodel). */
+    mother?: { path: string; label: string };
   };
   hero: { image?: { src: string; alt: string }; tagline: string; badges: string[] };
   /** Card beside the local intro. */
@@ -40,6 +42,8 @@ export interface CityPageProps {
   offer: ReactNode;
   process: { heading: string; steps: { title: string; text: string }[] };
   photos?: { heading: string; intro: string; content: ReactNode };
+  /** A complete gallery section with its own heading, used instead of `photos`. */
+  gallery?: ReactNode;
   relatedHeading: string;
   professionals: { question: string; link: string };
   closing: { heading: string; text: string };
@@ -55,6 +59,7 @@ export const CityPage = ({
   offer,
   process,
   photos,
+  gallery,
   relatedHeading,
   professionals,
   closing,
@@ -204,6 +209,8 @@ export const CityPage = ({
         </section>
       )}
 
+      {gallery}
+
       {/* FAQ: native <details> so answers are in the prerendered HTML */}
       <section className="py-20 bg-background-deep">
         <div className="container mx-auto px-4 max-w-3xl">
@@ -250,8 +257,8 @@ export const CityPage = ({
                 ))}
               </ul>
               <p className="mt-6">
-                <Link to={service.path} className="text-gold hover:underline">
-                  See the full {service.name} page
+                <Link to={service.mother?.path ?? service.path} className="text-gold hover:underline">
+                  {service.mother?.label ?? `See the full ${service.name} page`}
                 </Link>
               </p>
             </Reveal>

@@ -20,6 +20,8 @@ import FlooringCity from "./pages/FlooringCity";
 import TilePorcelainCity from "./pages/TilePorcelainCity";
 import PaintingCity from "./pages/PaintingCity";
 import DrywallCity from "./pages/DrywallCity";
+import FullRenovationCity from "./pages/FullRenovationCity";
+import FullRenovationRedirect from "./pages/FullRenovationRedirect";
 import FinancingNetwork from "./pages/FinancingNetwork";
 import FinancingAgreement from "./pages/FinancingAgreement";
 import NotFound from "./pages/NotFound";
@@ -47,6 +49,8 @@ export const AppShell = () => (
         <Route path="/our-services" element={<OurServices />} />
         <Route path="/windows" element={<Windows />} />
         <Route path="/remodel" element={<Remodel />} />
+        <Route path="/full-renovation" element={<FullRenovationRedirect />} />
+        <Route path="/full-renovation/:city" element={<FullRenovationCity />} />
         <Route path="/quote" element={<Quote />} />
         <Route path="/home-maintenance" element={<HomeMaintenance />} />
         <Route path="/junk-removal" element={<JunkRemoval />} />

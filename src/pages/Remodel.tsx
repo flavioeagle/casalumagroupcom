@@ -4,6 +4,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { 
   ArrowRight, 
+  MapPin,
   Paintbrush, 
   Square, 
   Hammer, 
@@ -13,6 +14,7 @@ import {
 } from "lucide-react";
 import luxuryKitchenImage from "@/assets/services/luxury-kitchen-remodel.jpg";
 import { RemodelGallery } from "@/components/gallery/RemodelGallery";
+import { remodelProcess, renovationCities } from "@/data/renovationCities";
 
 const services = [
   {
@@ -153,12 +155,7 @@ const Remodel = () => {
           </motion.div>
           
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {[
-              { step: "01", title: "Consultation", desc: "We discuss your vision and requirements" },
-              { step: "02", title: "Design", desc: "We create a detailed project plan" },
-              { step: "03", title: "Execution", desc: "Expert craftsmanship brings it to life" },
-              { step: "04", title: "Completion", desc: "Final walkthrough and your approval" },
-            ].map((item, index) => (
+            {remodelProcess.map((item, index) => (
               <motion.div
                 key={index}
                 className="text-center"
@@ -167,14 +164,44 @@ const Remodel = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
-                <span className="text-5xl font-serif font-bold text-gold/30">{item.step}</span>
+                <span className="text-5xl font-serif font-bold text-gold/30">{String(index + 1).padStart(2, "0")}</span>
                 <h3 className="text-xl font-serif font-semibold text-foreground mt-4 mb-2">
                   {item.title}
                 </h3>
-                <p className="text-foreground-muted text-sm">{item.desc}</p>
+                <p className="text-foreground-muted text-sm">{item.text}</p>
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Service areas: one Full Home Renovation page per city */}
+      <section className="py-20 bg-background-deep">
+        <div className="container mx-auto px-4">
+          <motion.div
+            className="max-w-3xl mx-auto text-center"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
+              Service <span className="text-gold-gradient">Areas</span>
+            </h2>
+            <p className="text-foreground-muted mb-8">Full home renovation in these Georgia cities:</p>
+            <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4 text-left max-w-2xl mx-auto">
+              {renovationCities.map((city) => (
+                <li key={city.slug}>
+                  <Link
+                    to={`/full-renovation/${city.slug}`}
+                    className="flex items-center gap-2 text-foreground hover:text-gold transition-colors"
+                  >
+                    <MapPin className="w-4 h-4 text-gold shrink-0" />
+                    {city.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
         </div>
       </section>
 
