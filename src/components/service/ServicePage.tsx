@@ -11,6 +11,7 @@ import { countertopCities } from "@/data/countertopCities";
 import { flooringCities } from "@/data/flooringCities";
 import { tileCities } from "@/data/tileCities";
 import { paintingCities } from "@/data/paintingCities";
+import { drywallCities } from "@/data/drywallCities";
 import { SITE_URL } from "@/seo/routes";
 
 /** Services that have city pages: their service-areas block links to them. */
@@ -20,6 +21,7 @@ const CITY_PAGES: Record<string, { slug: string; name: string }[]> = {
   "/flooring": flooringCities,
   "/tile-porcelain": tileCities,
   "/painting": paintingCities,
+  "/drywall-repairs": drywallCities,
 };
 
 const QUOTE_URL = "/quote#quote-form";

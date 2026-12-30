@@ -18,6 +18,7 @@ import { flooringCities } from "../data/flooringCities";
 import { kitchenCities } from "../data/kitchenCities";
 import { tileCities } from "../data/tileCities";
 import { paintingCities } from "../data/paintingCities";
+import { drywallCities } from "../data/drywallCities";
 
 export const SITE_URL = "https://www.casalumagroup.com";
 
@@ -167,6 +168,12 @@ export const seoRoutes: SeoRoute[] = [
       "Drywall repairs in Marietta and Greater Atlanta: holes, cracks, water damage and texture matching, finished ready for paint. Projects from $500 to $3,000. Free estimate.",
     sitemap: { changefreq: "monthly", priority: "0.8" },
   },
+  ...drywallCities.map((city) => ({
+    path: `/drywall-repairs/${city.slug}`,
+    title: `Drywall & Repairs in ${city.name}, GA | CasaLuma Group`,
+    description: city.metaDescription,
+    sitemap: { changefreq: "monthly", priority: "0.7" },
+  })),
   {
     path: "/windows",
     title: "Windows & Doors in Atlanta, GA | CasaLuma Group",
