@@ -10,6 +10,8 @@
  * range ($15,000–$60,000).
  */
 
+import type { CityContent } from "./cityContent";
+
 /** The three packages of /kitchen-remodel, with the same names, prices and inclusions. */
 export const kitchenPackages = [
   {
@@ -57,18 +59,7 @@ export const kitchenProcess = [
   { title: "Installation", text: "Old cabinets and tops come out; new cabinets, quartz countertops, sink and backsplash go in." },
 ];
 
-export interface KitchenCity {
-  slug: string;
-  name: string;
-  /** Shown above the H1. */
-  county: string;
-  metaDescription: string;
-  /** Neighborhoods and landmarks supplied by the owner. */
-  areas: string[];
-  introHeading: string;
-  intro: string[];
-  faqs: { q: string; a: string }[];
-}
+export type KitchenCity = CityContent;
 
 export const kitchenCities: KitchenCity[] = [
   {

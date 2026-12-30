@@ -6,7 +6,13 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { WindowsGallery } from "@/components/gallery/WindowsGallery";
 import { SERVICE_CITIES, getServicePage, serviceLinks, type ServicePhoto } from "@/data/servicePages";
+import { bathroomCities } from "@/data/bathroomCities";
 import { SITE_URL } from "@/seo/routes";
+
+/** Services that have city pages: their service-areas block links to them. */
+const CITY_PAGES: Record<string, { slug: string; name: string }[]> = {
+  "/bathroom-remodel": bathroomCities,
+};
 
 const QUOTE_URL = "/quote#quote-form";
 
@@ -58,6 +64,7 @@ export const ServicePage = ({ id }: { id: string }) => {
   const page = getServicePage(id);
   const { hero, intro, cards, tiers, process, gallery, benefits, faqs, cta } = page;
   const related = serviceLinks.filter((s) => s.path !== page.path);
+  const cityPages = CITY_PAGES[page.path];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -312,12 +319,24 @@ export const ServicePage = ({ id }: { id: string }) => {
               <h2 className="text-3xl font-serif font-bold text-foreground mb-4">Where We Offer {page.name}</h2>
               <p className="text-foreground-muted mb-6">We serve homeowners in these Georgia cities:</p>
               <ul className="grid grid-cols-2 gap-x-6 gap-y-3">
-                {SERVICE_CITIES.map((city) => (
-                  <li key={city} className="flex items-center gap-2 text-foreground">
-                    <MapPin className="w-4 h-4 text-gold shrink-0" />
-                    {city}
-                  </li>
-                ))}
+                {cityPages
+                  ? cityPages.map((city) => (
+                      <li key={city.slug}>
+                        <Link
+                          to={`${page.path}/${city.slug}`}
+                          className="flex items-center gap-2 text-foreground hover:text-gold transition-colors"
+                        >
+                          <MapPin className="w-4 h-4 text-gold shrink-0" />
+                          {city.name}
+                        </Link>
+                      </li>
+                    ))
+                  : SERVICE_CITIES.map((city) => (
+                      <li key={city} className="flex items-center gap-2 text-foreground">
+                        <MapPin className="w-4 h-4 text-gold shrink-0" />
+                        {city}
+                      </li>
+                    ))}
               </ul>
             </Reveal>
             <Reveal delay={0.1}>

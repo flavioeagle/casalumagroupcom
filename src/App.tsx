@@ -12,6 +12,7 @@ import HomeMaintenance from "./pages/HomeMaintenance";
 import JunkRemoval from "./pages/JunkRemoval";
 import LeadResponseSystem from "./pages/LeadResponseSystem";
 import KitchenRemodel from "./pages/KitchenRemodel";
+import BathroomRemodelCity from "./pages/BathroomRemodelCity";
 import KitchenRemodelCity from "./pages/KitchenRemodelCity";
 import KitchenRemodelThankYou from "./pages/KitchenRemodelThankYou";
 import FinancingNetwork from "./pages/FinancingNetwork";
@@ -48,6 +49,7 @@ export const AppShell = () => (
         <Route path="/kitchen-remodel/thank-you" element={<KitchenRemodelThankYou />} />
         <Route path="/kitchen-remodel/:city" element={<KitchenRemodelCity />} />
         <Route path="/bathroom-remodel" element={<ServicePage id="bathroom-remodel" />} />
+        <Route path="/bathroom-remodel/:city" element={<BathroomRemodelCity />} />
         <Route path="/countertops" element={<ServicePage id="countertops" />} />
         <Route path="/flooring" element={<ServicePage id="flooring" />} />
         <Route path="/tile-porcelain" element={<ServicePage id="tile-porcelain" />} />

@@ -12,6 +12,7 @@
  *   ...cities.map((c) => ({ path: `/kitchen-remodel/${c.slug}`, title: ..., description: ..., sitemap: {...} }))
  */
 
+import { bathroomCities } from "../data/bathroomCities";
 import { kitchenCities } from "../data/kitchenCities";
 
 export const SITE_URL = "https://www.casalumagroup.com";
@@ -97,6 +98,12 @@ export const seoRoutes: SeoRoute[] = [
       "Bathroom remodeling in Marietta and Greater Atlanta: tub and shower surrounds, walk-in shower conversions, vanities and flooring. Projects from $8,000 to $25,000. Free estimate.",
     sitemap: { changefreq: "monthly", priority: "0.8" },
   },
+  ...bathroomCities.map((city) => ({
+    path: `/bathroom-remodel/${city.slug}`,
+    title: `Bathroom Remodeling in ${city.name}, GA | CasaLuma Group`,
+    description: city.metaDescription,
+    sitemap: { changefreq: "monthly", priority: "0.7" },
+  })),
   {
     path: "/countertops",
     title: "Granite & Quartz Countertops in Marietta & Atlanta, GA | CasaLuma Group",
