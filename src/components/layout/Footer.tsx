@@ -7,6 +7,7 @@ const divisions = [
   { label: "Windows & Doors", href: "/windows" },
   { label: "Remodeling & Flooring", href: "/remodel" },
   { label: "CasaLuma Clean", href: "https://casalumaclean.com", external: true },
+  { label: "DayHand", href: "https://dayhand.app", external: true },
 ];
 
 const serviceAreas = [

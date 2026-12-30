@@ -441,10 +441,12 @@ const FinancingNetwork = () => {
                 CasaLuma collaborates with independent remodeling contractors to deliver high-quality renovation projects while offering homeowners flexible financing solutions.
               </p>
               <Button
-                onClick={() => { setActiveForm("contractor"); scrollTo("lead-forms"); }}
+                asChild
                 className="bg-[#D4AF37] hover:bg-[#c9a22e] text-[#0B1F3A] font-bold h-12 px-8 rounded-lg uppercase tracking-wide mt-4"
               >
-                Join the Contractor Network <ArrowRight className="ml-2 w-4 h-4" />
+                <a href="https://dayhand.app" target="_blank" rel="noopener">
+                  Join the Contractor Network <ArrowRight className="ml-2 w-4 h-4" />
+                </a>
               </Button>
             </motion.div>
           </div>
@@ -480,10 +482,12 @@ const FinancingNetwork = () => {
 
           <motion.div variants={fadeUp}>
             <Button
-              onClick={() => { setActiveForm("contractor"); scrollTo("lead-forms"); }}
+              asChild
               className="bg-[#D4AF37] hover:bg-[#c9a22e] text-[#0B1F3A] font-bold h-14 px-10 rounded-lg uppercase tracking-wide text-base"
             >
-              Join the Contractor Program
+              <a href="https://dayhand.app" target="_blank" rel="noopener">
+                Join the Contractor Program
+              </a>
             </Button>
           </motion.div>
         </div>

@@ -17,6 +17,7 @@ const legalPages = [
     title: "Independent Contractor Agreement",
     description: "Terms and conditions for service providers and partners.",
     href: "/legal/contractor-terms",
+    dayhand: true,
   },
   {
     title: "Preventive Maintenance – Scope & Exclusions",
@@ -40,8 +41,8 @@ const LegalIndex = () => {
 
           <div className="space-y-4">
             {legalPages.map((page) => (
+              <div key={page.href}>
               <Link 
-                key={page.href} 
                 to={page.href}
                 className="block bg-muted/30 border border-border rounded-lg p-6 hover:border-gold/30 hover:bg-muted/50 transition-all"
               >
@@ -60,6 +61,20 @@ const LegalIndex = () => {
                   <ChevronRight className="w-5 h-5 text-foreground-muted" />
                 </div>
               </Link>
+              {page.dayhand && (
+                <p className="mt-2 px-6 text-sm text-foreground-muted">
+                  Service providers:{" "}
+                  <a
+                    href="https://dayhand.app"
+                    target="_blank"
+                    rel="noopener"
+                    className="text-gold underline underline-offset-2 hover:no-underline"
+                  >
+                    join the network on DayHand
+                  </a>
+                </p>
+              )}
+              </div>
             ))}
           </div>
         </div>
